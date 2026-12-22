@@ -244,7 +244,7 @@
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       box-shadow: 0 -4px 16px rgba(16, 43, 99, 0.05);
     }
     @media (min-width: 900px) {
@@ -1019,6 +1019,130 @@
       display: block;
     }
 
+
+    /* ==========================================================================
+       9. v3 UPDATES: DUAL JOURNEY, HOME ILLUSTRATION, LEGAL & FOOTER
+       ========================================================================== */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (min-width: 680px) {
+      .journey-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    }
+    .journey-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.16s ease;
+      width: 100%;
+    }
+    .journey-card:hover {
+      border-color: var(--action);
+      background: var(--soft-blue);
+      transform: translateY(-2px);
+    }
+    .journey-card.parcel-card:hover {
+      border-color: var(--orange);
+      background: var(--pale-orange);
+    }
+    .journey-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--soft-blue);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .journey-card.parcel-card .journey-icon {
+      background: var(--pale-orange);
+      color: #C25E07;
+    }
+    .journey-title { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .journey-desc { font-size: 13px; color: var(--text-sec); margin-top: 3px; }
+    .journey-cta { font-size: 12.5px; font-weight: 700; color: var(--action); margin-top: 6px; display: inline-block; }
+    .journey-card.parcel-card .journey-cta { color: #C25E07; }
+
+    .home-bg-illustration {
+      margin: 24px 0 8px;
+      border-radius: 18px;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-logo-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #000000;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .site-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      text-align: left;
+      padding: 24px 0 14px;
+    }
+    @media (min-width: 720px) {
+      .site-footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+    .footer-link-btn:hover { color: var(--royal); text-decoration: underline; }
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .policy-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .policy-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .policy-item h3 { font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+    .policy-item p { font-size: 13px; color: var(--text-sec); line-height: 1.5; }
+
   </style>
 </head>
 <body>
@@ -1029,12 +1153,8 @@
   <header class="site-header">
     <div class="header-inner">
       <button class="brand" type="button" data-nav="home" aria-label="YOUR RIDE Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 18C5 13 9 11 12 9C15 7 19 6 19 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="5.5" cy="18" r="2.5" fill="#FF8A26"/>
-            <circle cx="18.5" cy="6" r="2.5" fill="#FFFFFF"/>
-          </svg>
+        <span class="brand-logo-wrap">
+          <img class="brand-logo-img" src="file_000000007d408211b6a967af2fbb1263.png" alt="YOUR RIDE" />
         </span>
         <span class="brand-text">
           <span class="brand-name">YOUR RIDE</span>
@@ -1047,7 +1167,6 @@
         <button class="nav-link" type="button" data-nav="book" data-i18n="nav_book">Book Ride</button>
         <button class="nav-link" type="button" data-nav="parcel" data-i18n="nav_parcel">Parcel</button>
         <button class="nav-link" type="button" data-nav="bookings" data-i18n="nav_bookings">Bookings</button>
-        <button class="nav-link" type="button" data-nav="payments" data-i18n="nav_payments">Payments</button>
         <button class="nav-link" type="button" data-nav="support" data-i18n="nav_support">Support</button>
       </nav>
 
@@ -1123,46 +1242,52 @@
         </form>
       </div>
 
-      <!-- Services -->
+      <!-- Two Distinct Primary Booking Journeys -->
       <div class="section-head">
-        <h2 class="section-title" data-i18n="our_services">Our Services</h2>
+        <h2 class="section-title">What would you like to do?</h2>
       </div>
-      <div class="grid-4">
-        <button class="service-card" type="button" data-select-service="bike">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+      <div class="journey-grid">
+        <button class="journey-card" type="button" data-nav="book">
+          <div class="journey-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
           </div>
-          <div class="service-title" data-i18n="srv_bike">Bike Ride</div>
-          <div class="service-desc" data-i18n="srv_bike_desc">Quick solo travel. Strictly 1 passenger.</div>
-          <div class="service-rate">₹8.10 / km</div>
+          <div>
+            <div class="journey-title" data-i18n="cta_book_ride">Book a ride</div>
+            <div class="journey-desc">Bike (1 passenger), Auto / E-Rickshaw (4 passengers), or Car (Coming Soon).</div>
+            <span class="journey-cta">Start ride booking &rarr;</span>
+          </div>
         </button>
 
-        <button class="service-card" type="button" data-select-service="auto">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V9a4 4 0 0 1 4-4h6l4 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>
+        <button class="journey-card parcel-card" type="button" data-nav="parcel">
+          <div class="journey-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
           </div>
-          <div class="service-title" data-i18n="srv_auto">Auto / E-Rickshaw</div>
-          <div class="service-desc" data-i18n="srv_auto_desc">Whole vehicle for up to 4 passengers together.</div>
-          <div class="service-rate">₹18.00 / km</div>
+          <div>
+            <div class="journey-title" data-i18n="cta_send_parcel">Send a parcel</div>
+            <div class="journey-desc">Local pickup &amp; delivery with separate sender/receiver QR verification.</div>
+            <span class="journey-cta">Start parcel booking &rarr;</span>
+          </div>
         </button>
+      </div>
 
-        <button class="service-card" type="button" data-select-service="car">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
-          </div>
-          <div class="service-title" data-i18n="srv_car">Car Ride</div>
-          <div class="service-desc" data-i18n="srv_car_desc">Comfortable ride for families and longer trips.</div>
-          <div class="service-rate" style="color:var(--text-sec);" data-i18n="fare_tbc">Fare to be confirmed</div>
-        </button>
-
-        <button class="service-card" type="button" data-select-service="parcel">
-          <div class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <div class="service-title" data-i18n="srv_parcel">Parcel Delivery</div>
-          <div class="service-desc" data-i18n="srv_parcel_desc">Safe local parcel pickup &amp; OTP-verified drop.</div>
-          <div class="service-rate" style="color:var(--text-sec);" data-i18n="fare_tbc">Fare to be confirmed</div>
-        </button>
+      <!-- Subtle Original Transport-Themed Background Illustration -->
+      <div class="home-bg-illustration" aria-hidden="true">
+        <svg width="100%" height="96" viewBox="0 0 800 96" fill="none" preserveAspectRatio="xMidYEnd slice">
+          <path d="M0 80 Q 120 68, 240 80 T 480 80 T 720 80 L 800 80 L 800 96 L 0 96 Z" fill="#E3ECF8"/>
+          <path d="M0 86 H 800" stroke="#CBD8EC" stroke-width="2" stroke-dasharray="10 10"/>
+          <rect x="70" y="34" width="38" height="46" rx="4" fill="#E8EFF9"/>
+          <rect x="116" y="22" width="44" height="58" rx="4" fill="#DFE9F7"/>
+          <rect x="590" y="28" width="42" height="52" rx="4" fill="#E8EFF9"/>
+          <rect x="640" y="40" width="36" height="40" rx="4" fill="#DFE9F7"/>
+          <circle cx="290" cy="68" r="7" stroke="#9EB4D6" stroke-width="2"/>
+          <circle cx="322" cy="68" r="7" stroke="#9EB4D6" stroke-width="2"/>
+          <path d="M297 68 H315 L310 54 H296" stroke="#9EB4D6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M440 68 V54 L452 46 H472 V68 Z" stroke="#9EB4D6" stroke-width="2"/>
+          <circle cx="448" cy="70" r="5" fill="#9EB4D6"/>
+          <circle cx="468" cy="70" r="5" fill="#9EB4D6"/>
+          <path d="M520 50 C520 43 526 38 532 38 C538 38 544 43 544 50 C544 58 532 68 532 68 C532 68 520 58 520 50 Z" fill="#FFD3AD"/>
+          <circle cx="532" cy="50" r="4" fill="#FF8A26"/>
+        </svg>
       </div>
 
       <!-- Dashboard Summary -->
@@ -1245,7 +1370,7 @@
               <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Bike Ride</div>
-                <div class="service-desc">1 passenger only · ₹8.10 / km</div>
+                <div class="service-desc">👤×1 &middot; 1 passenger only · ₹8.10 / km</div>
               </div>
               <span class="badge badge-blue">₹8.10/km</span>
             </button>
@@ -1254,18 +1379,18 @@
               <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V9a4 4 0 0 1 4-4h6l4 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Auto / E-Rickshaw</div>
-                <div class="service-desc">Whole vehicle (4 passengers together) · ₹18/km</div>
+                <div class="service-desc">👤×4 &middot; Whole vehicle (4 passengers together) · ₹18/km</div>
               </div>
               <span class="badge badge-blue">₹18/km</span>
             </button>
 
-            <button class="service-card" type="button" data-ride-type="car" style="flex-direction:row;align-items:center;">
+            <button class="service-card" type="button" data-ride-type="car" disabled aria-disabled="true" style="flex-direction:row;align-items:center;opacity:0.65;cursor:not-allowed;">
               <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Car Ride</div>
-                <div class="service-desc">Private car · Fare to be confirmed</div>
+                <div class="service-desc">👤×8 &middot; Up to 8 passengers</div>
               </div>
-              <span class="badge badge-neutral">TBC</span>
+              <span class="badge badge-orange">Coming Soon</span>
             </button>
           </div>
 
@@ -1374,7 +1499,7 @@
         <div class="qr-card" id="rideQrSection" aria-label="Pickup Verification QR">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <strong style="font-size:15px;color:var(--navy);">Pickup Verification QR</strong>
-            <span class="badge badge-warning" id="rideQrBadge">Awaiting Rider Arrival</span>
+            <span class="badge badge-warning" id="rideQrBadge">Waiting for Rider</span>
           </div>
           <div class="qr-meta">
             <span>Operation: <strong>RIDE_PICKUP</strong></span>
@@ -1387,7 +1512,7 @@
               <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/>
             </svg>
             <div style="font-size:12px;font-weight:600;line-height:1.35;" id="rideQrStateText">
-              Your secure pickup QR will be issued after a rider is assigned and arrives.
+              Once a rider accepts your booking, your unique pickup verification QR is automatically generated here.
             </div>
           </div>
           <div class="qr-instruction">Show this QR to your rider to verify pickup.</div>
@@ -1562,65 +1687,10 @@
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <div class="empty-title" id="bookingsEmptyTitle">No bookings found</div>
-          <div class="empty-desc">Your private trip and parcel history is loaded securely after you sign in.</div>
+          <div class="empty-desc">After booking, your assigned agent name, trip details, and final payable amount will appear here.</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
             <button class="btn btn-primary btn-sm" type="button" data-open-auth="true">Sign in to view history</button>
             <button class="btn btn-outline btn-sm" type="button" data-nav="book">Book a ride</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         VIEW 5: PAYMENTS & TRANSACTIONS
-         ====================================================================== -->
-    <section id="view-payments" class="view" aria-label="Payments">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title" data-i18n="payments_title">Payments &amp; Receipts</h1>
-          <p class="page-subtitle">Transparent payment status and verified transaction records.</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:10px;">Payment Methods</h2>
-          <div class="menu-list">
-            <div class="menu-item" style="cursor:default;">
-              <div class="menu-item-left">
-                <div class="menu-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
-                <div>
-                  <div class="menu-item-title">UPI Payment</div>
-                  <div class="menu-item-sub">Confirmed only after verified merchant confirmation.</div>
-                </div>
-              </div>
-              <span class="badge badge-warning">Pending Setup</span>
-            </div>
-            <div class="menu-item" style="cursor:default;">
-              <div class="menu-item-left">
-                <div class="menu-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-                <div>
-                  <div class="menu-item-title">Cash to Rider</div>
-                  <div class="menu-item-sub">Available where enabled for your booking.</div>
-                </div>
-              </div>
-              <span class="badge badge-neutral">Configurable</span>
-            </div>
-          </div>
-          <div class="info-box info-blue" style="margin-top:14px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>We never ask for your UPI PIN. Screenshots or manual reference entries are never treated as proof of payment.</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="section-title" style="margin-bottom:10px;">Transaction History</h2>
-          <div class="empty-state" style="padding:26px 12px;">
-            <div class="empty-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-            </div>
-            <div class="empty-title">No transactions yet</div>
-            <div class="empty-desc">Verified receipts and payment records will appear here after your rides.</div>
           </div>
         </div>
       </div>
@@ -1675,6 +1745,13 @@
             </div>
             <div class="empty-title">No support tickets yet</div>
             <div class="empty-desc">Sign in to view replies and status updates for your submitted requests.</div>
+          </div>
+          <div class="info-box info-blue" style="margin-top:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>
+              <strong>Email:</strong> <a href="mailto:yourride.team@gmail.com">yourride.team@gmail.com</a><br />
+              <strong>Hours:</strong> 9:00 AM to 6:00 PM
+            </span>
           </div>
           <div class="info-box info-orange" style="margin-top:10px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1872,8 +1949,98 @@
       </div>
     </section>
 
+
+    <!-- ======================================================================
+         VIEW 12: LEGAL, TERMS, PRIVACY & POLICIES CENTRE
+         ====================================================================== -->
+    <section id="view-legal" class="view" aria-label="Legal and Policies">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Policies &amp; Legal Information</h1>
+          <p class="page-subtitle">Transparent draft policies for YOUR RIDE — pending final review before public launch.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+      </div>
+
+      <div class="card">
+        <div class="policy-list">
+          <div class="policy-item">
+            <h3>1. About YOUR RIDE</h3>
+            <p>YOUR RIDE ("Your Journey, Our Responsibility.") is a local ride-booking and parcel-delivery platform connecting customers with riders.</p>
+          </div>
+          <div class="policy-item">
+            <h3>2. Terms &amp; Conditions</h3>
+            <p>A booking request is confirmed only when a rider explicitly accepts it. Customers must provide accurate pickup, drop, sender, and receiver details. Account misuse or fraud may result in suspension.</p>
+          </div>
+          <div class="policy-item">
+            <h3>3. Ride Booking &amp; Fare Policy</h3>
+            <p>Bike rides are strictly for 1 passenger at ₹8.10/km. Auto / E-Rickshaw is ₹18.00/km for the whole vehicle (up to 4 passengers together). Car and parcel fares are marked "Fare to be confirmed" until finalized.</p>
+          </div>
+          <div class="policy-item">
+            <h3>4. QR Verification &amp; Handover Policy</h3>
+            <p>Ride pickup QR codes are issued automatically only after rider acceptance. Parcel pickup (PARCEL_PICKUP) and receiver delivery (PARCEL_DELIVERY) use separate, single-use, short-lived tokens. QR verification is not proof of payment.</p>
+          </div>
+          <div class="policy-item">
+            <h3>5. Payment, Cancellation &amp; Refund Policy</h3>
+            <p>UPI payments are marked verified only after authoritative merchant confirmation. Screenshots or manual UTR entries are never treated as proof of payment. Cancellation fees and refund timelines remain configurable pending finalization.</p>
+          </div>
+          <div class="policy-item">
+            <h3>6. Parcel Policy &amp; Restricted Items</h3>
+            <p>Senders must declare that parcels contain no prohibited, illegal, hazardous, or unsafe items. Final claims, loss, damage, and delay rules will be published prior to live operations.</p>
+          </div>
+          <div class="policy-item">
+            <h3>7. Privacy Policy</h3>
+            <p>We collect only necessary booking, parcel, contact, and support data to operate the service. Data is shared only with assigned riders, receivers, and service providers as needed. No raw QR secrets are exposed in logs.</p>
+          </div>
+          <div class="policy-item">
+            <h3>8. Safety Guidelines</h3>
+            <p>For urgent emergencies, always contact local emergency services immediately. You can report safety concerns through the Help Centre.</p>
+          </div>
+          <div class="policy-item">
+            <h3>9. Contact &amp; Support Hours</h3>
+            <p>
+              <strong>Email:</strong> <a href="mailto:yourride.team@gmail.com">yourride.team@gmail.com</a><br />
+              <strong>Support Hours:</strong> 9:00 AM to 6:00 PM<br />
+              <strong>Proposed Address (pending verification before public publication):</strong> Srikhund Gumani, Barharwa, Sahibganj, Jharkhand – 816101, India.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
-      <strong>YOUR RIDE</strong> &middot; Your Journey, Our Responsibility.
+      <div class="site-footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <img class="brand-logo-lg" style="width:40px;height:40px;" src="file_000000007d408211b6a967af2fbb1263.png" alt="YOUR RIDE" />
+            <div>
+              <strong style="color:var(--navy);font-size:15px;">YOUR RIDE</strong>
+              <div style="font-size:11.5px;">Your Journey, Our Responsibility.</div>
+            </div>
+          </div>
+          <p style="font-size:12px;max-width:300px;line-height:1.45;">
+            Local ride booking and parcel delivery with clear pricing and single-use QR handover verification.
+          </p>
+        </div>
+        <div class="footer-links">
+          <strong style="color:var(--navy);font-size:13px;margin-bottom:2px;">Services</strong>
+          <button class="footer-link-btn" type="button" data-nav="book">Book a Ride</button>
+          <button class="footer-link-btn" type="button" data-nav="parcel">Send a Parcel</button>
+          <button class="footer-link-btn" type="button" data-nav="bookings">Booking History</button>
+          <button class="footer-link-btn" type="button" data-nav="support">Help &amp; Support</button>
+        </div>
+        <div class="footer-links">
+          <strong style="color:var(--navy);font-size:13px;margin-bottom:2px;">Policies</strong>
+          <button class="footer-link-btn" type="button" data-nav="legal">Terms &amp; Conditions</button>
+          <button class="footer-link-btn" type="button" data-nav="legal">Privacy Policy</button>
+          <button class="footer-link-btn" type="button" data-nav="legal">Fare &amp; Cancellation Policy</button>
+          <button class="footer-link-btn" type="button" data-nav="legal">Parcel &amp; QR Policy</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;font-size:11.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+        <span>&copy; 2026 YOUR RIDE &middot; <a href="mailto:yourride.team@gmail.com">yourride.team@gmail.com</a> (9:00 AM – 6:00 PM)</span>
+        <span>Proposed address (verify before launch): Srikhund Gumani, Barharwa, Sahibganj, Jharkhand – 816101, India.</span>
+      </div>
     </footer>
   </main>
 
@@ -1888,10 +2055,6 @@
     <button class="bottom-nav-btn" type="button" data-nav="bookings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       <span data-i18n="nav_bookings">Bookings</span>
-    </button>
-    <button class="bottom-nav-btn" type="button" data-nav="payments">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span data-i18n="nav_payments">Payments</span>
     </button>
     <button class="bottom-nav-btn" type="button" data-nav="support">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2076,11 +2239,11 @@
         },
         car: {
           name: 'Car Ride',
-          rateLabel: 'Fare to be confirmed',
-          maxPassengers: 4,
-          ruleText: 'Car pricing is currently being finalized. Submit your route to receive a confirmed fare before acceptance.',
-          passengerHint: 'Standard car seating.',
-          noteText: 'Car per-kilometre rate is not finalized yet. We will never show an invented fare.'
+          rateLabel: 'Coming Soon',
+          maxPassengers: 8,
+          ruleText: 'Car Ride (up to 8 passengers) is Coming Soon. Pricing is not active yet.',
+          passengerHint: 'Up to 8 passengers (Coming Soon).',
+          noteText: 'Car Ride is currently Coming Soon.'
         }
       };
 
@@ -2159,7 +2322,7 @@
          BOOKING FLOW LOGIC
          ---------------------------------------------------------------------- */
       function selectRideType(type) {
-        if (!SERVICE_RULES[type]) return;
+        if (!SERVICE_RULES[type] || type === 'car') return;
         state.selectedRide = type;
         const rule = SERVICE_RULES[type];
 
