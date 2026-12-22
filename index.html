@@ -570,19 +570,25 @@
       box-shadow: 0 0 0 2px rgba(23, 70, 162, 0.12);
     }
     .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--soft-blue);
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #eef4ff, #dce9ff);
       color: var(--royal);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .service-card.selected .service-icon {
-      background: var(--royal);
-      color: var(--white);
+      background: linear-gradient(145deg, #1746a2, #0d2d70);
+      color: #fff;
     }
+    .service-icon svg { width: 48px; height: 48px; display:block; }
+    .capacity-mark { display:inline-flex; align-items:center; gap:5px; font-weight:700; color:var(--navy); }
+    .capacity-mark svg { width:19px; height:19px; vertical-align:middle; color:var(--royal); }
+    .capacity-people { display:inline-flex; align-items:center; gap:1px; vertical-align:middle; }
+    .capacity-people svg { width:15px; height:18px; color:var(--royal); }
     .service-title {
       font-size: 15px;
       font-weight: 700;
@@ -1010,6 +1016,7 @@
       flex-wrap: wrap;
       margin-top: 10px;
     }
+    .brand-logo-wrap.logo-fallback::after { content: "YR"; color: #FFFFFF; font-size: 13px; font-weight: 800; letter-spacing: -0.5px; }
     .brand-logo-img {
       width: 36px;
       height: 36px;
@@ -1033,6 +1040,8 @@
       .journey-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
     }
     .journey-card {
+      position: relative;
+      isolation: isolate;
       background: var(--white);
       border: 1.5px solid var(--border);
       border-radius: 20px;
@@ -1045,10 +1054,68 @@
       transition: all 0.16s ease;
       width: 100%;
     }
+
+    /* Animated circular/spinning border — ride booking card only */
+    .journey-card.ride-booking-highlight {
+      border: 0;
+      padding: 21.5px;
+      background: transparent;
+      position: relative;
+      isolation: isolate;
+    }
+    .journey-card.ride-booking-highlight::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: 20px;
+      padding: 2.5px;
+      background: conic-gradient(
+        from 0deg,
+        var(--royal) 0deg,
+        #60A5FA 70deg,
+        var(--orange) 145deg,
+        #FFD29B 210deg,
+        var(--royal) 290deg,
+        var(--royal) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rideBorderSpin 2.8s linear infinite;
+      pointer-events: none;
+    }
+    .journey-card.ride-booking-highlight::after {
+      content: "";
+      position: absolute;
+      inset: 2.5px;
+      z-index: 0;
+      border-radius: 17.5px;
+      background: var(--white);
+      pointer-events: none;
+      transition: background 0.16s ease;
+    }
+    .journey-card.ride-booking-highlight > * {
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes rideBorderSpin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .journey-card.ride-booking-highlight::before { animation: none; }
+    }
     .journey-card:hover {
       border-color: var(--action);
       background: var(--soft-blue);
       transform: translateY(-2px);
+    }
+    .journey-card.ride-booking-highlight:hover {
+      border-color: transparent;
+      background: transparent;
+    }
+    .journey-card.ride-booking-highlight:hover::after {
+      background: var(--soft-blue);
     }
     .journey-card.parcel-card:hover {
       border-color: var(--orange);
@@ -1092,6 +1159,7 @@
       overflow: hidden;
       flex-shrink: 0;
     }
+    .brand-logo-wrap.logo-fallback::after { content: "YR"; color: #FFFFFF; font-size: 13px; font-weight: 800; }
     .brand-logo-img {
       width: 100%;
       height: 100%;
@@ -1145,7 +1213,7 @@
 
 
     /* ==========================================================================
-       10. ADVERTISEMENT POSTER SLIDER (v8)
+       10. ADVERTISEMENT POSTER SLIDER
        ========================================================================== */
     .ad-slider-wrap {
       margin: 0 0 14px;
@@ -1192,7 +1260,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255,255,255,0.92);
       color: var(--navy);
       font-size: 18px;
       font-weight: 700;
@@ -1202,7 +1270,6 @@
       box-shadow: var(--shadow-sm);
       z-index: 2;
     }
-    .ad-slider-btn:hover { background: var(--white); }
     .ad-slider-prev { left: 8px; }
     .ad-slider-next { right: 8px; }
     .ad-slider-dots {
@@ -1213,104 +1280,14 @@
       margin-top: 10px;
     }
     .ad-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: 0;
-      background: #CBD5E1;
-      padding: 0;
-      transition: all 0.2s ease;
+      width: 8px; height: 8px; border-radius: 999px; border: 0;
+      background: #CBD5E1; padding: 0; transition: all 0.2s ease;
     }
-    .ad-dot.active {
-      width: 22px;
-      background: var(--royal);
-    }
-    .ad-admin-note {
-      font-size: 12px;
-      color: var(--text-sec);
-      background: var(--soft-blue);
-      border: 1px solid #D1E1FF;
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
-    }
-
-
-    /* ==========================================================================
-       11. PREMIUM COMPACT HERO & POLISH (v10)
-       ========================================================================== */
-    .hero-compact {
-      background: linear-gradient(135deg, #102B63 0%, #1746A2 100%);
-      color: #FFFFFF;
-      border-radius: 20px;
-      padding: 20px 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(16, 43, 99, 0.12);
-    }
-    @media (min-width: 720px) {
-      .hero-compact {
-        padding: 24px 28px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-      }
-    }
-    .hero-compact-eyebrow {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .hero-compact h1 {
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-    @media (min-width: 720px) {
-      .hero-compact h1 { font-size: 26px; }
-    }
-    .hero-compact p {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.45;
-      max-width: 480px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 720px) {
-      .hero-compact p { margin-bottom: 0; }
-    }
-    .hero-compact-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-    }
-    .hero-compact-actions .btn {
-      flex: 1;
-      min-width: 132px;
-      min-height: 44px;
-    }
-    @media (min-width: 720px) {
-      .hero-compact-actions .btn { flex: 0 0 auto; }
-    }
-    .ad-slide img.img-broken {
-      opacity: 0.18;
-    }
+    .ad-dot.active { width: 22px; background: var(--royal); }
     .ad-fallback-msg {
-      padding: 28px 16px;
-      font-size: 13px;
-      color: var(--text-sec);
-      text-align: center;
-      font-weight: 600;
+      padding: 28px 16px; font-size: 13px; color: var(--text-sec);
+      text-align: center; font-weight: 600;
     }
-
 
     /* ==========================================================================
        12. FINAL 9.5/10 UI/UX POLISH & NETWORK STATE (v11)
@@ -1360,7 +1337,7 @@
     <div class="header-inner">
       <button class="brand" type="button" data-nav="home" aria-label="YOUR RIDE Home">
         <span class="brand-logo-wrap">
-          <img class="brand-logo-img" src="file_000000007d408211b6a967af2fbb1263.png" alt="YOUR RIDE" />
+          <img class="brand-logo-img" src="YOUR_RIDE_LOGO_PUBLIC_URL" alt="YOUR RIDE" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback');" />
         </span>
         <span class="brand-text">
           <span class="brand-name">YOUR RIDE</span>
@@ -1399,19 +1376,6 @@
          VIEW 1: HOME DASHBOARD
          ====================================================================== -->
     <section id="view-home" class="view active" aria-label="Home Dashboard">
-      <!-- Compact Premium Hero Section (v10) -->
-      <div class="hero-compact" aria-label="Welcome to YOUR RIDE">
-        <div>
-          <span class="hero-compact-eyebrow">Welcome to YOUR RIDE</span>
-          <h1 data-i18n="hero_title">Where would you like to go today?</h1>
-          <p>Safe local rides and parcel delivery with clear pricing and verified handover.</p>
-        </div>
-        <div class="hero-compact-actions">
-          <button class="btn btn-orange" type="button" data-nav="book" data-i18n="cta_book_ride">Book a ride</button>
-          <button class="btn" type="button" data-nav="parcel" style="background:rgba(255,255,255,0.16);color:#FFFFFF;border:1px solid rgba(255,255,255,0.3);" data-i18n="cta_send_parcel">Send a parcel</button>
-        </div>
-      </div>
-
       <!-- Advertisement Poster Slider (Managed by Admin Panel) -->
       <div class="ad-slider-wrap" id="adSliderSection" aria-label="Advertisement Posters">
         <div class="ad-slider-viewport" id="adSliderViewport">
@@ -1427,7 +1391,7 @@
         <h2 class="section-title">What would you like to do?</h2>
       </div>
       <div class="journey-grid">
-        <button class="journey-card" type="button" data-nav="book">
+        <button class="journey-card ride-booking-highlight" type="button" data-nav="book" aria-label="Book a ride">
           <div class="journey-icon">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
           </div>
@@ -1452,43 +1416,20 @@
 
       <!-- Subtle Original Transport-Themed Background Illustration -->
       <div class="home-bg-illustration" aria-hidden="true">
-        <svg width="100%" height="96" viewBox="0 0 800 96" fill="none" preserveAspectRatio="xMidYEnd slice">
-          <path d="M0 80 Q 120 68, 240 80 T 480 80 T 720 80 L 800 80 L 800 96 L 0 96 Z" fill="#E3ECF8"/>
-          <path d="M0 86 H 800" stroke="#CBD8EC" stroke-width="2" stroke-dasharray="10 10"/>
-          <rect x="70" y="34" width="38" height="46" rx="4" fill="#E8EFF9"/>
-          <rect x="116" y="22" width="44" height="58" rx="4" fill="#DFE9F7"/>
-          <rect x="590" y="28" width="42" height="52" rx="4" fill="#E8EFF9"/>
-          <rect x="640" y="40" width="36" height="40" rx="4" fill="#DFE9F7"/>
-          <circle cx="290" cy="68" r="7" stroke="#9EB4D6" stroke-width="2"/>
-          <circle cx="322" cy="68" r="7" stroke="#9EB4D6" stroke-width="2"/>
-          <path d="M297 68 H315 L310 54 H296" stroke="#9EB4D6" stroke-width="2" stroke-linecap="round"/>
-          <path d="M440 68 V54 L452 46 H472 V68 Z" stroke="#9EB4D6" stroke-width="2"/>
-          <circle cx="448" cy="70" r="5" fill="#9EB4D6"/>
-          <circle cx="468" cy="70" r="5" fill="#9EB4D6"/>
-          <path d="M520 50 C520 43 526 38 532 38 C538 38 544 43 544 50 C544 58 532 68 532 68 C532 68 520 58 520 50 Z" fill="#FFD3AD"/>
-          <circle cx="532" cy="50" r="4" fill="#FF8A26"/>
+        <svg width="100%" height="156" viewBox="0 0 800 156" fill="none" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Subtle city transport illustration">
+          <path d="M0 126 C110 112 180 138 290 124 C405 110 510 138 620 122 C700 110 750 118 800 112 V156 H0Z" fill="#EAF0F8"/>
+          <path d="M0 139 H800" stroke="#C9D5E6" stroke-width="2" stroke-dasharray="12 12"/>
+          <g fill="#E2EAF5" stroke="#D2DDEC" stroke-width="1.5"><path d="M38 124V54h48v70z"/><path d="M94 124V30h58v94z"/><path d="M160 124V68h38v56z"/><path d="M628 124V58h46v66z"/><path d="M682 124V34h66v90z"/><path d="M756 124V72h28v52z"/></g>
+          <g stroke="#B7C7DD" stroke-width="2" fill="#F7F9FC"><path d="M106 47h14M106 61h14M106 75h14M106 89h14M106 103h14M638 74h12M638 89h12M638 104h12M696 52h14M720 52h14M696 72h14M720 72h14"/></g>
+          <g transform="translate(228 72)" stroke="#7893B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="49" r="12"/><circle cx="78" cy="49" r="12"/><path d="M18 49l18-28 18 28H18l15-20h26l19 20M36 21h-9M55 21l8-8"/></g>
+          <g transform="translate(382 74)" stroke="#7893B8" stroke-width="3" stroke-linejoin="round"><path d="M0 26h72l-8-30H15L0 8z" fill="#F8FAFD"/><path d="M12 26v15h50V26"/><circle cx="17" cy="44" r="8" fill="#EAF0F8"/><circle cx="57" cy="44" r="8" fill="#EAF0F8"/><path d="M20 2h33"/></g>
+          <g transform="translate(520 76)" stroke="#7893B8" stroke-width="3" stroke-linejoin="round"><path d="M0 31l9-20h52l13 20v17H0z" fill="#F8FAFD"/><circle cx="17" cy="49" r="8" fill="#EAF0F8"/><circle cx="59" cy="49" r="8" fill="#EAF0F8"/><path d="M17 11l8-10h28l8 10"/></g>
+          <g transform="translate(770 58)" stroke="#E28A45" stroke-width="2"><path d="M0 0l15 8v18L0 34l-15-8V8z" fill="#FFF2E7"/><path d="M0 0v17m15-9L0 17l-15-9"/></g>
+          <path d="M205 132H600" stroke="#D2DDEC" stroke-width="2" stroke-dasharray="5 8"/>
         </svg>
       </div>
 
-      <!-- Dashboard Summary -->
-      <div class="section-head">
-        <h2 class="section-title" data-i18n="your_activity">Your Activity</h2>
-      </div>
-      <div class="grid-3">
-        <div class="stat-card">
-          <span class="stat-label" data-i18n="stat_total">Total bookings</span>
-          <span class="stat-value" id="homeStatTotal">0</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label" data-i18n="stat_completed">Completed trips</span>
-          <span class="stat-value">0</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label" data-i18n="stat_active">Active booking</span>
-          <span class="stat-value" id="homeStatActive" style="font-size:15px;color:var(--text-sec);margin-top:6px;">None yet</span>
-        </div>
-      </div>
-
+      <!-- Homepage activity summary removed by design; booking history remains available in Bookings. -->
 
     </section>
 
@@ -1516,28 +1457,28 @@
           <h2 class="section-title" style="margin-bottom:12px;">Select Ride Type</h2>
           <div class="grid-3" style="grid-template-columns:1fr;gap:10px;" id="rideServiceOptions">
             <button class="service-card selected" type="button" data-ride-type="bike" style="flex-direction:row;align-items:center;">
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="46" r="9" stroke="currentColor" stroke-width="3.5"/><circle cx="50" cy="46" r="9" stroke="currentColor" stroke-width="3.5"/><path d="M14 46l10-18h12l14 18M24 28l-5-7h9m8 7 5-9h7m-22 9 10 18m-10-18-7 18h-8m25-18h-9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="12" r="4" fill="#F28A24"/><path d="M31 18l-7 7 8 6 7-5 5 2" stroke="#F28A24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Bike Ride</div>
-                <div class="service-desc">👤×1 &middot; 1 passenger only · ₹8.10 / km</div>
+                <div class="service-desc"><span class="capacity-mark"><svg viewBox="0 0 20 22" fill="none" aria-hidden="true"><circle cx="10" cy="5" r="3.2" fill="currentColor"/><path d="M4 19v-3.5a6 6 0 0 1 12 0V19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>1 passenger</span> &middot; ₹8.10 / km</div>
               </div>
               <span class="badge badge-blue">₹8.10/km</span>
             </button>
 
             <button class="service-card" type="button" data-ride-type="auto" style="flex-direction:row;align-items:center;">
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V9a4 4 0 0 1 4-4h6l4 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 43V25c0-5 4-9 9-9h24l12 12v15H9Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 17v15h30M12 36h40M25 17v15m13-15v15" stroke="currentColor" stroke-width="2.5"/><circle cx="19" cy="45" r="6" fill="#fff" stroke="currentColor" stroke-width="3.5"/><circle cx="48" cy="45" r="6" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M29 9h7" stroke="#F28A24" stroke-width="4" stroke-linecap="round"/><path d="M32 5v8" stroke="#F28A24" stroke-width="3" stroke-linecap="round"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Auto / E-Rickshaw</div>
-                <div class="service-desc">👤×4 &middot; Whole vehicle (4 passengers together) · ₹18/km</div>
+                <div class="service-desc"><span class="capacity-mark"><span class="capacity-people" aria-label="4 passengers"><svg viewBox="0 0 16 20" fill="currentColor"><circle cx="8" cy="4" r="3"/><path d="M2 18v-3a6 6 0 0 1 12 0v3Z"/></svg><svg viewBox="0 0 16 20" fill="currentColor"><circle cx="8" cy="4" r="3"/><path d="M2 18v-3a6 6 0 0 1 12 0v3Z"/></svg><svg viewBox="0 0 16 20" fill="currentColor"><circle cx="8" cy="4" r="3"/><path d="M2 18v-3a6 6 0 0 1 12 0v3Z"/></svg><svg viewBox="0 0 16 20" fill="currentColor"><circle cx="8" cy="4" r="3"/><path d="M2 18v-3a6 6 0 0 1 12 0v3Z"/></svg></span>4 passengers</span> &middot; Whole vehicle · ₹18/km</div>
               </div>
               <span class="badge badge-blue">₹18/km</span>
             </button>
 
             <button class="service-card" type="button" data-ride-type="car" disabled aria-disabled="true" style="flex-direction:row;align-items:center;opacity:0.65;cursor:not-allowed;">
-              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></div>
+              <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 39l5-15c1-3 4-5 7-5h24c3 0 6 2 8 5l5 15v8H8v-8Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 25h30l5 13H12l5-13Z" fill="#dce9ff" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="47" r="6" fill="#fff" stroke="currentColor" stroke-width="3.5"/><circle cx="47" cy="47" r="6" fill="#fff" stroke="currentColor" stroke-width="3.5"/></svg></div>
               <div style="flex:1;">
                 <div class="service-title">Car Ride</div>
-                <div class="service-desc">👤×8 &middot; Up to 8 passengers</div>
+                <div class="service-desc">Passenger capacity to be confirmed</div>
               </div>
               <span class="badge badge-orange">Coming Soon</span>
             </button>
@@ -1685,7 +1626,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Parcel Delivery</h1>
-          <p class="page-subtitle">Send local parcels safely with sender/receiver verification and delivery OTP protection.</p>
+          <p class="page-subtitle">Prepare a parcel request. Final fare and acceptance must be confirmed by the live service.</p>
         </div>
         <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
       </div>
@@ -1694,7 +1635,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h2 class="section-title">Parcel Details</h2>
-            <span class="badge badge-blue">₹30 / km</span>
+            <span class="badge badge-blue">Fare to be confirmed</span>
           </div>
           <form id="parcelForm" novalidate>
             <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Sender Information</h3>
@@ -1750,8 +1691,8 @@
               </div>
             </div>
             <div class="info-box info-blue" id="parcelFareBox" style="margin-bottom:14px;justify-content:space-between;align-items:center;">
-              <span>Parcel Delivery Rate: <strong>₹30 / km</strong></span>
-              <strong id="parcelFareEstimate" style="font-size:15px;color:var(--royal);">₹0</strong>
+              <span>Parcel delivery fare</span>
+              <strong id="parcelFareEstimate" style="font-size:15px;color:var(--royal);">To be confirmed</strong>
             </div>
 
             <div class="form-group">
@@ -1782,7 +1723,7 @@
 
         <div class="card">
           <h2 class="section-title" style="margin-bottom:12px;">Parcel Tracking Timeline</h2>
-          <p class="page-subtitle" style="margin-bottom:16px;">Once a parcel request is accepted, your live tracking ID and status will appear here.</p>
+          <p class="page-subtitle" style="margin-bottom:16px;">Local test records on this device may appear here. Live tracking requires the connected booking backend.</p>
           <div class="timeline">
             <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Request received</div><div class="timeline-sub">Awaiting confirmation &amp; pricing</div></div>
             <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Pickup scheduled</div><div class="timeline-sub">Rider assigned for collection</div></div>
@@ -1858,7 +1799,7 @@
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <div class="empty-title" id="bookingsEmptyTitle">No bookings found</div>
-          <div class="empty-desc">After booking a parcel or ride, you can track complete handover status, assigned agent name, delivery charge, and download the PDF shipping label right here.</div>
+          <div class="empty-desc">When the live booking backend is connected, accepted rides and parcels will appear here with verified status updates. Local parcel test records are stored only on this device.</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
             <button class="btn btn-primary btn-sm" type="button" data-nav="parcel">Send a parcel</button>
             <button class="btn btn-outline btn-sm" type="button" data-nav="book">Book a ride</button>
@@ -2318,7 +2259,6 @@
           srv_parcel: 'Parcel Delivery',
           srv_parcel_desc: 'Safe local parcel pickup & OTP-verified drop.',
           fare_tbc: 'Fare to be confirmed',
-          your_activity: 'Your Activity',
           stat_total: 'Total bookings',
           stat_completed: 'Completed trips',
           stat_active: 'Active booking',
@@ -2411,10 +2351,10 @@
         car: {
           name: 'Car Ride',
           rateLabel: 'Coming Soon',
-          maxPassengers: 8,
-          ruleText: 'Car Ride (up to 8 passengers) is Coming Soon. Pricing is not active yet.',
-          passengerHint: 'Up to 8 passengers (Coming Soon).',
-          noteText: 'Car Ride is currently Coming Soon.'
+          maxPassengers: 1,
+          ruleText: 'Car Ride is Coming Soon. Passenger capacity and pricing will be announced after confirmation.',
+          passengerHint: 'Passenger capacity to be confirmed.',
+          noteText: 'Car Ride is currently Coming Soon. Passenger capacity and fare are not finalized.'
         }
       };
 
@@ -2625,9 +2565,9 @@
       });
 
       /* ----------------------------------------------------------------------
-         PARCEL ₹30/KM FARE, TRACKING TIMELINE & PDF SHIPPING LABEL (v9)
+         PARCEL REQUEST PREVIEW & LOCAL TEST RECORDS
+         Parcel pricing is not finalized; do not calculate or advertise a rate.
          ---------------------------------------------------------------------- */
-      const PARCEL_RATE_PER_KM = 30;
       const PARCEL_STORE_KEY = 'yr_parcel_orders_v1';
       let latestParcelOrder = null;
 
@@ -2647,16 +2587,8 @@
       }
 
       function updateParcelFare() {
-        const distEl = $('pDistance');
         const estEl = $('parcelFareEstimate');
-        if (!distEl || !estEl) return;
-        const dist = parseFloat(distEl.value) || 0;
-        const total = Math.round(dist * PARCEL_RATE_PER_KM);
-        estEl.textContent = dist > 0 ? ('₹' + total + ' (' + dist + ' km × ₹30)') : '₹0';
-      }
-
-      if ($('pDistance')) {
-        $('pDistance').addEventListener('input', updateParcelFare);
+        if (estEl) estEl.textContent = 'To be confirmed';
       }
 
       function openPrintableLabel(order) {
@@ -2689,7 +2621,7 @@
               <div class="row"><span>Weight</span><strong>${esc(order.weight)} kg</strong></div>
               <div class="row"><span>Category</span><strong>${esc(order.category)}</strong></div>
               <div class="row"><span>Distance</span><strong>${esc(order.distance)} km</strong></div>
-              <div class="row"><span>Delivery Charge (₹30/km)</span><strong>₹${esc(order.amount)}</strong></div>
+              <div class="row"><span>Delivery Charge</span><strong>To be confirmed</strong></div>
               <div class="row"><span>Booking Date</span><strong>${esc(order.createdAt)}</strong></div>
               ${order.notes ? `<div class="row"><span>Notes</span><strong>${esc(order.notes)}</strong></div>` : ''}
             </div>
@@ -2728,16 +2660,16 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <div>
                 <strong style="font-size:15px;color:var(--navy);">Parcel &middot; ${esc(o.id)}</strong>
-                <div style="font-size:12px;color:var(--text-sec);">${esc(o.createdAt)} &middot; ${esc(o.distance)} km &middot; <strong>₹${esc(o.amount)}</strong> (₹30/km)</div>
+                <div style="font-size:12px;color:var(--text-sec);">${esc(o.createdAt)} &middot; ${esc(o.distance)} km &middot; <strong>Fare to be confirmed</strong></div>
               </div>
-              <span class="badge badge-blue">Booked / Ready for Pickup</span>
+              <span class="badge badge-blue">Local test record — not submitted</span>
             </div>
             <div style="font-size:13px;color:var(--text);margin-bottom:12px;">
               <strong>From:</strong> ${esc(o.senderName)} (${esc(o.pickupAddr)})<br />
               <strong>To:</strong> ${esc(o.recvName)} (${esc(o.dropAddr)})
             </div>
             <div class="timeline" style="margin-bottom:14px;">
-              <div class="timeline-item done"><span class="timeline-dot"></span><div class="timeline-title">Order Placed</div><div class="timeline-sub">Booking confirmed &middot; Charge: ₹${esc(o.amount)}</div></div>
+              <div class="timeline-item done"><span class="timeline-dot"></span><div class="timeline-title">Local Test Record</div><div class="timeline-sub">Not submitted to the YOUR RIDE operations system.</div></div>
               <div class="timeline-item active"><span class="timeline-dot"></span><div class="timeline-title">Pickup &amp; Handover Pending</div><div class="timeline-sub">Assigned courier agent name will appear here</div></div>
               <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">In Transit (Handover Verified)</div><div class="timeline-sub">Who handed over &amp; received the parcel will be recorded here</div></div>
               <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Out for Delivery &amp; Delivered</div><div class="timeline-sub">Completed after receiver verification</div></div>
@@ -2770,7 +2702,7 @@
           return;
         }
         const dist = parseFloat($('pDistance').value) || 0;
-        const amount = Math.round(dist * PARCEL_RATE_PER_KM);
+        const amount = null;
         const order = {
           id: 'YR-P-' + Math.floor(100000 + Math.random() * 900000),
           senderName: $('pSenderName').value.trim(),
@@ -2784,6 +2716,7 @@
           category: $('pCategory').value,
           notes: $('pNotes').value.trim(),
           amount,
+          recordType: 'local-test-only',
           createdAt: new Date().toLocaleString('en-IN')
         };
         const list = loadParcelOrders();
@@ -2792,11 +2725,10 @@
         latestParcelOrder = order;
 
         $('parcelTrackingIdText').textContent = order.id;
-        $('parcelPaidChargeText').textContent = '₹' + order.amount;
+        $('parcelPaidChargeText').textContent = 'Fare to be confirmed';
         $('parcelLabelReadyBox').style.display = 'flex';
         renderBookingsList('');
-        syncHomeActivityStats();
-        showToast('Parcel booked! You can now download your PDF shipping label.');
+          showToast('Local test record saved on this device only. It was not sent to YOUR RIDE.');
       });
 
       // Bookings filter tabs
@@ -2853,8 +2785,8 @@
 
       /* ----------------------------------------------------------------------
          ADVERTISEMENT POSTER SLIDER (Homepage — Reads Admin Config)
-         NOTE: Replace the three `url` values below with your actual
-         GitHub repository public URLs or relative paths if different.
+         NOTE: The uploaded file IDs are not public image URLs. Add the actual
+         GitHub Pages/public repository paths in Admin poster settings before display.
          ---------------------------------------------------------------------- */
       const AD_STORAGE_KEY = 'yr_ad_slider_config_v1';
       const DEFAULT_AD_CONFIG = {
@@ -2864,19 +2796,19 @@
           {
             id: 'poster-1',
             title: 'YOUR RIDE Poster 1',
-            url: 'file_00000000df14820bad85904c0de3c00b.png',
+            url: '',
             alt: 'YOUR RIDE Advertisement Poster 1'
           },
           {
             id: 'poster-2',
             title: 'YOUR RIDE Poster 2',
-            url: 'file_000000007ee8820babffb55385aae3da.png',
+            url: '',
             alt: 'YOUR RIDE Advertisement Poster 2'
           },
           {
             id: 'poster-3',
             title: 'YOUR RIDE Poster 3',
-            url: 'file_00000000974c820ba0c060f8d8ec56fd.png',
+            url: '',
             alt: 'YOUR RIDE Advertisement Poster 3'
           }
         ]
@@ -3016,16 +2948,6 @@
       }
 
 
-      function syncHomeActivityStats() {
-        const orders = loadParcelOrders();
-        if ($('homeStatTotal')) $('homeStatTotal').textContent = String(orders.length);
-        if ($('homeStatActive')) {
-          $('homeStatActive').textContent = orders.length ? orders[orders.length - 1].id : 'None yet';
-          $('homeStatActive').style.color = orders.length ? 'var(--royal)' : 'var(--text-sec)';
-        }
-      }
-
-
       function syncNetworkStatus() {
         const banner = $('offlineBanner');
         if (!banner) return;
@@ -3036,7 +2958,6 @@
       syncNetworkStatus();
 
       // Init
-      syncHomeActivityStats();
       initAdSlider();
       renderBookingsList('');
       setGreeting();
