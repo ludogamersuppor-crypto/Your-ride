@@ -1,324 +1,2178 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#102a56">
-<meta name="description" content="YOUR RIDE — Your Journey, Our Responsibility. Book rides and parcel delivery.">
-<title>YOUR RIDE | Customer Portal</title>
-<style>
-:root{
- --navy:#102a56;--navy2:#173b73;--blue:#2368d8;--blue2:#eaf2ff;--orange:#ff8a24;
- --ink:#17243a;--muted:#6d7890;--line:#e5eaf2;--bg:#f4f7fb;--white:#fff;
- --green:#15966a;--red:#d94b55;--amber:#b87912;--shadow:0 12px 34px rgba(18,42,86,.09);
- --radius:20px;--safe-bottom:env(safe-area-inset-bottom,0px)
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}.strong{font-weight:750}
-.app{min-height:100vh}.topbar{height:68px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--blue),var(--navy));color:#fff;display:grid;place-items:center;font-size:21px;font-weight:900;box-shadow:0 6px 16px #2368d833}
-.brandname{font-weight:900;letter-spacing:1.3px;color:var(--navy);font-size:17px}.tagline{font-size:10px;color:var(--muted);margin-top:-3px}
-.top-actions{display:flex;align-items:center;gap:9px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--navy);position:relative}.dot{position:absolute;width:8px;height:8px;background:var(--orange);border-radius:50%;right:8px;top:7px}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:800;border:0}
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1440px;margin:auto;min-height:calc(100vh - 68px)}
-.sidebar{padding:22px 14px;border-right:1px solid var(--line);background:#fff}.side-label{font-size:10px;letter-spacing:1.5px;color:#9aa4b5;font-weight:800;padding:10px 13px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{border:0;background:transparent;color:#5e6b82;text-align:left;padding:12px 14px;border-radius:13px;font-weight:650;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}.nav .ico{width:22px;text-align:center;font-size:17px}.side-foot{margin:30px 8px 0;padding:15px;border-radius:16px;background:#f4f7fc;font-size:12px;color:var(--muted)}
-main{padding:25px 28px 95px;min-width:0}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
-.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}.pagehead h1{font-size:25px;margin:0;color:var(--navy);letter-spacing:-.5px}.pagehead p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn.primary{background:var(--blue);color:white;box-shadow:0 5px 12px #2368d82b}.btn.primary:hover{background:#1558c4}.btn.dark{background:var(--navy);color:white}.btn.orange{background:var(--orange);color:#fff}.btn.soft{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%}.btn.sm{padding:8px 11px;font-size:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 3px 14px #102a5608}.grid{display:grid;gap:16px}.grid.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.two{grid-template-columns:1.25fr .75fr}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.stat{display:flex;align-items:center;gap:13px}.stat-icon{width:44px;height:44px;border-radius:14px;background:var(--blue2);display:grid;place-items:center;font-size:20px}.stat strong{display:block;font-size:22px;color:var(--navy);line-height:1.15}.stat span{font-size:12px;color:var(--muted)}
-.hero{border-radius:24px;padding:25px;background:linear-gradient(115deg,#102a56,#1d58a8);color:white;position:relative;overflow:hidden;margin-bottom:18px}.hero:after{content:"";position:absolute;width:240px;height:240px;border:34px solid #ffffff12;border-radius:50%;right:-55px;top:-105px}.hero h2{font-size:23px;margin:0 0 5px}.hero p{margin:0;color:#d8e6ff;font-size:13px}.hero .btn{margin-top:18px;position:relative;z-index:1}
-.section-title{font-size:16px;font-weight:850;color:var(--navy);margin:0 0 13px;display:flex;justify-content:space-between;align-items:center}
-.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{border:1px solid var(--line);border-radius:17px;padding:17px 10px;text-align:center;background:#fff;transition:.15s}.service:hover,.service.selected{border-color:#8db5fa;background:#f4f8ff;transform:translateY(-2px)}.service .emoji{font-size:28px;display:block;margin-bottom:7px}.service b{display:block;color:var(--navy);font-size:13px}.service small{color:var(--muted);font-size:11px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:750;color:#4f5d74}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe5ef;border-radius:12px;padding:12px 13px;background:#fff;outline:none;color:var(--ink);min-width:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7ba8f4;box-shadow:0 0 0 3px #2368d812}.field textarea{resize:vertical;min-height:75px}.field input[readonly]{background:#f7f9fc}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.addressbox{border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:12px}.addressrow{display:flex;gap:10px;align-items:center}.pin{width:30px;height:30px;border-radius:10px;background:#eef4ff;color:var(--blue);display:grid;place-items:center;flex-shrink:0}.addressrow input{border:0!important;padding:7px 2px!important;box-shadow:none!important}.map-placeholder{min-height:185px;border-radius:16px;background:linear-gradient(135deg,#e7eef7,#dce8f5);border:1px dashed #aabbd2;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#53657f;position:relative;overflow:hidden}.map-placeholder:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#fff8 1px,transparent 1px),linear-gradient(90deg,#fff8 1px,transparent 1px);background-size:28px 28px;opacity:.7}.map-placeholder>div{position:relative;z-index:1}.map-placeholder .map-pin{font-size:30px}
-.notice{padding:12px 14px;border-radius:13px;background:#fff8e9;border:1px solid #f5dfad;color:#795718;font-size:12px;margin:12px 0}.notice.info{background:#eef5ff;border-color:#d4e4ff;color:#315b97}.notice.success{background:#eaf8f2;border-color:#c9eddd;color:#18704f}.notice.error{background:#fff0f0;border-color:#ffd5d5;color:#a8323a}
-.pricebox{background:#f5f8fd;border-radius:15px;padding:15px}.price-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}.price-line.total{border-top:1px dashed #cbd5e4;margin-top:7px;padding-top:12px;font-weight:850;font-size:17px;color:var(--navy)}
-.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;background:#fafbfd}td{color:#35445c}.status{display:inline-flex;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;background:#edf2f9;color:#53627b}.status.green{background:#e9f8f1;color:#13835b}.status.orange{background:#fff3e6;color:#b96a13}.status.red{background:#fff0f0;color:#c23e47}.status.blue{background:#eaf2ff;color:#2368d8}
-.listitem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border-bottom:0}.listleft{display:flex;align-items:center;gap:11px;min-width:0}.listicon{width:38px;height:38px;border-radius:12px;background:#f0f4fb;display:grid;place-items:center;flex-shrink:0}.listitem b{font-size:13px;display:block}.listitem small{font-size:11px;color:var(--muted)}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.tab{border:1px solid var(--line);background:#fff;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:750;color:#647087}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty span{font-size:32px;display:block;margin-bottom:8px}.empty b{color:var(--navy);display:block;margin-bottom:3px}
-.modalback{position:fixed;inset:0;background:#09182dcc;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:22px;box-shadow:0 25px 70px #0004}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0;color:var(--navy)}.close{border:0;background:#f1f4f8;border-radius:10px;width:34px;height:34px;font-size:18px}
-.bottomnav{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:25;padding:7px 5px calc(7px + var(--safe-bottom));justify-content:space-around}.bottomnav button{border:0;background:none;color:#8792a5;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:50px}.bottomnav button span{font-size:19px}.bottomnav button.active{color:var(--blue);font-weight:800}
-.authscreen{min-height:100vh;background:linear-gradient(140deg,#0e2550,#1d58a8);display:grid;place-items:center;padding:22px}.authbox{width:min(440px,100%);background:#fff;border-radius:25px;padding:28px;box-shadow:0 25px 80px #00143866}.authbrand{text-align:center;margin-bottom:22px}.authbrand .brandmark{margin:0 auto 10px;width:58px;height:58px;font-size:28px}.authbrand h1{margin:0;color:var(--navy);letter-spacing:2px}.authbrand p{margin:3px 0;color:var(--muted);font-size:12px}
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#172b4d;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:100;font-size:13px;max-width:90%;text-align:center}
-.qrbox{width:190px;height:190px;border:2px dashed #b8c6d9;border-radius:16px;margin:12px auto;display:grid;place-items:center;text-align:center;color:var(--muted);background:#f8fafd;padding:15px}
-.timeline{border-left:2px solid #d9e5f7;margin:15px 0 15px 8px;padding-left:18px}.step{position:relative;margin:0 0 17px}.step:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#a8b7cc;left:-24px;top:5px}.step.done:before{background:var(--green)}.step b{font-size:13px}.step small{display:block;color:var(--muted);font-size:11px}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-@media(max-width:980px){.layout{grid-template-columns:205px 1fr}.grid.stats{grid-template-columns:repeat(2,1fr)}.grid.two{grid-template-columns:1fr}.sidebar{padding:15px 9px}main{padding:20px}}
-@media(max-width:680px){.topbar{height:60px;padding:0 13px}.brandmark{width:36px;height:36px;border-radius:12px}.brandname{font-size:15px}.tagline{font-size:9px}.layout{display:block}.sidebar{display:none}main{padding:18px 13px 100px}.pagehead h1{font-size:22px}.grid.stats{gap:9px}.card{padding:15px;border-radius:17px}.service-grid{grid-template-columns:repeat(2,1fr)}.formrow{grid-template-columns:1fr}.bottomnav{display:flex}.hero{padding:21px}.hero h2{font-size:21px}.top-actions .desktop-only{display:none}}
-@media(min-width:681px){.mobile-only{display:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YOUR RIDE — Your Journey, Our Responsibility.</title>
+  <meta name="description" content="YOUR RIDE — Reliable ride booking and parcel delivery platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & TOKENS
+       ========================================================================== */
+    :root {
+      --navy: #102B63;
+      --royal: #1746A2;
+      --action: #2563EB;
+      --action-hover: #1D4ED8;
+      --soft-blue: #EAF1FF;
+      --white: #FFFFFF;
+      --bg: #F4F7FC;
+      --text: #17233D;
+      --text-sec: #71809A;
+      --border: #E7ECF4;
+      --orange: #FF8A26;
+      --orange-hover: #EA7612;
+      --pale-orange: #FFF1E5;
+      --success: #15966B;
+      --success-bg: #E8F8F2;
+      --warning: #B96A0A;
+      --warning-bg: #FEF6E7;
+      --error: #DC4C55;
+      --error-bg: #FDECEC;
+
+      --radius-card: 18px;
+      --radius-btn: 12px;
+      --radius-input: 11px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 2px 8px rgba(16, 43, 99, 0.04);
+      --shadow-md: 0 8px 24px rgba(16, 43, 99, 0.08);
+      --shadow-lg: 0 16px 40px rgba(16, 43, 99, 0.14);
+
+      --header-h: 64px;
+      --bottom-nav-h: 68px;
+      --max-w: 1200px;
+      --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+      overflow-x: hidden;
+    }
+    @media (min-width: 900px) {
+      body { padding-bottom: 40px; }
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--action); text-decoration: none; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    :focus-visible {
+      outline: 2px solid var(--action);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT & HEADER
+       ========================================================================== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 900px) {
+      .container { padding: 0 24px; }
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+    }
+    .header-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (min-width: 900px) {
+      .header-inner { padding: 0 24px; }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      text-align: left;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-sec);
+      display: none;
+    }
+    @media (min-width: 480px) {
+      .brand-tag { display: block; }
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+    }
+    .nav-link {
+      background: none;
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sec);
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover { color: var(--navy); background: var(--bg); }
+    .nav-link.active { color: var(--royal); background: var(--soft-blue); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--bg); border-color: #D5DDEB; }
+    .notif-dot {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      border: 1.5px solid var(--white);
+      display: none;
+    }
+    .lang-btn {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lang-btn:hover { background: var(--bg); }
+    .profile-pill {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .profile-pill:hover { background: var(--soft-blue); border-color: #C7D9FC; }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      box-shadow: 0 -4px 16px rgba(16, 43, 99, 0.05);
+    }
+    @media (min-width: 900px) {
+      .bottom-nav { display: none; }
+    }
+    .bottom-nav-btn {
+      background: none;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      color: var(--text-sec);
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+      min-height: 48px;
+    }
+    .bottom-nav-btn.active {
+      color: var(--royal);
+    }
+    .bottom-nav-btn svg { width: 21px; height: 21px; }
+
+    /* ==========================================================================
+       3. VIEWS, CARDS & TYPOGRAPHY
+       ========================================================================== */
+    .view { display: none; padding-top: 20px; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    @media (min-width: 900px) {
+      .page-title { font-size: 28px; }
+    }
+    .page-subtitle {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      margin-top: 4px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 12px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .section-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--action);
+      background: none;
+      border: 0;
+      padding: 4px 0;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 768px) {
+      .card { padding: 22px; }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+
+    /* ==========================================================================
+       4. BUTTONS, BADGES & INPUTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary { background: var(--action); color: var(--white); }
+    .btn-primary:hover:not(:disabled) { background: var(--action-hover); }
+    .btn-orange { background: var(--orange); color: var(--white); }
+    .btn-orange:hover:not(:disabled) { background: var(--orange-hover); }
+    .btn-secondary { background: var(--soft-blue); color: var(--royal); }
+    .btn-secondary:hover:not(:disabled) { background: #DCE8FF; }
+    .btn-outline { background: var(--white); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg); border-color: #CBD5E1; }
+    .btn-danger-outline { background: var(--white); color: var(--error); border-color: #F5C2C7; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--error-bg); }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; border-radius: 10px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .badge-blue { background: var(--soft-blue); color: var(--royal); }
+    .badge-orange { background: var(--pale-orange); color: #B45309; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-error { background: var(--error-bg); color: var(--error); }
+    .badge-neutral { background: #EEF2F7; color: var(--text-sec); }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      margin-top: 4px;
+    }
+    .form-error {
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      background: var(--white);
+      color: var(--text);
+      font-size: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .textarea { min-height: 92px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--action);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .input.invalid, .select.invalid, .textarea.invalid {
+      border-color: var(--error);
+    }
+
+    .input-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon-wrap .input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-sec);
+      pointer-events: none;
+      display: flex;
+    }
+    .input-icon-wrap .input { padding-left: 38px; }
+
+    /* ==========================================================================
+       5. HERO & DASHBOARD
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    @media (min-width: 768px) {
+      .hero {
+        padding: 34px 36px;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 32px; }
+    }
+    .hero p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-art {
+      display: none;
+      justify-content: flex-end;
+    }
+    @media (min-width: 768px) {
+      .hero-art { display: flex; }
+    }
+
+    .quick-book-card {
+      margin-top: 16px;
+      padding: 18px;
+    }
+    .quick-book-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 820px) {
+      .quick-book-grid {
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
+      }
+      .quick-book-grid .form-group { margin-bottom: 0; }
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+    .service-card:hover {
+      border-color: var(--action);
+      background: var(--soft-blue);
+      transform: translateY(-2px);
+    }
+    .service-card.selected {
+      border-color: var(--royal);
+      background: var(--soft-blue);
+      box-shadow: 0 0 0 2px rgba(23, 70, 162, 0.12);
+    }
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--soft-blue);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .service-card.selected .service-icon {
+      background: var(--royal);
+      color: var(--white);
+    }
+    .service-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .service-desc {
+      font-size: 12px;
+      color: var(--text-sec);
+      line-height: 1.4;
+    }
+    .service-rate {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--royal);
+      margin-top: auto;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-sec); font-weight: 500; }
+    .stat-value { font-size: 22px; font-weight: 800; color: var(--navy); }
+
+    /* ==========================================================================
+       6. EMPTY STATES, TABS, INFO BOXES & LISTS
+       ========================================================================== */
+    .empty-state {
+      text-align: center;
+      padding: 34px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--soft-blue);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+    .empty-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .empty-desc { font-size: 13px; color: var(--text-sec); max-width: 380px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--royal);
+      color: var(--white);
+      border-color: var(--royal);
+    }
+
+    .info-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+    .info-blue { background: var(--soft-blue); color: var(--navy); border: 1px solid #D1E1FF; }
+    .info-orange { background: var(--pale-orange); color: #7C3D04; border: 1px solid #FDE2C8; }
+    .info-success { background: var(--success-bg); color: #0E6245; border: 1px solid #C2EBD9; }
+    .info-warning { background: var(--warning-bg); color: #8A4F07; border: 1px solid #F7DFB3; }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #EEF3FB 0%, #E3ECF8 100%);
+      border: 1px dashed #B6C7E2;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-sec);
+    }
+
+    .fare-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .fare-row:last-child { border-bottom: 0; }
+    .fare-total {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-top: 12px;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-item {
+      width: 100%;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      color: var(--text);
+      transition: background 0.12s ease;
+    }
+    .menu-item:last-child { border-bottom: 0; }
+    .menu-item:hover { background: var(--bg); border-radius: 10px; }
+    .menu-item-left { display: flex; align-items: center; gap: 12px; }
+    .menu-item-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--soft-blue);
+      color: var(--royal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .menu-item-title { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .menu-item-sub { font-size: 12px; color: var(--text-sec); }
+
+    .stepper {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+    .step-pill {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sec);
+      text-align: center;
+    }
+    .step-pill.active {
+      background: var(--soft-blue);
+      border-color: var(--royal);
+      color: var(--royal);
+    }
+    .step-pill.done {
+      background: var(--success-bg);
+      border-color: #B7E5D1;
+      color: var(--success);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      font-size: 13px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -22px;
+      top: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--border);
+    }
+    .timeline-item.active .timeline-dot {
+      border-color: var(--action);
+      background: var(--soft-blue);
+    }
+    .timeline-item.done .timeline-dot {
+      border-color: var(--success);
+      background: var(--success);
+    }
+    .timeline-title { font-weight: 700; color: var(--navy); }
+    .timeline-sub { font-size: 12px; color: var(--text-sec); }
+
+    /* ==========================================================================
+       7. MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(16, 43, 99, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 600px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: var(--white);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px 22px 0 0;
+      padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      box-shadow: var(--shadow-lg);
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      .modal-panel { border-radius: 22px; padding: 26px; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; padding-right: 36px; }
+    .modal-sub { font-size: 13px; color: var(--text-sec); margin-bottom: 18px; }
+
+    .google-btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid #DADCE0;
+      background: var(--white);
+      color: #1F2937;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .google-btn:hover { background: #F8FAFC; box-shadow: var(--shadow-sm); }
+
+    .divider-or {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-sec);
+      font-size: 12px;
+      margin: 16px 0;
+    }
+    .divider-or::before, .divider-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--action);
+      flex-shrink: 0;
+    }
+    .site-footer {
+      margin-top: 36px;
+      padding: 20px 0 12px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sec);
+    }
+  </style>
 </head>
 <body>
-<div id="authScreen" class="authscreen">
- <div class="authbox">
-  <div class="authbrand"><div class="brandmark">YR</div><h1>YOUR RIDE</h1><p>Your Journey, Our Responsibility.</p></div>
-  <div class="notice info">Customer Portal preview — Authentication Firebase से connect होने के बाद ही real login होगा।</div>
-  <div class="field"><label>Mobile Number</label><input id="loginPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
-  <button class="btn primary full" onclick="demoLogin()">Continue with Mobile OTP (Preview)</button>
-  <div style="display:flex;align-items:center;gap:10px;margin:15px 0;color:#9aa4b5;font-size:11px"><hr style="flex:1"> OR <hr style="flex:1"></div>
-  <button class="btn ghost full" onclick="toast('Google Sign-In Firebase Authentication जोड़ने के बाद काम करेगा।')">🌐 Continue with Google</button>
-  <p class="tiny muted" style="text-align:center;margin:17px 0 0">By continuing, you agree to the Terms & Privacy Policy.</p>
- </div>
-</div>
-<div id="app" class="app hidden">
-<header class="topbar">
- <div class="brand"><div class="brandmark">YR</div><div><div class="brandname">YOUR RIDE</div><div class="tagline">Your Journey, Our Responsibility.</div></div></div>
- <div class="top-actions">
-  <button class="iconbtn" title="Notifications" onclick="go('notifications')">♧<i class="dot"></i></button>
-  <button class="avatar" onclick="go('account')" id="avatar">C</button>
- </div>
-</header>
-<div class="layout">
-<aside class="sidebar">
- <div class="side-label">CUSTOMER MENU</div>
- <nav class="nav" id="sideNav">
-  <button class="active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>Dashboard</button>
-  <button data-page="book" onclick="go('book')"><span class="ico">＋</span>Book a Ride</button>
-  <button data-page="bookings" onclick="go('bookings')"><span class="ico">▤</span>My Bookings</button>
-  <button data-page="payments" onclick="go('payments')"><span class="ico">₹</span>Payments</button>
-  <button data-page="parcel" onclick="go('parcel')"><span class="ico">▣</span>Parcel Delivery</button>
-  <button data-page="support" onclick="go('support')"><span class="ico">☏</span>Help & Support</button>
-  <button data-page="saved" onclick="go('saved')"><span class="ico">⌖</span>Saved Addresses</button>
-  <button data-page="offers" onclick="go('offers')"><span class="ico">％</span>Offers</button>
-  <button data-page="notifications" onclick="go('notifications')"><span class="ico">♧</span>Notifications</button>
-  <button data-page="account" onclick="go('account')"><span class="ico">◉</span>My Account</button>
- </nav>
- <div class="side-foot"><b style="color:var(--navy)">Need help?</b><br>Our support team is here to help with bookings and payments.<br><button class="btn soft sm" style="margin-top:10px" onclick="go('support')">Contact Support</button></div>
-</aside>
-<main>
-<section class="page active" id="page-home">
- <div class="hero"><h2 id="greeting">Welcome to YOUR RIDE 👋</h2><p>Your next journey starts here. Safe, simple and transparent.</p><button class="btn orange" onclick="go('book')">＋ Book Your Ride</button></div>
- <div class="grid stats">
-  <div class="card stat"><div class="stat-icon">🚕</div><div><strong id="statTotal">0</strong><span>Total bookings</span></div></div>
-  <div class="card stat"><div class="stat-icon">✓</div><div><strong id="statDone">0</strong><span>Completed</span></div></div>
-  <div class="card stat"><div class="stat-icon">₹</div><div><strong id="statPaid">₹0</strong><span>Total paid (preview)</span></div></div>
-  <div class="card stat"><div class="stat-icon">🎟️</div><div><strong>0</strong><span>Active coupons</span></div></div>
- </div>
- <div style="height:18px"></div>
- <div class="grid two">
-  <div class="card">
-   <div class="section-title">Choose your service <span class="small muted">Book in a few steps</span></div>
-   <div class="service-grid">
-    <button class="service" onclick="chooseService('Bike')"><span class="emoji">🏍️</span><b>Bike</b><small>1 passenger</small></button>
-    <button class="service" onclick="chooseService('Auto / E-Rickshaw')"><span class="emoji">🛺</span><b>Auto / E-Rickshaw</b><small>Whole vehicle</small></button>
-    <button class="service" onclick="chooseService('Car')"><span class="emoji">🚘</span><b>Car</b><small>Coming soon</small></button>
-    <button class="service" onclick="chooseService('Parcel')"><span class="emoji">📦</span><b>Parcel</b><small>Send a parcel</small></button>
-   </div>
-   <div class="notice info">Bike: ₹8.10/km. Auto / E-Rickshaw: ₹18/km for the complete vehicle (up to 4 passengers together). Final fare rules and route distance must be confirmed before a live booking.</div>
+
+  <!-- ========================================================================
+       STICKY HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-nav="home" aria-label="YOUR RIDE Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18C5 13 9 11 12 9C15 7 19 6 19 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="5.5" cy="18" r="2.5" fill="#FF8A26"/>
+            <circle cx="18.5" cy="6" r="2.5" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">YOUR RIDE</span>
+          <span class="brand-tag" data-i18n="tagline">Your Journey, Our Responsibility.</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <button class="nav-link active" type="button" data-nav="home" data-i18n="nav_home">Home</button>
+        <button class="nav-link" type="button" data-nav="book" data-i18n="nav_book">Book Ride</button>
+        <button class="nav-link" type="button" data-nav="parcel" data-i18n="nav_parcel">Parcel</button>
+        <button class="nav-link" type="button" data-nav="bookings" data-i18n="nav_bookings">Bookings</button>
+        <button class="nav-link" type="button" data-nav="payments" data-i18n="nav_payments">Payments</button>
+        <button class="nav-link" type="button" data-nav="support" data-i18n="nav_support">Support</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" type="button" id="langToggle" aria-label="Switch Language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">हिं</span>
+        </button>
+        <button class="icon-btn" type="button" data-nav="notifications" aria-label="Notifications">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <button class="profile-pill" type="button" id="headerAccountBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="headerAccountText" data-i18n="sign_in">Sign in</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         VIEW 1: HOME DASHBOARD
+         ====================================================================== -->
+    <section id="view-home" class="view active" aria-label="Home Dashboard">
+      <div class="hero">
+        <div>
+          <span class="hero-eyebrow" id="greetingText">Welcome to YOUR RIDE</span>
+          <h1 data-i18n="hero_title">Where would you like to go today?</h1>
+          <p data-i18n="hero_sub">Safe, reliable local rides and parcel delivery with transparent pricing. Book in seconds — no waiting wall.</p>
+          <div class="hero-actions">
+            <button class="btn btn-orange" type="button" data-nav="book" data-i18n="cta_book_ride">Book a ride</button>
+            <button class="btn" type="button" data-nav="parcel" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);" data-i18n="cta_send_parcel">Send a parcel</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg width="240" height="150" viewBox="0 0 240 150" fill="none">
+            <rect x="10" y="18" width="220" height="114" rx="20" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+            <path d="M36 104 C74 104, 86 52, 128 52 C164 52, 174 84, 204 84" stroke="#FF8A26" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <circle cx="36" cy="104" r="9" fill="#FFFFFF"/>
+            <circle cx="36" cy="104" r="4" fill="#1746A2"/>
+            <circle cx="204" cy="84" r="9" fill="#FF8A26"/>
+            <circle cx="204" cy="84" r="4" fill="#FFFFFF"/>
+            <rect x="92" y="34" width="66" height="24" rx="12" fill="rgba(255,255,255,0.95)"/>
+            <text x="125" y="50" text-anchor="middle" fill="#102B63" font-size="11" font-weight="700" font-family="Inter, sans-serif">YOUR RIDE</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Quick Booking Card -->
+      <div class="card quick-book-card">
+        <form id="quickBookForm" novalidate>
+          <div class="quick-book-grid">
+            <div class="form-group">
+              <label class="form-label" for="qbPickup" data-i18n="pickup_label">Pickup location</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <input class="input" type="text" id="qbPickup" placeholder="Enter pickup location" data-i18n-placeholder="pickup_ph" autocomplete="street-address" required />
+              </div>
+              <div class="form-error" id="qbPickupErr">Please enter a pickup location.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qbDrop" data-i18n="drop_label">Drop location</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <input class="input" type="text" id="qbDrop" placeholder="Enter drop location" data-i18n-placeholder="drop_ph" autocomplete="street-address" required />
+              </div>
+              <div class="form-error" id="qbDropErr">Please enter a drop location.</div>
+            </div>
+            <button class="btn btn-primary" type="submit" style="min-width:140px;" data-i18n="continue_btn">Continue</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Services -->
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="our_services">Our Services</h2>
+      </div>
+      <div class="grid-4">
+        <button class="service-card" type="button" data-select-service="bike">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+          </div>
+          <div class="service-title" data-i18n="srv_bike">Bike Ride</div>
+          <div class="service-desc" data-i18n="srv_bike_desc">Quick solo travel. Strictly 1 passenger.</div>
+          <div class="service-rate">₹8.10 / km</div>
+        </button>
+
+        <button class="service-card" type="button" data-select-service="auto">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V9a4 4 0 0 1 4-4h6l4 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>
+          </div>
+          <div class="service-title" data-i18n="srv_auto">Auto / E-Rickshaw</div>
+          <div class="service-desc" data-i18n="srv_auto_desc">Whole vehicle for up to 4 passengers together.</div>
+          <div class="service-rate">₹18.00 / km</div>
+        </button>
+
+        <button class="service-card" type="button" data-select-service="car">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+          </div>
+          <div class="service-title" data-i18n="srv_car">Car Ride</div>
+          <div class="service-desc" data-i18n="srv_car_desc">Comfortable ride for families and longer trips.</div>
+          <div class="service-rate" style="color:var(--text-sec);" data-i18n="fare_tbc">Fare to be confirmed</div>
+        </button>
+
+        <button class="service-card" type="button" data-select-service="parcel">
+          <div class="service-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="service-title" data-i18n="srv_parcel">Parcel Delivery</div>
+          <div class="service-desc" data-i18n="srv_parcel_desc">Safe local parcel pickup &amp; OTP-verified drop.</div>
+          <div class="service-rate" style="color:var(--text-sec);" data-i18n="fare_tbc">Fare to be confirmed</div>
+        </button>
+      </div>
+
+      <!-- Dashboard Summary -->
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="your_activity">Your Activity</h2>
+      </div>
+      <div class="grid-3">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="stat_total">Total bookings</span>
+          <span class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="stat_completed">Completed trips</span>
+          <span class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="stat_active">Active booking</span>
+          <span class="stat-value" style="font-size:16px;color:var(--text-sec);margin-top:6px;" data-i18n="none_yet">None yet</span>
+        </div>
+      </div>
+
+      <!-- Recent Bookings & Offers/Safety -->
+      <div class="grid-2" style="margin-top:16px;">
+        <div class="card">
+          <div class="section-head" style="margin:0 0 10px;">
+            <h3 class="section-title" style="font-size:16px;" data-i18n="recent_bookings">Recent Bookings</h3>
+            <button class="section-link" type="button" data-nav="bookings" data-i18n="view_all">View all</button>
+          </div>
+          <div class="empty-state" style="padding:22px 12px;">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="empty-title" data-i18n="no_bookings_title">No bookings yet</div>
+            <div class="empty-desc" data-i18n="no_bookings_desc">Sign in to view your trip history, or start your first ride booking now.</div>
+            <button class="btn btn-secondary btn-sm" type="button" data-nav="book" data-i18n="cta_book_ride">Book a ride</button>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="section-head" style="margin:0;">
+            <h3 class="section-title" style="font-size:16px;" data-i18n="offers_title">Offers &amp; Updates</h3>
+            <button class="section-link" type="button" data-nav="offers" data-i18n="view_all">View all</button>
+          </div>
+          <div class="info-box info-blue">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <span data-i18n="no_offers_msg">No active promotional offers right now. Verified offers will appear here when published.</span>
+          </div>
+          <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-outline btn-sm" type="button" data-nav="safety" data-i18n="safety_centre">Safety Centre</button>
+            <button class="btn btn-outline btn-sm" type="button" data-nav="support" data-i18n="help_centre">Help Centre</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: BOOK A RIDE (STEP-BY-STEP FLOW)
+         ====================================================================== -->
+    <section id="view-book" class="view" aria-label="Book a Ride">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="book_title">Book a Ride</h1>
+          <p class="page-subtitle" data-i18n="book_sub">Choose your vehicle, enter pickup and drop locations, and review transparent fare details.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home" data-i18n="back_home">Back to Home</button>
+      </div>
+
+      <div class="stepper" role="tablist" aria-label="Booking steps">
+        <div class="step-pill active" id="stepPill1">1. Service</div>
+        <div class="step-pill" id="stepPill2">2. Route</div>
+        <div class="step-pill" id="stepPill3">3. Review</div>
+      </div>
+
+      <!-- Step 1: Choose Service & Route -->
+      <div id="bookStep1" class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:12px;">Select Ride Type</h2>
+          <div class="grid-3" style="grid-template-columns:1fr;gap:10px;" id="rideServiceOptions">
+            <button class="service-card selected" type="button" data-ride-type="bike" style="flex-direction:row;align-items:center;">
+              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg></div>
+              <div style="flex:1;">
+                <div class="service-title">Bike Ride</div>
+                <div class="service-desc">1 passenger only · ₹8.10 / km</div>
+              </div>
+              <span class="badge badge-blue">₹8.10/km</span>
+            </button>
+
+            <button class="service-card" type="button" data-ride-type="auto" style="flex-direction:row;align-items:center;">
+              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16V9a4 4 0 0 1 4-4h6l4 5v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg></div>
+              <div style="flex:1;">
+                <div class="service-title">Auto / E-Rickshaw</div>
+                <div class="service-desc">Whole vehicle (4 passengers together) · ₹18/km</div>
+              </div>
+              <span class="badge badge-blue">₹18/km</span>
+            </button>
+
+            <button class="service-card" type="button" data-ride-type="car" style="flex-direction:row;align-items:center;">
+              <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></div>
+              <div style="flex:1;">
+                <div class="service-title">Car Ride</div>
+                <div class="service-desc">Private car · Fare to be confirmed</div>
+              </div>
+              <span class="badge badge-neutral">TBC</span>
+            </button>
+          </div>
+
+          <div class="info-box info-orange" id="serviceRuleBox" style="margin-top:14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span id="serviceRuleText">Bike rides are strictly for 1 passenger only at ₹8.10 per kilometre. Minimum fare and extra-charge rules will be shown only when confirmed.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:12px;">Trip Details</h2>
+          <form id="rideForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="ridePickup">Pickup location *</label>
+              <input class="input" type="text" id="ridePickup" placeholder="House/street, area, or landmark" required />
+              <div class="form-error" id="ridePickupErr">Please enter your pickup location.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rideDrop">Drop location *</label>
+              <input class="input" type="text" id="rideDrop" placeholder="Destination address or landmark" required />
+              <div class="form-error" id="rideDropErr">Please enter your drop location.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rideLandmark">Pickup landmark (optional)</label>
+              <input class="input" type="text" id="rideLandmark" placeholder="Near shop, gate, or temple" />
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="ridePassengers">Passengers</label>
+                <select class="select" id="ridePassengers">
+                  <option value="1">1 Passenger</option>
+                </select>
+                <div class="form-hint" id="passengerHint">Bike allows 1 passenger only.</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="rideTiming">When</label>
+                <select class="select" id="rideTiming">
+                  <option value="now">Ride now</option>
+                  <option value="schedule">Schedule later (subject to availability)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rideNotes">Additional instructions (optional)</label>
+              <textarea class="textarea" id="rideNotes" style="min-height:68px;" placeholder="Any helpful note for pickup"></textarea>
+            </div>
+
+            <div class="map-placeholder" style="margin-bottom:14px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+              <div style="font-weight:700;color:var(--navy);font-size:13.5px;">Map preview unavailable right now</div>
+              <div style="font-size:12px;">Manual address entry is ready. Route distance will be confirmed before final acceptance.</div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Review your fare</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Step 3: Fare Review & Confirmation -->
+      <div id="bookStepReview" class="card" style="display:none;max-width:680px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 class="section-title">Review your fare</h2>
+          <span class="badge badge-warning">Estimate Pending Route</span>
+        </div>
+
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Service</span>
+          <strong id="revService">Bike Ride</strong>
+        </div>
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Pickup</span>
+          <strong id="revPickup" style="text-align:right;max-width:65%;">—</strong>
+        </div>
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Drop</span>
+          <strong id="revDrop" style="text-align:right;max-width:65%;">—</strong>
+        </div>
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Passengers</span>
+          <strong id="revPassengers">1</strong>
+        </div>
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Route distance</span>
+          <span style="color:var(--warning);font-weight:600;">Route distance will be confirmed</span>
+        </div>
+        <div class="fare-row">
+          <span style="color:var(--text-sec);">Base rate</span>
+          <strong id="revRate">₹8.10 / km</strong>
+        </div>
+        <div class="fare-row fare-total">
+          <span>Final total</span>
+          <span id="revTotal">To be confirmed</span>
+        </div>
+
+        <div class="info-box info-blue" id="revExampleNote" style="margin:14px 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="revNoteText">Final fare depends on verified road distance. No hidden platform fees are added silently.</span>
+        </div>
+
+        <p style="font-size:12px;color:var(--text-sec);margin-bottom:16px;">
+          By continuing, you acknowledge that minimum fare, rounding, waiting and cancellation rules remain subject to published service terms before booking acceptance.
+        </p>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline" type="button" id="backToRideEdit" style="flex:1;min-width:120px;">Edit details</button>
+          <button class="btn btn-orange" type="button" id="confirmRideBtn" style="flex:2;min-width:180px;">Confirm booking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: PARCEL DELIVERY
+         ====================================================================== -->
+    <section id="view-parcel" class="view" aria-label="Parcel Delivery">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Parcel Delivery</h1>
+          <p class="page-subtitle">Send local parcels safely with sender/receiver verification and delivery OTP protection.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 class="section-title">Parcel Details</h2>
+            <span class="badge badge-neutral">Fare to be confirmed</span>
+          </div>
+          <form id="parcelForm" novalidate>
+            <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Sender Information</h3>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="pSenderName">Sender name *</label>
+                <input class="input" id="pSenderName" type="text" required placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pSenderPhone">Sender contact *</label>
+                <input class="input" id="pSenderPhone" type="tel" required placeholder="10-digit mobile number" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pPickupAddr">Pickup address *</label>
+              <input class="input" id="pPickupAddr" type="text" required placeholder="Full pickup address &amp; landmark" />
+            </div>
+
+            <h3 style="font-size:14px;color:var(--royal);margin:14px 0 10px;">Receiver Information</h3>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="pRecvName">Receiver name *</label>
+                <input class="input" id="pRecvName" type="text" required placeholder="Full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pRecvPhone">Receiver contact *</label>
+                <input class="input" id="pRecvPhone" type="tel" required placeholder="10-digit mobile number" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pDropAddr">Delivery address *</label>
+              <input class="input" id="pDropAddr" type="text" required placeholder="Full delivery address &amp; landmark" />
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="pWeight">Approx. weight (kg) *</label>
+                <input class="input" id="pWeight" type="number" step="0.1" min="0.1" required placeholder="e.g. 1.5" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pCategory">Category</label>
+                <select class="select" id="pCategory">
+                  <option value="documents">Documents</option>
+                  <option value="clothes">Clothes / Textiles</option>
+                  <option value="groceries">Groceries / Dry goods</option>
+                  <option value="electronics">Small electronics</option>
+                  <option value="other">Other permitted item</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pNotes">Handling notes (optional)</label>
+              <textarea class="textarea" id="pNotes" style="min-height:68px;" placeholder="Fragile, call on arrival, etc."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="pDeclare" required />
+                <span>I confirm this parcel does not contain any prohibited, illegal, hazardous, or unsafe items.</span>
+              </label>
+              <div class="form-error" id="pDeclareErr">Please confirm the restricted-item declaration.</div>
+            </div>
+
+            <div class="info-box info-blue" style="margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>Final price and availability will be confirmed before your parcel request is accepted.</span>
+            </div>
+
+            <button class="btn btn-orange btn-block" type="submit">Request Parcel Pickup</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:12px;">Parcel Tracking Timeline</h2>
+          <p class="page-subtitle" style="margin-bottom:16px;">Once a parcel request is accepted, your live tracking ID and status will appear here.</p>
+          <div class="timeline">
+            <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Request received</div><div class="timeline-sub">Awaiting confirmation &amp; pricing</div></div>
+            <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Pickup scheduled</div><div class="timeline-sub">Rider assigned for collection</div></div>
+            <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Picked up &amp; in transit</div><div class="timeline-sub">Parcel on the way to destination</div></div>
+            <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Out for delivery</div><div class="timeline-sub">Receiver OTP verification required</div></div>
+            <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Delivered</div><div class="timeline-sub">Completed safely</div></div>
+          </div>
+          <div class="info-box info-warning" style="margin-top:18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Delivery OTP is generated securely for the receiver only and is never shown publicly.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: BOOKINGS HISTORY
+         ====================================================================== -->
+    <section id="view-bookings" class="view" aria-label="Booking History">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="bookings_title">Booking History</h1>
+          <p class="page-subtitle">Track active rides, view completed receipts, or rebook previous trips.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" data-nav="book">New booking</button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-booking-tab="all">All</button>
+        <button class="tab-btn" type="button" data-booking-tab="active">Active</button>
+        <button class="tab-btn" type="button" data-booking-tab="completed">Completed</button>
+        <button class="tab-btn" type="button" data-booking-tab="cancelled">Cancelled</button>
+      </div>
+
+      <div class="card">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="empty-title" id="bookingsEmptyTitle">No bookings found</div>
+          <div class="empty-desc">Your private trip and parcel history is loaded securely after you sign in.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+            <button class="btn btn-primary btn-sm" type="button" data-open-auth="true">Sign in to view history</button>
+            <button class="btn btn-outline btn-sm" type="button" data-nav="book">Book a ride</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 5: PAYMENTS & TRANSACTIONS
+         ====================================================================== -->
+    <section id="view-payments" class="view" aria-label="Payments">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="payments_title">Payments &amp; Receipts</h1>
+          <p class="page-subtitle">Transparent payment status and verified transaction records.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:10px;">Payment Methods</h2>
+          <div class="menu-list">
+            <div class="menu-item" style="cursor:default;">
+              <div class="menu-item-left">
+                <div class="menu-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+                <div>
+                  <div class="menu-item-title">UPI Payment</div>
+                  <div class="menu-item-sub">Confirmed only after verified merchant confirmation.</div>
+                </div>
+              </div>
+              <span class="badge badge-warning">Pending Setup</span>
+            </div>
+            <div class="menu-item" style="cursor:default;">
+              <div class="menu-item-left">
+                <div class="menu-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <div>
+                  <div class="menu-item-title">Cash to Rider</div>
+                  <div class="menu-item-sub">Available where enabled for your booking.</div>
+                </div>
+              </div>
+              <span class="badge badge-neutral">Configurable</span>
+            </div>
+          </div>
+          <div class="info-box info-blue" style="margin-top:14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>We never ask for your UPI PIN. Screenshots or manual reference entries are never treated as proof of payment.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:10px;">Transaction History</h2>
+          <div class="empty-state" style="padding:26px 12px;">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </div>
+            <div class="empty-title">No transactions yet</div>
+            <div class="empty-desc">Verified receipts and payment records will appear here after your rides.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 6: SUPPORT & HELP CENTRE
+         ====================================================================== -->
+    <section id="view-support" class="view" aria-label="Support">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="support_title">Help Centre &amp; Support</h1>
+          <p class="page-subtitle">Get help with bookings, payments, parcel deliveries, or safety concerns.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:12px;">Raise a Support Ticket</h2>
+          <form id="supportForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="supCategory">Issue category *</label>
+              <select class="select" id="supCategory">
+                <option value="booking">Booking issue</option>
+                <option value="payment">Payment issue</option>
+                <option value="rider">Rider behaviour</option>
+                <option value="parcel">Parcel delivery</option>
+                <option value="lost">Lost item</option>
+                <option value="account">Account / profile</option>
+                <option value="safety">Safety concern</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supRef">Booking or parcel reference (optional)</label>
+              <input class="input" type="text" id="supRef" placeholder="e.g. YR-1024" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="supDesc">Describe your issue *</label>
+              <textarea class="textarea" id="supDesc" required placeholder="Tell us what happened so our team can assist you"></textarea>
+              <div class="form-error" id="supDescErr">Please describe your issue.</div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Submit Support Request</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:12px;">Your Tickets</h2>
+          <div class="empty-state" style="padding:26px 12px;">
+            <div class="empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="empty-title">No support tickets yet</div>
+            <div class="empty-desc">Sign in to view replies and status updates for your submitted requests.</div>
+          </div>
+          <div class="info-box info-orange" style="margin-top:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>For urgent emergencies, please contact your local emergency services immediately.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 7: OFFERS
+         ====================================================================== -->
+    <section id="view-offers" class="view" aria-label="Offers">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Offers &amp; Promotions</h1>
+          <p class="page-subtitle">Active coupons and service announcements.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="empty-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+          <div class="empty-title">No active offers right now</div>
+          <div class="empty-desc">Check back soon. Verified offers and announcements will be listed here when active.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 8: NOTIFICATIONS
+         ====================================================================== -->
+    <section id="view-notifications" class="view" aria-label="Notifications">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Notifications</h1>
+          <p class="page-subtitle">Updates on your rides, parcels, payments, and support requests.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+      </div>
+      <div class="card">
+        <div class="empty-state">
+          <div class="empty-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+          <div class="empty-title">You are all caught up</div>
+          <div class="empty-desc">Booking confirmations, rider assignments, and ticket replies will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 9: SAFETY CENTRE
+         ====================================================================== -->
+    <section id="view-safety" class="view" aria-label="Safety Centre">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Safety Centre</h1>
+          <p class="page-subtitle">Tools and guidance to help keep every journey responsible.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:8px;">Trusted Emergency Contact</h2>
+          <p class="page-subtitle" style="margin-bottom:14px;">Save a family member or friend's details for quick trip sharing once enabled.</p>
+          <button class="btn btn-secondary btn-sm" type="button" data-open-auth="true">Sign in to manage contacts</button>
+        </div>
+        <div class="card">
+          <h2 class="section-title" style="margin-bottom:8px;">Urgent Assistance</h2>
+          <p class="page-subtitle" style="margin-bottom:12px;">In case of an immediate emergency, contact local emergency services directly. You can also report safety concerns to our support team.</p>
+          <button class="btn btn-outline btn-sm" type="button" data-nav="support">Report a safety issue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 10: ACCOUNT, SAVED ADDRESSES & PREFERENCES
+         ====================================================================== -->
+    <section id="view-account" class="view" aria-label="Account">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" data-i18n="account_title">Account &amp; Settings</h1>
+          <p class="page-subtitle">Manage your profile, saved places, language, and privacy preferences.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:52px;height:52px;border-radius:16px;background:var(--soft-blue);color:var(--royal);display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:var(--navy);">Guest Customer</div>
+            <div style="font-size:13px;color:var(--text-sec);">Sign in to save addresses and access your private history.</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button" data-open-auth="true">Sign in</button>
+      </div>
+
+      <div class="card">
+        <div class="menu-list">
+          <button class="menu-item" type="button" data-open-auth="true">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <div class="menu-item-title">Saved Addresses</div>
+                <div class="menu-item-sub">Home, Work &amp; favourite places</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+
+          <button class="menu-item" type="button" id="accountLangBtn">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <div>
+                <div class="menu-item-title">Language / भाषा</div>
+                <div class="menu-item-sub" id="accountLangSub">Currently: English</div>
+              </div>
+            </div>
+            <span class="badge badge-blue" id="accountLangBadge">Switch</span>
+          </button>
+
+          <button class="menu-item" type="button" data-nav="safety">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div>
+                <div class="menu-item-title">Safety Centre</div>
+                <div class="menu-item-sub">Emergency info &amp; trusted contacts</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-nav="offers">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div>
+              <div>
+                <div class="menu-item-title">Offers &amp; Coupons</div>
+                <div class="menu-item-sub">Check available promotions</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-nav="support">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div>
+                <div class="menu-item-title">Help Centre &amp; Policies</div>
+                <div class="menu-item-sub">Support, terms &amp; privacy information</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>YOUR RIDE</strong> &middot; Your Journey, Our Responsibility.
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       MOBILE FIXED BOTTOM NAVIGATION (5 DESTINATIONS)
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button class="bottom-nav-btn active" type="button" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="nav_home">Home</span>
+    </button>
+    <button class="bottom-nav-btn" type="button" data-nav="bookings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span data-i18n="nav_bookings">Bookings</span>
+    </button>
+    <button class="bottom-nav-btn" type="button" data-nav="payments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span data-i18n="nav_payments">Payments</span>
+    </button>
+    <button class="bottom-nav-btn" type="button" data-nav="support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span data-i18n="nav_support">Support</span>
+    </button>
+    <button class="bottom-nav-btn" type="button" data-nav="account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span data-i18n="nav_account">Account</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       SIGN-IN MODAL (ON-DEMAND ONLY)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" id="closeAuthModal" aria-label="Close sign in dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h2 class="modal-title" id="authTitle">Sign in to YOUR RIDE</h2>
+      <p class="modal-sub">Verify your account to confirm bookings, save addresses, and view private history.</p>
+
+      <button class="google-btn" type="button" id="googleSignInBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="divider-or">or continue with mobile</div>
+
+      <form id="otpForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="authPhone">Mobile number</label>
+          <input class="input" type="tel" id="authPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required />
+          <div class="form-error" id="authPhoneErr">Please enter a valid 10-digit mobile number.</div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Send OTP</button>
+      </form>
+
+      <p style="font-size:11.5px;color:var(--text-sec);margin-top:14px;text-align:center;line-height:1.45;">
+        Never share your OTP with anyone. YOUR RIDE will never ask for your UPI PIN.
+      </p>
+    </div>
   </div>
-  <div class="card">
-   <div class="section-title">Quick actions</div>
-   <div class="listitem"><div class="listleft"><div class="listicon">📍</div><div><b>Saved places</b><small>Home, work and favourites</small></div></div><button class="btn soft sm" onclick="go('saved')">Open</button></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">🧾</div><div><b>Payment history</b><small>Receipts and payment status</small></div></div><button class="btn soft sm" onclick="go('payments')">View</button></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">🎧</div><div><b>Get help</b><small>Raise a support ticket</small></div></div><button class="btn soft sm" onclick="go('support')">Help</button></div>
-  </div>
- </div>
- <div style="height:18px"></div>
- <div class="card"><div class="section-title">Recent activity <button class="btn soft sm" onclick="go('bookings')">View all</button></div><div id="recentActivity" class="empty"><span>🛣️</span><b>No bookings yet</b>Your rides and parcel activity will appear here.</div></div>
-</section>
 
-<section class="page" id="page-book">
- <div class="pagehead"><div><h1>Book a Ride</h1><p>Enter pickup and drop details to see an estimated fare.</p></div><span class="status blue">Fare transparency</span></div>
- <div class="grid two">
-  <div class="card">
-   <div class="section-title">1. Select service</div>
-   <div class="service-grid" style="margin-bottom:17px">
-    <button class="service selected" id="svcBike" onclick="setService('Bike')"><span class="emoji">🏍️</span><b>Bike</b><small>₹8.10/km</small></button>
-    <button class="service" id="svcAuto" onclick="setService('Auto / E-Rickshaw')"><span class="emoji">🛺</span><b>Auto</b><small>₹18/km</small></button>
-    <button class="service" id="svcCar" onclick="setService('Car')"><span class="emoji">🚘</span><b>Car</b><small>Not available</small></button>
-    <button class="service" id="svcParcel" onclick="setService('Parcel')"><span class="emoji">📦</span><b>Parcel</b><small>Separate form</small></button>
-   </div>
-   <div class="section-title">2. Journey details</div>
-   <div class="addressbox"><div class="addressrow"><span class="pin">●</span><div style="flex:1"><label class="tiny muted">PICKUP ADDRESS</label><input id="pickup" placeholder="Enter pickup address"></div><button class="btn soft sm" onclick="useSaved('pickup')">Saved</button></div></div>
-   <div class="addressbox"><div class="addressrow"><span class="pin" style="background:#fff0e5;color:var(--orange)">■</span><div style="flex:1"><label class="tiny muted">DROP ADDRESS</label><input id="drop" placeholder="Enter destination address"></div><button class="btn soft sm" onclick="useSaved('drop')">Saved</button></div></div>
-   <div class="field"><label>Landmark / additional instructions (optional)</label><textarea id="rideNotes" placeholder="Gate number, nearby landmark, special instructions..."></textarea></div>
-   <div class="formrow">
-    <div class="field"><label>Passengers</label><select id="passengers"><option value="1">1 passenger</option><option value="2">2 passengers</option><option value="3">3 passengers</option><option value="4">4 passengers</option></select></div>
-    <div class="field"><label>Booking time</label><select id="bookingTime"><option value="now">Ride now</option><option value="schedule">Schedule (preview only)</option></select></div>
-   </div>
-   <div class="field hidden" id="scheduleField"><label>Preferred date and time</label><input id="scheduleAt" type="datetime-local"></div>
-   <div class="field"><label>Who is travelling?</label><select id="traveller"><option>Me</option><option>Someone else</option></select></div>
-   <div class="field hidden" id="otherTraveller"><label>Passenger name / contact (do not enter sensitive information)</label><input id="otherName" placeholder="Name and contact number"></div>
-   <div class="notice info">Map and route calculation are not connected yet. Enter an estimated distance below for this preview. A live booking must use a verified road route and server-calculated fare.</div>
-   <div class="formrow"><div class="field"><label>Estimated distance (km)</label><input id="distance" type="number" min="0.1" step="0.1" value="5" oninput="calculateFare()"></div><div class="field"><label>Coupon code (optional)</label><input id="coupon" placeholder="Enter coupon" oninput="calculateFare()"></div></div>
-   <button class="btn primary full" onclick="createBooking()">Continue to booking confirmation →</button>
-  </div>
-  <div>
-   <div class="card" style="margin-bottom:15px"><div class="section-title">Route preview</div><div class="map-placeholder"><div><div class="map-pin">📍</div><b>Google Maps will appear here</b><p class="small">Map, route line, pin adjustment and live tracking need a restricted Google Maps API key and backend route validation.</p></div></div><div class="small muted" style="margin-top:10px">Manual pickup and drop address entry is available as fallback.</div></div>
-   <div class="card"><div class="section-title">Estimated fare</div><div class="pricebox" id="fareBox"><div class="price-line"><span>Service</span><b id="fareService">Bike</b></div><div class="price-line"><span>Distance</span><b id="fareDistance">5 km</b></div><div class="price-line"><span>Rate</span><b id="fareRate">₹8.10/km</b></div><div class="price-line"><span>Base estimate</span><b id="fareBase">₹40.50</b></div><div class="price-line"><span>Discount</span><b id="fareDiscount">₹0.00</b></div><div class="price-line total"><span>Estimated total</span><b id="fareTotal">₹40.50</b></div></div><p class="tiny muted">This is a preview calculation only. No payment is taken here. Car and parcel pricing are not finalized.</p></div>
-  </div>
- </div>
-</section>
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section class="page" id="page-bookings">
- <div class="pagehead"><div><h1>My Bookings</h1><p>Track active, completed and cancelled rides.</p></div><button class="btn primary" onclick="go('book')">＋ New booking</button></div>
- <div class="tabs"><button class="tab active" onclick="filterBookings('All',this)">All</button><button class="tab" onclick="filterBookings('Active',this)">Active</button><button class="tab" onclick="filterBookings('Completed',this)">Completed</button><button class="tab" onclick="filterBookings('Cancelled',this)">Cancelled</button></div>
- <div class="card"><div class="tablewrap"><table><thead><tr><th>Booking ID</th><th>Service / Route</th><th>Date</th><th>Fare</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div><div id="bookingEmpty" class="empty hidden"><span>🧾</span><b>No bookings found</b>Your booking history will appear here.</div></div>
-</section>
+  <!-- ========================================================================
+       APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
 
-<section class="page" id="page-payments">
- <div class="pagehead"><div><h1>Payments</h1><p>Payment methods, transactions and receipts.</p></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-title">Payment methods</div>
-   <div class="listitem"><div class="listleft"><div class="listicon">📱</div><div><b>UPI / Merchant QR</b><small>Scan the YOUR RIDE merchant QR when a verified payment request is generated.</small></div></div><span class="status orange">Not connected</span></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">💵</div><div><b>Cash to rider</b><small>Cash payment can be selected at trip completion.</small></div></div><span class="status blue">Planned</span></div>
-   <div class="notice">A screenshot or manually entered UTR is not sufficient proof of payment. A payment must be verified against the merchant account or an approved provider API/webhook before it is marked successful.</div>
-   <div class="section-title" style="margin-top:18px">How UPI payment is planned</div>
-   <div class="timeline"><div class="step done"><b>Fare is locked</b><small>Customer sees the confirmed fare.</small></div><div class="step"><b>Unique payment request / QR</b><small>Requires provider-supported dynamic QR or UPI intent. Static QR does not automatically expire.</small></div><div class="step"><b>Payment verification</b><small>Backend verifies transaction status. No client-side self-approval.</small></div><div class="step"><b>Receipt and booking completion</b><small>Verified payment creates a receipt and ledger entry.</small></div></div>
-  </div>
-  <div class="card"><div class="section-title">Payment summary</div><div class="grid two" style="gap:8px"><div class="pricebox"><span class="small muted">Total paid (preview)</span><h2 id="paymentTotal" style="margin:3px 0;color:var(--navy)">₹0</h2></div><div class="pricebox"><span class="small muted">Pending</span><h2 style="margin:3px 0;color:var(--amber)" id="paymentPending">₹0</h2></div></div><hr><div class="section-title">Payment history</div><div id="paymentHistory" class="empty"><span>₹</span><b>No transactions yet</b>Completed payments will appear here.</div></div>
- </div>
-</section>
+      /* ----------------------------------------------------------------------
+         I18N (English & Hindi)
+         ---------------------------------------------------------------------- */
+      const I18N = {
+        en: {
+          tagline: 'Your Journey, Our Responsibility.',
+          nav_home: 'Home',
+          nav_book: 'Book Ride',
+          nav_parcel: 'Parcel',
+          nav_bookings: 'Bookings',
+          nav_payments: 'Payments',
+          nav_support: 'Support',
+          nav_account: 'Account',
+          sign_in: 'Sign in',
+          hero_title: 'Where would you like to go today?',
+          hero_sub: 'Safe, reliable local rides and parcel delivery with transparent pricing. Book in seconds — no waiting wall.',
+          cta_book_ride: 'Book a ride',
+          cta_send_parcel: 'Send a parcel',
+          pickup_label: 'Pickup location',
+          pickup_ph: 'Enter pickup location',
+          drop_label: 'Drop location',
+          drop_ph: 'Enter drop location',
+          continue_btn: 'Continue',
+          our_services: 'Our Services',
+          srv_bike: 'Bike Ride',
+          srv_bike_desc: 'Quick solo travel. Strictly 1 passenger.',
+          srv_auto: 'Auto / E-Rickshaw',
+          srv_auto_desc: 'Whole vehicle for up to 4 passengers together.',
+          srv_car: 'Car Ride',
+          srv_car_desc: 'Comfortable ride for families and longer trips.',
+          srv_parcel: 'Parcel Delivery',
+          srv_parcel_desc: 'Safe local parcel pickup & OTP-verified drop.',
+          fare_tbc: 'Fare to be confirmed',
+          your_activity: 'Your Activity',
+          stat_total: 'Total bookings',
+          stat_completed: 'Completed trips',
+          stat_active: 'Active booking',
+          none_yet: 'None yet',
+          recent_bookings: 'Recent Bookings',
+          view_all: 'View all',
+          no_bookings_title: 'No bookings yet',
+          no_bookings_desc: 'Sign in to view your trip history, or start your first ride booking now.',
+          offers_title: 'Offers & Updates',
+          no_offers_msg: 'No active promotional offers right now. Verified offers will appear here when published.',
+          safety_centre: 'Safety Centre',
+          help_centre: 'Help Centre',
+          book_title: 'Book a Ride',
+          book_sub: 'Choose your vehicle, enter pickup and drop locations, and review transparent fare details.',
+          back_home: 'Back to Home',
+          bookings_title: 'Booking History',
+          payments_title: 'Payments & Receipts',
+          support_title: 'Help Centre & Support',
+          account_title: 'Account & Settings'
+        },
+        hi: {
+          tagline: 'आपकी यात्रा, हमारी ज़िम्मेदारी।',
+          nav_home: 'होम',
+          nav_book: 'राइड बुक',
+          nav_parcel: 'पार्सल',
+          nav_bookings: 'बुकिंग',
+          nav_payments: 'पेमेंट',
+          nav_support: 'सपोर्ट',
+          nav_account: 'अकाउंट',
+          sign_in: 'साइन इन',
+          hero_title: 'आज आप कहाँ जाना चाहते हैं?',
+          hero_sub: 'पारदर्शी किराए के साथ सुरक्षित लोकल राइड और पार्सल डिलीवरी। बिना किसी लॉगिन रुकावट के तुरंत देखें।',
+          cta_book_ride: 'राइड बुक करें',
+          cta_send_parcel: 'पार्सल भेजें',
+          pickup_label: 'पिकअप लोकेशन',
+          pickup_ph: 'पिकअप पता लिखें',
+          drop_label: 'ड्रॉप लोकेशन',
+          drop_ph: 'ड्रॉप पता लिखें',
+          continue_btn: 'आगे बढ़ें',
+          our_services: 'हमारी सेवाएँ',
+          srv_bike: 'बाइक राइड',
+          srv_bike_desc: 'तेज़ सफ़र। केवल 1 यात्री के लिए।',
+          srv_auto: 'ऑटो / ई-रिक्शा',
+          srv_auto_desc: 'पूरा वाहन, 4 यात्री एक साथ।',
+          srv_car: 'कार राइड',
+          srv_car_desc: 'परिवार और लंबी यात्रा के लिए आरामदायक कार।',
+          srv_parcel: 'पार्सल डिलीवरी',
+          srv_parcel_desc: 'सुरक्षित लोकल पार्सल पिकअप व OTP डिलीवरी।',
+          fare_tbc: 'किराया कन्फ़र्म होगा',
+          your_activity: 'आपकी गतिविधि',
+          stat_total: 'कुल बुकिंग',
+          stat_completed: 'पूरी हुई यात्राएँ',
+          stat_active: 'चालू बुकिंग',
+          none_yet: 'अभी कोई नहीं',
+          recent_bookings: 'हाल की बुकिंग',
+          view_all: 'सभी देखें',
+          no_bookings_title: 'अभी कोई बुकिंग नहीं है',
+          no_bookings_desc: 'अपनी पिछली यात्राएँ देखने के लिए साइन इन करें, या अभी नई राइड बुक करें।',
+          offers_title: 'ऑफ़र और अपडेट',
+          no_offers_msg: 'अभी कोई सक्रिय ऑफ़र उपलब्ध नहीं है। नए ऑफ़र आने पर यहाँ दिखेंगे।',
+          safety_centre: 'सुरक्षा केंद्र',
+          help_centre: 'हेल्प सेंटर',
+          book_title: 'राइड बुक करें',
+          book_sub: 'अपना वाहन चुनें, पिकअप और ड्रॉप पता लिखें और किराए की जानकारी देखें।',
+          back_home: 'होम पर वापस जाएँ',
+          bookings_title: 'बुकिंग हिस्ट्री',
+          payments_title: 'पेमेंट और रसीद',
+          support_title: 'हेल्प सेंटर व सपोर्ट',
+          account_title: 'अकाउंट और सेटिंग्स'
+        }
+      };
 
-<section class="page" id="page-parcel">
- <div class="pagehead"><div><h1>Parcel Delivery</h1><p>Send a parcel with sender and receiver details.</p></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-title">Parcel information</div>
-   <div class="field"><label>Pickup address</label><input id="parcelPickup" placeholder="Sender pickup address"></div>
-   <div class="field"><label>Delivery address</label><input id="parcelDrop" placeholder="Receiver delivery address"></div>
-   <div class="formrow"><div class="field"><label>Sender name</label><input id="senderName" placeholder="Sender name"></div><div class="field"><label>Receiver name</label><input id="receiverName" placeholder="Receiver name"></div></div>
-   <div class="formrow"><div class="field"><label>Receiver contact</label><input id="receiverPhone" type="tel" maxlength="10" placeholder="10-digit number"></div><div class="field"><label>Weight</label><select id="parcelWeight"><option>Up to 0.5 kg</option><option>0.5–1 kg</option><option>1–2 kg</option><option>2–5 kg</option><option>Above 5 kg</option></select></div></div>
-   <div class="field"><label>Parcel category</label><select id="parcelCategory"><option>Documents</option><option>Clothing</option><option>Books</option><option>Food (non-perishable)</option><option>Other permitted item</option></select></div>
-   <div class="field"><label>Parcel description (optional)</label><textarea id="parcelDescription" placeholder="Brief description. Do not send prohibited or unsafe items."></textarea></div>
-   <div class="notice info">Parcel rates, prohibited-item policy, size limits and delivery time are not finalized. This form is a preview and does not create a real shipment.</div>
-   <button class="btn primary full" onclick="createParcel()">Submit parcel request (preview)</button>
-  </div>
-  <div class="card"><div class="section-title">Parcel tracking</div><div class="field"><label>Tracking ID</label><input id="trackId" placeholder="Example: YR-P-000001"></div><button class="btn soft full" onclick="trackParcel()">Track parcel</button><div id="trackingResult" class="notice info">Enter a tracking ID to view preview status.</div><hr><b style="color:var(--navy)">Delivery confirmation</b><p class="small muted">Receiver delivery OTP is planned. OTP should be verified securely by the backend and should not be exposed in public booking details.</p></div>
- </div>
-</section>
+      const SERVICE_RULES = {
+        bike: {
+          name: 'Bike Ride',
+          rateLabel: '₹8.10 / km',
+          maxPassengers: 1,
+          ruleText: 'Bike rides are strictly for 1 passenger only at ₹8.10 per kilometre. Minimum fare and extra-charge rules will be shown only when confirmed.',
+          passengerHint: 'Bike allows 1 passenger only.',
+          noteText: 'Base rate is ₹8.10 per km for 1 passenger. Final fare will be calculated from verified road distance before acceptance.'
+        },
+        auto: {
+          name: 'Auto / E-Rickshaw',
+          rateLabel: '₹18.00 / km (whole vehicle)',
+          maxPassengers: 4,
+          ruleText: 'Auto / E-Rickshaw is ₹18 per kilometre for the whole vehicle (up to 4 passengers together). No per-seat booking.',
+          passengerHint: 'Whole vehicle for up to 4 passengers together.',
+          noteText: 'Example calculation: at 8.9 km, the base vehicle fare is ₹160.20. Final fare depends on verified road distance.'
+        },
+        car: {
+          name: 'Car Ride',
+          rateLabel: 'Fare to be confirmed',
+          maxPassengers: 4,
+          ruleText: 'Car pricing is currently being finalized. Submit your route to receive a confirmed fare before acceptance.',
+          passengerHint: 'Standard car seating.',
+          noteText: 'Car per-kilometre rate is not finalized yet. We will never show an invented fare.'
+        }
+      };
 
-<section class="page" id="page-support">
- <div class="pagehead"><div><h1>Help & Support</h1><p>Raise a ticket and follow replies from the support team.</p></div><button class="btn primary" onclick="openModal('ticketModal')">＋ New ticket</button></div>
- <div class="grid two">
-  <div class="card"><div class="section-title">Your support tickets</div><div id="ticketList" class="empty"><span>🎧</span><b>No support tickets</b>Need help? Create a new support ticket.</div></div>
-  <div class="card"><div class="section-title">Popular help topics</div>
-   <div class="listitem"><div class="listleft"><div class="listicon">🚕</div><div><b>Booking issue</b><small>Rider not assigned, delay or cancellation</small></div></div></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">₹</div><div><b>Payment and refund</b><small>Pending, failed or duplicate payment</small></div></div></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">📦</div><div><b>Parcel issue</b><small>Tracking or delivery confirmation</small></div></div></div>
-   <div class="listitem"><div class="listleft"><div class="listicon">🛡️</div><div><b>Safety concern</b><small>Report an urgent safety issue</small></div></div></div>
-   <div class="notice info">For an immediate emergency, contact local emergency services. The SOS feature in this preview is not connected to emergency responders.</div>
-  </div>
- </div>
-</section>
+      const state = {
+        lang: 'en',
+        view: 'home',
+        selectedRide: 'bike',
+        toastTimer: null
+      };
 
-<section class="page" id="page-saved">
- <div class="pagehead"><div><h1>Saved Addresses</h1><p>Save frequently used places for faster booking.</p></div><button class="btn primary" onclick="openModal('addressModal')">＋ Add address</button></div>
- <div class="grid three" id="savedList"></div>
-</section>
+      /* ----------------------------------------------------------------------
+         HELPERS
+         ---------------------------------------------------------------------- */
+      function $(id) { return document.getElementById(id); }
 
-<section class="page" id="page-offers">
- <div class="pagehead"><div><h1>Offers & Coupons</h1><p>Available offers will be shown here when activated.</p></div></div>
- <div class="card"><div class="empty"><span>🎟️</span><b>No active offers right now</b>Promotional offers and service announcements will appear here.</div><div class="notice info">Only admin-approved, date-valid offers should be displayed. A coupon must be validated by the backend before fare discount is applied.</div></div>
-</section>
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
 
-<section class="page" id="page-notifications">
- <div class="pagehead"><div><h1>Notifications</h1><p>Booking updates, payment status and support replies.</p></div><button class="btn soft sm" onclick="toast('Preview notifications marked as read.')">Mark all read</button></div>
- <div class="card" id="notificationList"><div class="empty"><span>🔔</span><b>You’re all caught up</b>Important updates will appear here.</div></div>
-</section>
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+        $('langLabel').textContent = lang === 'en' ? 'हिं' : 'EN';
+        $('accountLangSub').textContent = lang === 'en' ? 'Currently: English' : 'वर्तमान भाषा: हिन्दी';
+        try { localStorage.setItem('yr_lang', lang); } catch (_) {}
+      }
 
-<section class="page" id="page-account">
- <div class="pagehead"><div><h1>My Account</h1><p>Profile, preferences and account settings.</p></div></div>
- <div class="grid two">
-  <div class="card"><div class="section-title">Personal details</div>
-   <div class="field"><label>Full name</label><input id="profileName" value="Customer"></div>
-   <div class="field"><label>Mobile number</label><input id="profilePhone" readonly value="Not verified"></div>
-   <div class="field"><label>Email (optional)</label><input id="profileEmail" type="email" placeholder="name@example.com"></div>
-   <div class="field"><label>Preferred language</label><select id="language"><option>English</option><option>हिन्दी</option></select></div>
-   <button class="btn primary" onclick="saveProfile()">Save profile (preview)</button>
-  </div>
-  <div class="card"><div class="section-title">Safety and privacy</div>
-   <div class="listitem"><div><b>Emergency contact</b><small>Set a trusted contact for ride safety.</small></div><button class="btn soft sm" onclick="openModal('emergencyModal')">Set</button></div>
-   <div class="listitem"><div><b>Share ride details</b><small>Planned for active rides after secure integration.</small></div><span class="status orange">Planned</span></div>
-   <div class="listitem"><div><b>Account data and privacy</b><small>Data export, deactivation and deletion requests.</small></div><button class="btn soft sm" onclick="openModal('privacyModal')">Manage</button></div>
-   <div class="listitem"><div><b>Terms & conditions</b><small>Policies must be published before launch.</small></div><button class="btn soft sm" onclick="showPolicy('Terms & Conditions')">Read</button></div>
-   <div class="listitem"><div><b>Privacy policy</b><small>How personal data is handled.</small></div><button class="btn soft sm" onclick="showPolicy('Privacy Policy')">Read</button></div>
-   <hr><button class="btn danger full" onclick="logout()">Log out of preview</button>
-  </div>
- </div>
-</section>
-</main>
-</div>
-<nav class="bottomnav">
- <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
- <button data-page="book" onclick="go('book')"><span>＋</span>Book</button>
- <button data-page="bookings" onclick="go('bookings')"><span>▤</span>Bookings</button>
- <button data-page="payments" onclick="go('payments')"><span>₹</span>Payments</button>
- <button data-page="account" onclick="go('account')"><span>◉</span>Account</button>
-</nav>
-</div>
+      function setGreeting() {
+        const hr = new Date().getHours();
+        let g = 'Welcome to YOUR RIDE';
+        if (hr < 12) g = 'Good morning · Welcome to YOUR RIDE';
+        else if (hr < 17) g = 'Good afternoon · Welcome to YOUR RIDE';
+        else g = 'Good evening · Welcome to YOUR RIDE';
+        $('greetingText').textContent = g;
+      }
 
-<div class="modalback" id="confirmModal"><div class="modal"><div class="modalhead"><h3>Confirm booking details</h3><button class="close" onclick="closeModal('confirmModal')">×</button></div><div id="confirmContent"></div><div class="notice info">Preview only: this will save a sample booking on this device. No rider is dispatched and no payment is collected.</div><button class="btn primary full" onclick="confirmBooking()">Confirm preview booking</button></div></div>
-<div class="modalback" id="detailModal"><div class="modal"><div class="modalhead"><h3>Booking details</h3><button class="close" onclick="closeModal('detailModal')">×</button></div><div id="detailContent"></div></div></div>
-<div class="modalback" id="ticketModal"><div class="modal"><div class="modalhead"><h3>Create support ticket</h3><button class="close" onclick="closeModal('ticketModal')">×</button></div><div class="field"><label>Category</label><select id="ticketCategory"><option>Booking issue</option><option>Payment / Refund</option><option>Parcel delivery</option><option>Safety concern</option><option>Account issue</option><option>Other</option></select></div><div class="field"><label>Related booking ID (optional)</label><input id="ticketBooking" placeholder="YR-..."></div><div class="field"><label>Describe your issue</label><textarea id="ticketMessage" placeholder="Explain how we can help..." maxlength="1200"></textarea></div><button class="btn primary full" onclick="createTicket()">Submit ticket (preview)</button></div></div>
-<div class="modalback" id="addressModal"><div class="modal"><div class="modalhead"><h3>Add saved address</h3><button class="close" onclick="closeModal('addressModal')">×</button></div><div class="field"><label>Label</label><select id="addressLabel"><option>Home</option><option>Work</option><option>Favourite</option></select></div><div class="field"><label>Full address</label><textarea id="addressText" placeholder="House, street, area, city"></textarea></div><button class="btn primary full" onclick="saveAddress()">Save address</button></div></div>
-<div class="modalback" id="emergencyModal"><div class="modal"><div class="modalhead"><h3>Emergency contact</h3><button class="close" onclick="closeModal('emergencyModal')">×</button></div><div class="field"><label>Contact name</label><input id="emergencyName" placeholder="Trusted contact"></div><div class="field"><label>Contact number</label><input id="emergencyPhone" type="tel" maxlength="10" placeholder="10-digit number"></div><div class="notice">This preview stores no emergency contact on a server and cannot contact anyone.</div><button class="btn primary full" onclick="saveEmergency()">Save (preview)</button></div></div>
-<div class="modalback" id="privacyModal"><div class="modal"><div class="modalhead"><h3>Privacy and account requests</h3><button class="close" onclick="closeModal('privacyModal')">×</button></div><p class="small muted">Before launch, customers should be able to request a copy of their data, deactivate an account or request deletion. Requests must be authenticated and handled under the published privacy policy.</p><button class="btn ghost full" onclick="toast('Data export request will be available after backend integration.')">Request data export</button><br><br><button class="btn danger full" onclick="toast('Account deletion flow is not connected in this preview.')">Request account deletion</button></div></div>
-<div class="modalback" id="policyModal"><div class="modal"><div class="modalhead"><h3 id="policyTitle">Policy</h3><button class="close" onclick="closeModal('policyModal')">×</button></div><p class="small muted">This is a placeholder. YOUR RIDE must publish reviewed Terms, Privacy, Fare, Cancellation, Refund, Parcel, Safety and Contact policies before accepting real customers. Do not treat this placeholder as legal policy.</p></div></div>
-<div id="toast" class="toast hidden"></div>
+      function navigate(viewId) {
+        if (!document.getElementById('view-' + viewId)) return;
+        state.view = viewId;
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.getElementById('view-' + viewId).classList.add('active');
 
-<script>
-// ===================== CONFIGURATION PLACEHOLDERS =====================
-// Firebase client configuration is public-facing, but Firestore Rules and
-// server-side validation are essential. Never put service-account keys here.
-const FIREBASE_CONFIG = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY_HERE",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_FIREBASE_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
-};
-// Restrict this key by HTTP referrer and only the APIs actually used.
-const GOOGLE_MAPS_API_KEY = "PASTE_RESTRICTED_GOOGLE_MAPS_API_KEY_HERE";
-// Do not place payment secrets, merchant passwords, UPI PINs or private keys here.
-const PAYMENT_BACKEND_ENDPOINT = "PASTE_SECURE_BACKEND_ENDPOINT_HERE";
-// ===================== PREVIEW STATE =====================
-let selectedService = "Bike", currentFilter = "All", pendingBooking = null;
-let bookings = [], tickets = [], savedAddresses = [
- {label:"Home",address:"Add your home address"},
- {label:"Work",address:"Add your work address"}
-];
-let payments = [], parcelRequests = [];
-let profile = {name:"Customer",phone:"Not verified",email:"",language:"English"};
-const money = n => "₹" + Number(n||0).toFixed(2);
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.add('hidden'),2600)}
-function openModal(id){document.getElementById(id).classList.add('show')}
-function closeModal(id){document.getElementById(id).classList.remove('show')}
-function demoLogin(){const p=document.getElementById('loginPhone').value.trim();if(!/^[6-9]\d{9}$/.test(p)){toast('Valid 10-digit mobile number enter करें।');return}profile.phone=p;document.getElementById('authScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('profilePhone').value=p;document.getElementById('avatar').textContent=(profile.name||'C')[0].toUpperCase();updateDashboard();toast('Preview mode में आपका स्वागत है।')}
-function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');toast('Preview से logout हो गया।')}
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById('page-'+page);if(target)target.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='bookings')renderBookings();if(page==='payments')renderPayments();if(page==='saved')renderSaved();if(page==='support')renderTickets();window.scrollTo({top:0,behavior:'smooth'})}
-function chooseService(s){if(s==='Parcel'){go('parcel');return}setService(s);go('book')}
-function setService(s){selectedService=s;['Bike','Auto / E-Rickshaw','Car','Parcel'].forEach((x,i)=>{const id=['svcBike','svcAuto','svcCar','svcParcel'][i];const el=document.getElementById(id);if(el)el.classList.toggle('selected',x===s)});if(s==='Car'||s==='Parcel')toast(s==='Car'?'Car service rate is not finalized yet.':'Use Parcel Delivery form.');calculateFare()}
-document.getElementById('bookingTime').addEventListener('change',e=>document.getElementById('scheduleField').classList.toggle('hidden',e.target.value!=='schedule'));
-document.getElementById('traveller').addEventListener('change',e=>document.getElementById('otherTraveller').classList.toggle('hidden',e.target.value!=='Someone else'));
-function calculateFare(){const km=Math.max(0,Number(document.getElementById('distance').value)||0);const rate=selectedService==='Bike'?8.10:selectedService==='Auto / E-Rickshaw'?18:0;const base=km*rate;const code=document.getElementById('coupon').value.trim().toUpperCase();const discount=code==='WELCOME5'?Math.min(base*.05,50):0;document.getElementById('fareService').textContent=selectedService;document.getElementById('fareDistance').textContent=km+' km';document.getElementById('fareRate').textContent=rate?money(rate)+'/km':'Not finalized';document.getElementById('fareBase').textContent=money(base);document.getElementById('fareDiscount').textContent='-'+money(discount);document.getElementById('fareTotal').textContent=money(Math.max(0,base-discount));return {km,rate,base,discount,total:Math.max(0,base-discount)}}
-function createBooking(){const pickup=document.getElementById('pickup').value.trim(),drop=document.getElementById('drop').value.trim();const f=calculateFare();const passengers=Number(document.getElementById('passengers').value);if(!pickup||!drop){toast('Pickup और drop address दोनों भरें।');return}if(selectedService==='Car'||selectedService==='Parcel'||!f.rate){toast('इस service का fare अभी तय नहीं है।');return}if(selectedService==='Bike'&&passengers!==1){toast('Bike booking में केवल 1 passenger allowed है।');return}if(selectedService==='Auto / E-Rickshaw'&&passengers!==4){toast('Auto / E-Rickshaw की वर्तमान प्रस्तावित दर पूरे 4 passengers के लिए है। Passenger count 4 रखें।');return}if(f.km<=0){toast('Valid distance डालें।');return}const when=document.getElementById('bookingTime').value;if(when==='schedule'&&!document.getElementById('scheduleAt').value){toast('Scheduled booking के लिए date/time चुनें।');return}
- pendingBooking={id:'YR-'+Date.now().toString().slice(-8),service:selectedService,pickup,drop,notes:document.getElementById('rideNotes').value,passengers,distance:f.km,fare:f.total,discount:f.discount,status:'Preview Request',date:new Date().toLocaleString(),payment:'Not paid',scheduled:when==='schedule'?document.getElementById('scheduleAt').value:'Now'};
- document.getElementById('confirmContent').innerHTML=`<div class="price-line"><span>Service</span><b>${escapeHtml(pendingBooking.service)}</b></div><div class="price-line"><span>Pickup</span><b>${escapeHtml(pickup)}</b></div><div class="price-line"><span>Drop</span><b>${escapeHtml(drop)}</b></div><div class="price-line"><span>Distance estimate</span><b>${f.km} km</b></div><div class="price-line total"><span>Estimated fare</span><b>${money(f.total)}</b></div>`;openModal('confirmModal')}
-function confirmBooking(){if(!pendingBooking)return;bookings.unshift(pendingBooking);pendingBooking=null;closeModal('confirmModal');updateDashboard();renderBookings();toast('Preview booking saved on this device.');go('bookings')}
-function updateDashboard(){document.getElementById('statTotal').textContent=bookings.length;document.getElementById('statDone').textContent=bookings.filter(b=>b.status==='Completed').length;document.getElementById('statPaid').textContent=money(payments.filter(p=>p.status==='Verified').reduce((a,p)=>a+p.amount,0));document.getElementById('greeting').textContent='Welcome, '+(profile.name||'Customer')+' 👋';const recent=document.getElementById('recentActivity');if(!bookings.length){recent.className='empty';recent.innerHTML='<span>🛣️</span><b>No bookings yet</b>Your rides and parcel activity will appear here.'}else{recent.className='';recent.innerHTML=bookings.slice(0,3).map(b=>`<div class="listitem"><div class="listleft"><div class="listicon">${b.service==='Bike'?'🏍️':'🛺'}</div><div><b>${escapeHtml(b.service)} · ${escapeHtml(b.id)}</b><small>${escapeHtml(b.pickup)} → ${escapeHtml(b.drop)}</small></div></div><b>${money(b.fare)}</b></div>`).join('')}}
-function renderBookings(){const rows=document.getElementById('bookingRows');const filtered=bookings.filter(b=>currentFilter==='All'||(currentFilter==='Active'&&['Preview Request','Accepted','Ongoing'].includes(b.status))||b.status===currentFilter);rows.innerHTML=filtered.map(b=>`<tr><td><b>${escapeHtml(b.id)}</b></td><td>${escapeHtml(b.service)}<br><span class="muted">${escapeHtml(b.pickup)} → ${escapeHtml(b.drop)}</span></td><td>${escapeHtml(b.date)}</td><td>${money(b.fare)}</td><td><span class="status ${b.status==='Completed'?'green':b.status==='Cancelled'?'red':'orange'}">${escapeHtml(b.status)}</span></td><td><button class="btn soft sm" onclick="bookingDetails('${b.id}')">Details</button></td></tr>`).join('');document.getElementById('bookingEmpty').classList.toggle('hidden',filtered.length>0)}
-function filterBookings(f,btn){currentFilter=f;document.querySelectorAll('#page-bookings .tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');renderBookings()}
-function bookingDetails(id){const b=bookings.find(x=>x.id===id);if(!b)return;document.getElementById('detailContent').innerHTML=`<div class="price-line"><span>Booking ID</span><b>${escapeHtml(b.id)}</b></div><div class="price-line"><span>Service</span><b>${escapeHtml(b.service)}</b></div><div class="price-line"><span>Pickup</span><b>${escapeHtml(b.pickup)}</b></div><div class="price-line"><span>Drop</span><b>${escapeHtml(b.drop)}</b></div><div class="price-line"><span>Passengers</span><b>${b.passengers}</b></div><div class="price-line"><span>Distance</span><b>${b.distance} km (estimate)</b></div><div class="price-line"><span>Payment</span><b>${escapeHtml(b.payment)}</b></div><div class="price-line total"><span>Fare</span><b>${money(b.fare)}</b></div><div class="timeline"><div class="step done"><b>Booking request created</b><small>${escapeHtml(b.date)}</small></div><div class="step"><b>Rider assignment</b><small>Not connected in preview</small></div><div class="step"><b>Ride started / completed</b><small>Not connected in preview</small></div></div><div class="notice info">Rider profile, phone, live tracking, cancellation, refunds and ratings appear only after backend integration.</div><div class="formrow"><button class="btn ghost" onclick="closeModal('detailModal');go('support')">Need help?</button><button class="btn danger" onclick="cancelBooking('${b.id}')">Cancel request</button></div>`;openModal('detailModal')}
-function cancelBooking(id){const b=bookings.find(x=>x.id===id);if(!b)return;if(!confirm('Cancel this preview booking request?'))return;b.status='Cancelled';closeModal('detailModal');renderBookings();updateDashboard();toast('Preview request cancelled.')}
-function renderPayments(){document.getElementById('paymentTotal').textContent=money(payments.filter(p=>p.status==='Verified').reduce((a,p)=>a+p.amount,0));document.getElementById('paymentPending').textContent=money(payments.filter(p=>p.status==='Pending').reduce((a,p)=>a+p.amount,0));const el=document.getElementById('paymentHistory');if(!payments.length){el.className='empty';el.innerHTML='<span>₹</span><b>No transactions yet</b>Completed payments will appear here.'}else{el.className='';el.innerHTML=payments.map(p=>`<div class="listitem"><div><b>${escapeHtml(p.id)}</b><small>${escapeHtml(p.method)} · ${escapeHtml(p.date)}</small></div><div style="text-align:right"><b>${money(p.amount)}</b><br><span class="status ${p.status==='Verified'?'green':'orange'}">${p.status}</span></div></div>`).join('')}}
-function createParcel(){const p=document.getElementById('parcelPickup').value.trim(),d=document.getElementById('parcelDrop').value.trim(),r=document.getElementById('receiverPhone').value.trim();if(!p||!d||!document.getElementById('senderName').value.trim()||!document.getElementById('receiverName').value.trim()||!/^[6-9]\d{9}$/.test(r)){toast('Required parcel details और valid receiver contact भरें।');return}const id='YR-P-'+Date.now().toString().slice(-7);parcelRequests.unshift({id,p,d,status:'Request preview'});document.getElementById('trackingResult').innerHTML=`<b>Request saved: ${id}</b><br>Status: Preview request only. No courier assigned.`;toast('Parcel preview request saved.')}
-function trackParcel(){const id=document.getElementById('trackId').value.trim();const p=parcelRequests.find(x=>x.id===id);document.getElementById('trackingResult').textContent=p?`Tracking ${p.id}: ${p.status}. This is local preview data.`:'Tracking ID not found in this device preview.'}
-function createTicket(){const msg=document.getElementById('ticketMessage').value.trim();if(msg.length<8){toast('Issue को थोड़ा विस्तार से लिखें।');return}const t={id:'YR-T-'+Date.now().toString().slice(-7),category:document.getElementById('ticketCategory').value,booking:document.getElementById('ticketBooking').value.trim(),message:msg,status:'Open',date:new Date().toLocaleString()};tickets.unshift(t);closeModal('ticketModal');document.getElementById('ticketMessage').value='';renderTickets();toast('Support ticket preview created: '+t.id)}
-function renderTickets(){const el=document.getElementById('ticketList');if(!tickets.length){el.className='empty';el.innerHTML='<span>🎧</span><b>No support tickets</b>Need help? Create a new support ticket.';return}el.className='';el.innerHTML=tickets.map(t=>`<div class="listitem"><div><b>${escapeHtml(t.id)} · ${escapeHtml(t.category)}</b><small>${escapeHtml(t.message)}<br>${escapeHtml(t.date)}</small></div><span class="status blue">${t.status}</span></div>`).join('')}
-function renderSaved(){const el=document.getElementById('savedList');el.innerHTML=savedAddresses.map((a,i)=>`<div class="card"><div class="listleft"><div class="listicon">${a.label==='Home'?'⌂':a.label==='Work'?'▣':'♡'}</div><div><b>${escapeHtml(a.label)}</b><small>${escapeHtml(a.address)}</small></div></div><hr><button class="btn soft sm" onclick="editSaved(${i})">Edit</button> <button class="btn danger sm" onclick="deleteSaved(${i})">Delete</button></div>`).join('')}
-function saveAddress(){const label=document.getElementById('addressLabel').value,address=document.getElementById('addressText').value.trim();if(!address){toast('Address भरें।');return}const i=savedAddresses.findIndex(a=>a.label===label);if(i>=0)savedAddresses[i].address=address;else savedAddresses.push({label,address});closeModal('addressModal');renderSaved();toast('Address saved in preview.')}
-function editSaved(i){document.getElementById('addressLabel').value=savedAddresses[i].label;document.getElementById('addressText').value=savedAddresses[i].address;openModal('addressModal')}
-function deleteSaved(i){savedAddresses.splice(i,1);renderSaved()}
-function useSaved(target){if(!savedAddresses.length){toast('पहले saved address add करें।');return}const choices=savedAddresses.map((a,i)=>`${i+1}. ${a.label}: ${a.address}`).join('\n');const answer=prompt('Address number चुनें:\n'+choices);const i=Number(answer)-1;if(savedAddresses[i])document.getElementById(target).value=savedAddresses[i].address}
-function saveProfile(){const name=document.getElementById('profileName').value.trim();if(!name){toast('Name भरें।');return}profile.name=name;profile.email=document.getElementById('profileEmail').value;profile.language=document.getElementById('language').value;document.getElementById('avatar').textContent=name[0].toUpperCase();updateDashboard();toast('Profile saved in preview.')}
-function saveEmergency(){const n=document.getElementById('emergencyName').value.trim(),p=document.getElementById('emergencyPhone').value.trim();if(!n||!/^[6-9]\d{9}$/.test(p)){toast('Name और valid 10-digit contact भरें।');return}closeModal('emergencyModal');toast('Emergency contact saved in this preview only.')}
-function showPolicy(title){document.getElementById('policyTitle').textContent=title;openModal('policyModal')}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
-calculateFare();
-// Preview storage intentionally remains in memory only. A real deployment needs
-// Firebase Auth, Firestore Rules, Cloud Functions and verified payment callbacks.
-</script>
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          const target = btn.getAttribute('data-nav');
+          btn.classList.toggle('active', target === viewId);
+        });
+
+        if (viewId === 'book') {
+          showBookStep1();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openAuthModal() {
+        $('authModal').classList.add('open');
+      }
+
+      function closeAuthModal() {
+        $('authModal').classList.remove('open');
+      }
+
+      /* ----------------------------------------------------------------------
+         BOOKING FLOW LOGIC
+         ---------------------------------------------------------------------- */
+      function selectRideType(type) {
+        if (!SERVICE_RULES[type]) return;
+        state.selectedRide = type;
+        const rule = SERVICE_RULES[type];
+
+        document.querySelectorAll('[data-ride-type]').forEach((btn) => {
+          btn.classList.toggle('selected', btn.getAttribute('data-ride-type') === type);
+        });
+
+        $('serviceRuleText').textContent = rule.ruleText;
+        $('passengerHint').textContent = rule.passengerHint;
+
+        const sel = $('ridePassengers');
+        sel.innerHTML = '';
+        if (type === 'bike') {
+          const opt = document.createElement('option');
+          opt.value = '1';
+          opt.textContent = '1 Passenger (Bike limit)';
+          sel.appendChild(opt);
+        } else {
+          for (let i = 1; i <= rule.maxPassengers; i++) {
+            const opt = document.createElement('option');
+            opt.value = String(i);
+            opt.textContent = i + (i === 1 ? ' Passenger' : ' Passengers');
+            sel.appendChild(opt);
+          }
+          if (type === 'auto') sel.value = '4';
+        }
+      }
+
+      function showBookStep1() {
+        $('bookStep1').style.display = '';
+        $('bookStepReview').style.display = 'none';
+        $('stepPill1').className = 'step-pill active';
+        $('stepPill2').className = 'step-pill active';
+        $('stepPill3').className = 'step-pill';
+      }
+
+      function showBookReview() {
+        const rule = SERVICE_RULES[state.selectedRide];
+        $('revService').textContent = rule.name;
+        $('revPickup').textContent = $('ridePickup').value.trim();
+        $('revDrop').textContent = $('rideDrop').value.trim();
+        $('revPassengers').textContent = $('ridePassengers').value + (state.selectedRide === 'auto' ? ' (whole vehicle)' : '');
+        $('revRate').textContent = rule.rateLabel;
+        $('revTotal').textContent = 'To be confirmed';
+        $('revNoteText').textContent = rule.noteText;
+
+        $('bookStep1').style.display = 'none';
+        $('bookStepReview').style.display = 'block';
+        $('stepPill1').className = 'step-pill done';
+        $('stepPill2').className = 'step-pill done';
+        $('stepPill3').className = 'step-pill active';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ----------------------------------------------------------------------
+         EVENT LISTENERS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => navigate(btn.getAttribute('data-nav')));
+      });
+
+      document.querySelectorAll('[data-open-auth]').forEach((btn) => {
+        btn.addEventListener('click', openAuthModal);
+      });
+
+      $('headerAccountBtn').addEventListener('click', () => navigate('account'));
+      $('closeAuthModal').addEventListener('click', closeAuthModal);
+      $('authModal').addEventListener('click', (e) => {
+        if (e.target === $('authModal')) closeAuthModal();
+      });
+
+      $('langToggle').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'hi' : 'en');
+      });
+      $('accountLangBtn').addEventListener('click', () => {
+        applyLanguage(state.lang === 'en' ? 'hi' : 'en');
+      });
+
+      // Home service cards
+      document.querySelectorAll('[data-select-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const srv = btn.getAttribute('data-select-service');
+          if (srv === 'parcel') {
+            navigate('parcel');
+          } else {
+            selectRideType(srv);
+            navigate('book');
+          }
+        });
+      });
+
+      // Quick booking form
+      $('quickBookForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = $('qbPickup').value.trim();
+        const d = $('qbDrop').value.trim();
+        $('qbPickupErr').classList.toggle('show', !p);
+        $('qbDropErr').classList.toggle('show', !d);
+        if (!p || !d) return;
+        $('ridePickup').value = p;
+        $('rideDrop').value = d;
+        navigate('book');
+      });
+
+      // Ride type selector
+      document.querySelectorAll('[data-ride-type]').forEach((btn) => {
+        btn.addEventListener('click', () => selectRideType(btn.getAttribute('data-ride-type')));
+      });
+
+      // Ride form submit -> Review
+      $('rideForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = $('ridePickup').value.trim();
+        const d = $('rideDrop').value.trim();
+        $('ridePickupErr').classList.toggle('show', !p);
+        $('rideDropErr').classList.toggle('show', !d);
+        if (!p || !d) return;
+        showBookReview();
+      });
+
+      $('backToRideEdit').addEventListener('click', showBookStep1);
+      $('confirmRideBtn').addEventListener('click', () => {
+        openAuthModal();
+        showToast('Please sign in to submit your booking request.');
+      });
+
+      // Parcel form
+      $('parcelForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const declared = $('pDeclare').checked;
+        $('pDeclareErr').classList.toggle('show', !declared);
+        if (!$('parcelForm').checkValidity() || !declared) {
+          showToast('Please complete all required parcel details.');
+          return;
+        }
+        openAuthModal();
+        showToast('Please sign in to submit your parcel pickup request.');
+      });
+
+      // Bookings filter tabs
+      document.querySelectorAll('[data-booking-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-booking-tab]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-booking-tab');
+          const labels = {
+            all: 'No bookings found',
+            active: 'No active bookings',
+            completed: 'No completed trips yet',
+            cancelled: 'No cancelled bookings'
+          };
+          $('bookingsEmptyTitle').textContent = labels[tab] || 'No bookings found';
+        });
+      });
+
+      // Support form
+      $('supportForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desc = $('supDesc').value.trim();
+        $('supDescErr').classList.toggle('show', !desc);
+        if (!desc) return;
+        openAuthModal();
+        showToast('Please sign in to submit your support ticket.');
+      });
+
+      // Auth modal honest actions
+      $('googleSignInBtn').addEventListener('click', () => {
+        showToast('Account sign-in is being activated. Please try again shortly.');
+      });
+
+      $('otpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = $('authPhone').value.replace(/\D/g, '');
+        const valid = phone.length === 10;
+        $('authPhoneErr').classList.toggle('show', !valid);
+        if (!valid) return;
+        showToast('Mobile OTP verification is being activated. Please try again shortly.');
+      });
+
+      // Init
+      setGreeting();
+      selectRideType('bike');
+      try {
+        const saved = localStorage.getItem('yr_lang');
+        if (saved === 'hi' || saved === 'en') applyLanguage(saved);
+      } catch (_) {}
+    })();
+  </script>
 </body>
 </html>
