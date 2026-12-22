@@ -937,6 +937,88 @@
       font-size: 12px;
       color: var(--text-sec);
     }
+
+    /* ==========================================================================
+       8. SECURE QR VERIFICATION COMPONENT
+       ========================================================================== */
+    .qr-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .qr-surface {
+      width: 210px;
+      height: 210px;
+      margin: 12px auto;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 10px;
+      color: var(--text-sec);
+    }
+    .qr-surface.state-verified {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .qr-surface.state-expired,
+    .qr-surface.state-failed,
+    .qr-surface.state-revoked {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .qr-surface.state-generating {
+      border-color: var(--action);
+      background: var(--soft-blue);
+      color: var(--royal);
+    }
+    .qr-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+    }
+    .qr-instruction {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .qr-sub {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .qr-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .brand-logo-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #000000;
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -1287,6 +1369,34 @@
           By continuing, you acknowledge that minimum fare, rounding, waiting and cancellation rules remain subject to published service terms before booking acceptance.
         </p>
 
+
+        <!-- Secure Ride Pickup QR Verification (Customer Display) -->
+        <div class="qr-card" id="rideQrSection" aria-label="Pickup Verification QR">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:15px;color:var(--navy);">Pickup Verification QR</strong>
+            <span class="badge badge-warning" id="rideQrBadge">Awaiting Rider Arrival</span>
+          </div>
+          <div class="qr-meta">
+            <span>Operation: <strong>RIDE_PICKUP</strong></span>
+            <span>&middot;</span>
+            <span>Ref: <strong id="rideQrRef">Pending</strong></span>
+          </div>
+          <div class="qr-surface" id="rideQrSurface">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/>
+            </svg>
+            <div style="font-size:12px;font-weight:600;line-height:1.35;" id="rideQrStateText">
+              Your secure pickup QR will be issued after a rider is assigned and arrives.
+            </div>
+          </div>
+          <div class="qr-instruction">Show this QR to your rider to verify pickup.</div>
+          <div class="qr-sub">For your security, each QR is single-use, short-lived, and never contains your personal details or payment information.</div>
+          <div class="qr-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="refreshRideQrBtn" disabled>Refresh QR</button>
+          </div>
+        </div>
+
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-outline" type="button" id="backToRideEdit" style="flex:1;min-width:120px;">Edit details</button>
           <button class="btn btn-orange" type="button" id="confirmRideBtn" style="flex:2;min-width:180px;">Confirm booking</button>
@@ -1394,6 +1504,31 @@
             <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Out for delivery</div><div class="timeline-sub">Receiver OTP verification required</div></div>
             <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Delivered</div><div class="timeline-sub">Completed safely</div></div>
           </div>
+
+          <div class="qr-card" id="parcelPickupQrSection" aria-label="Parcel Pickup Verification">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <strong style="font-size:15px;color:var(--navy);">Parcel Pickup Verification</strong>
+              <span class="badge badge-neutral" id="parcelQrBadge">Awaiting Assignment</span>
+            </div>
+            <div class="qr-meta">
+              <span>Operation: <strong>PARCEL_PICKUP</strong></span>
+            </div>
+            <div class="qr-surface" style="width:185px;height:185px;" id="parcelQrSurface">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/>
+              </svg>
+              <div style="font-size:12px;font-weight:600;line-height:1.35;">
+                Sender pickup QR appears once your parcel is accepted and a rider is assigned.
+              </div>
+            </div>
+            <div class="qr-sub">Separate from ride pickup QR. Single-use and verified before pickup is recorded.</div>
+            <div class="qr-actions">
+              <button class="btn btn-outline btn-sm" type="button" id="refreshParcelQrBtn" disabled>Refresh Pickup QR</button>
+              <button class="btn btn-secondary btn-sm" type="button" data-nav="parcel-delivery-qr">Receiver Delivery QR Page</button>
+            </div>
+          </div>
+
           <div class="info-box info-warning" style="margin-top:18px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <span>Delivery OTP is generated securely for the receiver only and is never shown publicly.</span>
@@ -1694,6 +1829,45 @@
             </div>
             <span style="color:var(--text-sec);">&rsaquo;</span>
           </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 11: RECEIVER PARCEL DELIVERY QR (WEB LINK FLOW)
+         ====================================================================== -->
+    <section id="view-parcel-delivery-qr" class="view" aria-label="Delivery Verification QR">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Delivery Verification QR</h1>
+          <p class="page-subtitle">No account or app installation is needed to show this verification QR to your rider.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="parcel">Back to Parcel</button>
+      </div>
+
+      <div class="card" style="max-width:520px;margin:0 auto;">
+        <div class="qr-card" style="margin-top:0;border:0;padding:4px 0;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge badge-blue">PARCEL_DELIVERY</span>
+            <span class="badge badge-warning" id="deliveryQrBadge">Secure Link Required</span>
+          </div>
+          <div class="qr-surface" id="deliveryQrSurface">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/>
+            </svg>
+            <div style="font-size:12px;font-weight:600;line-height:1.35;" id="deliveryQrText">
+              Open this page using your secure parcel delivery verification link to display your one-time QR.
+            </div>
+          </div>
+          <div class="qr-instruction">Show this QR only to your assigned YOUR RIDE rider at delivery.</div>
+          <div class="qr-sub">
+            Sender details, phone numbers, and full addresses are kept private. This QR expires shortly after issue and cannot be reused once verified.
+          </div>
+          <div class="qr-actions">
+            <button class="btn btn-outline btn-sm" type="button" id="refreshDeliveryQrBtn" disabled>Refresh Delivery QR</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2163,6 +2337,17 @@
         $('authPhoneErr').classList.toggle('show', !valid);
         if (!valid) return;
         showToast('Mobile OTP verification is being activated. Please try again shortly.');
+      });
+
+
+      // QR Verification Buttons (awaiting backend issuance)
+      ['refreshRideQrBtn', 'refreshParcelQrBtn', 'refreshDeliveryQrBtn'].forEach((btnId) => {
+        const el = $(btnId);
+        if (el) {
+          el.addEventListener('click', () => {
+            showToast('QR verification is awaiting live service activation.');
+          });
+        }
       });
 
       // Init
