@@ -245,7 +245,7 @@
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       box-shadow: 0 -4px 16px rgba(16, 43, 99, 0.05);
     }
     @media (min-width: 900px) {
@@ -1378,7 +1378,10 @@
     .yr-busy-spinner { width:23px;height:23px;border-radius:50%;border:3px solid #DCEBFA;border-top-color:#2563EB;border-right-color:#D6AE45;animation:yrSpin .65s linear infinite; }
     @media(prefers-reduced-motion:reduce){#yrSplash *,#yrBusy *{animation:none!important;transition:none!important}}
 
-  </style>
+  
+    /* App-shell update: no persistent top header; all utilities live in Profile. */
+    .site-header, .desktop-nav, .header-actions { display: none !important; }
+</style>
 </head>
 <body>
   <div id="yrSplash" aria-label="Starting YOUR RIDE">
@@ -1400,106 +1403,22 @@
   <div class="offline-banner" id="offlineBanner" role="status" aria-live="polite">
     You are offline. Connect to the internet to sync your YOUR RIDE account and bookings.
   </div>
-  <header class="site-header">
-    <div class="header-inner">
-      <button class="brand" type="button" data-nav="home" aria-label="YOUR RIDE Home">
-        <span class="brand-logo-wrap">
-          <img class="brand-logo-img" src="https://raw.githubusercontent.com/ludogamersuppor-crypto/Your-ride/main/file_000000007d408211b6a967af2fbb1263.png" alt="YOUR RIDE" onerror="this.style.display='none';this.parentElement.classList.add('logo-fallback');" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">YOUR RIDE</span>
-          <span class="brand-tag" data-i18n="tagline">Your Journey, Our Responsibility.</span>
-        </span>
-      </button>
+<!-- Persistent top header removed: brand logo appears only on startup splash. -->
 
-      <nav class="desktop-nav" aria-label="Primary">
-        <button class="nav-link active" type="button" data-nav="home" data-i18n="nav_home">Home</button>
-        <button class="nav-link" type="button" data-nav="book" data-i18n="nav_book">Book Ride</button>
-        <button class="nav-link" type="button" data-nav="parcel" data-i18n="nav_parcel">Parcel</button>
-        <button class="nav-link" type="button" data-nav="bookings" data-i18n="nav_bookings">Bookings</button>
-        <button class="nav-link" type="button" data-nav="support" data-i18n="nav_support">Support</button>
-      </nav>
 
-      <div class="header-actions">
-        <button class="lang-btn" type="button" id="langToggle" aria-label="Switch Language">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span id="langLabel">हिं</span>
-        </button>
-        <button class="icon-btn" type="button" data-nav="notifications" aria-label="Notifications">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="notif-dot" id="notifDot"></span>
-        </button>
-        <button class="profile-pill" type="button" id="headerAccountBtn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span id="headerAccountText" data-i18n="sign_in">Sign in</span>
-        </button>
-      </div>
-    </div>
-  </header>
 
   <main class="container">
 
     <!-- ======================================================================
-         VIEW 1: HOME DASHBOARD
-         ====================================================================== -->
-    <section id="view-home" class="view active" aria-label="Home Dashboard">
-      <!-- Advertisement Poster Slider (Managed by Admin Panel) -->
-      <div class="ad-slider-wrap" id="adSliderSection" aria-label="Advertisement Posters">
-        <div class="ad-slider-viewport" id="adSliderViewport">
-          <div class="ad-slider-track" id="adSliderTrack"></div>
-          <button class="ad-slider-btn ad-slider-prev" type="button" id="adPrevBtn" aria-label="Previous poster">&lsaquo;</button>
-          <button class="ad-slider-btn ad-slider-next" type="button" id="adNextBtn" aria-label="Next poster">&rsaquo;</button>
-        </div>
-        <div class="ad-slider-dots" id="adSliderDots" role="tablist" aria-label="Poster slides"></div>
-      </div>
-
-      <!-- Two Distinct Primary Booking Journeys -->
-      <div class="section-head">
-        <h2 class="section-title">What would you like to do?</h2>
-      </div>
-      <div class="journey-grid">
-        <button class="journey-card" type="button" data-nav="book" aria-label="Book a ride">
-          <div class="journey-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
-          </div>
-          <div>
-            <div class="journey-title" data-i18n="cta_book_ride">Book a ride</div>
-            <div class="journey-desc">Bike (1 passenger), Auto / E-Rickshaw (4 passengers), or Car (Coming Soon).</div>
-            <span class="journey-cta">Start ride booking &rarr;</span>
-          </div>
-        </button>
-
-      </div>
-
-      <!-- Subtle Original Transport-Themed Background Illustration -->
-      <div class="home-bg-illustration" aria-hidden="true">
-        <svg width="100%" height="156" viewBox="0 0 800 156" fill="none" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Subtle city transport illustration">
-          <path d="M0 126 C110 112 180 138 290 124 C405 110 510 138 620 122 C700 110 750 118 800 112 V156 H0Z" fill="#EAF0F8"/>
-          <path d="M0 139 H800" stroke="#C9D5E6" stroke-width="2" stroke-dasharray="12 12"/>
-          <g fill="#E2EAF5" stroke="#D2DDEC" stroke-width="1.5"><path d="M38 124V54h48v70z"/><path d="M94 124V30h58v94z"/><path d="M160 124V68h38v56z"/><path d="M628 124V58h46v66z"/><path d="M682 124V34h66v90z"/><path d="M756 124V72h28v52z"/></g>
-          <g stroke="#B7C7DD" stroke-width="2" fill="#F7F9FC"><path d="M106 47h14M106 61h14M106 75h14M106 89h14M106 103h14M638 74h12M638 89h12M638 104h12M696 52h14M720 52h14M696 72h14M720 72h14"/></g>
-          <g transform="translate(228 72)" stroke="#7893B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="49" r="12"/><circle cx="78" cy="49" r="12"/><path d="M18 49l18-28 18 28H18l15-20h26l19 20M36 21h-9M55 21l8-8"/></g>
-          <g transform="translate(382 74)" stroke="#7893B8" stroke-width="3" stroke-linejoin="round"><path d="M0 26h72l-8-30H15L0 8z" fill="#F8FAFD"/><path d="M12 26v15h50V26"/><circle cx="17" cy="44" r="8" fill="#EAF0F8"/><circle cx="57" cy="44" r="8" fill="#EAF0F8"/><path d="M20 2h33"/></g>
-          <g transform="translate(520 76)" stroke="#7893B8" stroke-width="3" stroke-linejoin="round"><path d="M0 31l9-20h52l13 20v17H0z" fill="#F8FAFD"/><circle cx="17" cy="49" r="8" fill="#EAF0F8"/><circle cx="59" cy="49" r="8" fill="#EAF0F8"/><path d="M17 11l8-10h28l8 10"/></g>
-          <g transform="translate(770 58)" stroke="#E28A45" stroke-width="2"><path d="M0 0l15 8v18L0 34l-15-8V8z" fill="#FFF2E7"/><path d="M0 0v17m15-9L0 17l-15-9"/></g>
-          <path d="M205 132H600" stroke="#D2DDEC" stroke-width="2" stroke-dasharray="5 8"/>
-        </svg>
-      </div>
-
-      <!-- Homepage activity summary removed by design; booking history remains available in Bookings. -->
-
-    </section>
-
-    <!-- ======================================================================
          VIEW 2: BOOK A RIDE (STEP-BY-STEP FLOW)
          ====================================================================== -->
-    <section id="view-book" class="view" aria-label="Book a Ride">
+    <section id="view-book" class="view active" aria-label="Ride Booking">
       <div class="page-header">
         <div>
           <h1 class="page-title" data-i18n="book_title">Book a Ride</h1>
           <p class="page-subtitle" data-i18n="book_sub">Choose your vehicle, enter pickup and drop locations, and review transparent fare details.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home" data-i18n="back_home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book" data-i18n="back_ride">Back to Ride</button>
       </div>
 
       <div class="stepper" role="tablist" aria-label="Booking steps">
@@ -1692,7 +1611,7 @@
           <h1 class="page-title">Parcel Delivery</h1>
           <p class="page-subtitle">Prepare a parcel request. Final fare and acceptance must be confirmed by the live service.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
 
       <div class="grid-2">
@@ -1834,7 +1753,7 @@
     <section id="view-bookings" class="view" aria-label="Booking History">
       <div class="page-header">
         <div>
-          <h1 class="page-title" data-i18n="bookings_title">Booking History</h1>
+          <h1 class="page-title" data-i18n="bookings_title">My Rides</h1>
           <p class="page-subtitle">Track active rides, view completed receipts, or rebook previous trips.</p>
         </div>
         <button class="btn btn-primary btn-sm" type="button" data-nav="book">New booking</button>
@@ -1946,7 +1865,7 @@
           <h1 class="page-title">Offers &amp; Promotions</h1>
           <p class="page-subtitle">Active coupons and service announcements.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
       <div class="card">
         <div class="empty-state">
@@ -1966,7 +1885,7 @@
           <h1 class="page-title">Notifications</h1>
           <p class="page-subtitle">Offers, updates, ride confirmations, parcel alerts, and support replies all appear here.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
       <div class="card">
         <div class="empty-state">
@@ -1986,7 +1905,7 @@
           <h1 class="page-title">Safety Centre</h1>
           <p class="page-subtitle">Tools and guidance to help keep every journey responsible.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -2005,10 +1924,10 @@
     <!-- ======================================================================
          VIEW 10: ACCOUNT, SAVED ADDRESSES & PREFERENCES
          ====================================================================== -->
-    <section id="view-account" class="view" aria-label="Account">
+    <section id="view-account" class="view" aria-label="Profile">
       <div class="page-header">
         <div>
-          <h1 class="page-title" data-i18n="account_title">Account &amp; Settings</h1>
+          <h1 class="page-title" data-i18n="profile_title">Profile</h1>
           <p class="page-subtitle">Manage your profile, saved places, language, and privacy preferences.</p>
         </div>
       </div>
@@ -2028,6 +1947,28 @@
 
       <div class="card">
         <div class="menu-list">
+          <button class="menu-item" type="button" data-nav="bookings">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <div>
+                <div class="menu-item-title">My Rides</div>
+                <div class="menu-item-sub">View your ride and parcel booking history</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+
+          <button class="menu-item" type="button" data-nav="notifications">
+            <div class="menu-item-left">
+              <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+              <div>
+                <div class="menu-item-title">Notifications</div>
+                <div class="menu-item-sub">Ride updates, parcel alerts and announcements</div>
+              </div>
+            </div>
+            <span style="color:var(--text-sec);">&rsaquo;</span>
+          </button>
+
           <button class="menu-item" type="button" data-open-auth="true">
             <div class="menu-item-left">
               <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
@@ -2135,7 +2076,7 @@
           <h1 class="page-title">Policies &amp; Legal Information</h1>
           <p class="page-subtitle">Transparent draft policies for YOUR RIDE — pending final review before public launch.</p>
         </div>
-        <button class="btn btn-outline btn-sm" type="button" data-nav="home">Back to Home</button>
+        <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
 
       <div class="card">
@@ -2200,7 +2141,7 @@
         </div>
         <div class="footer-links">
           <strong style="color:var(--navy);font-size:13px;margin-bottom:2px;">Services</strong>
-          <button class="footer-link-btn" type="button" data-nav="book">Book a Ride</button>
+          <button class="footer-link-btn" type="button" data-nav="book">Ride</button>
           <button class="footer-link-btn" type="button" data-nav="parcel">Send a Parcel</button>
           <button class="footer-link-btn" type="button" data-nav="bookings">Booking History</button>
           <button class="footer-link-btn" type="button" data-nav="support">Help &amp; Support</button>
@@ -2224,13 +2165,9 @@
        MOBILE FIXED BOTTOM NAVIGATION (5 DESTINATIONS)
        ======================================================================== -->
   <nav class="bottom-nav" aria-label="Mobile Navigation">
-    <button class="bottom-nav-btn active" type="button" data-nav="home">
+    <button class="bottom-nav-btn active" type="button" data-nav="book">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span data-i18n="nav_home">Home</span>
-    </button>
-    <button class="bottom-nav-btn" type="button" data-nav="bookings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span data-i18n="nav_bookings">Bookings</span>
+      <span data-i18n="nav_ride">Ride</span>
     </button>
     <button class="bottom-nav-btn" type="button" data-nav="parcel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -2242,7 +2179,7 @@
     </button>
     <button class="bottom-nav-btn" type="button" data-nav="account">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span data-i18n="nav_account">Account</span>
+      <span data-i18n="nav_profile">Profile</span>
     </button>
   </nav>
 
@@ -2346,13 +2283,13 @@
       const I18N = {
         en: {
           tagline: 'Your Journey, Our Responsibility.',
-          nav_home: 'Home',
+          nav_ride: 'Ride',
           nav_book: 'Book Ride',
           nav_parcel: 'Parcel',
           nav_bookings: 'Bookings',
           nav_payments: 'Payments',
           nav_support: 'Support',
-          nav_account: 'Account',
+          nav_profile: 'Profile',
           sign_in: 'Sign in',
           hero_title: 'Where would you like to go today?',
           hero_sub: 'Safe, reliable local rides and parcel delivery with transparent pricing. Book in seconds — no waiting wall.',
@@ -2387,21 +2324,21 @@
           help_centre: 'Help Centre',
           book_title: 'Book a Ride',
           book_sub: 'Choose your vehicle, enter pickup and drop locations, and review transparent fare details.',
-          back_home: 'Back to Home',
+          back_ride: 'Back to Ride',
           bookings_title: 'Booking History',
           payments_title: 'Payments & Receipts',
           support_title: 'Help Centre & Support',
-          account_title: 'Account & Settings'
+          profile_title: 'Profile'
         },
         hi: {
           tagline: 'आपकी यात्रा, हमारी ज़िम्मेदारी।',
-          nav_home: 'होम',
+          nav_ride: 'राइड',
           nav_book: 'राइड बुक',
           nav_parcel: 'पार्सल',
           nav_bookings: 'बुकिंग',
           nav_payments: 'पेमेंट',
           nav_support: 'सपोर्ट',
-          nav_account: 'अकाउंट',
+          nav_profile: 'प्रोफाइल',
           sign_in: 'साइन इन',
           hero_title: 'आज आप कहाँ जाना चाहते हैं?',
           hero_sub: 'पारदर्शी किराए के साथ सुरक्षित लोकल राइड और पार्सल डिलीवरी। बिना किसी लॉगिन रुकावट के तुरंत देखें।',
@@ -2437,11 +2374,11 @@
           help_centre: 'हेल्प सेंटर',
           book_title: 'राइड बुक करें',
           book_sub: 'अपना वाहन चुनें, पिकअप और ड्रॉप पता लिखें और किराए की जानकारी देखें।',
-          back_home: 'होम पर वापस जाएँ',
+          back_ride: 'राइड पर वापस जाएँ',
           bookings_title: 'बुकिंग हिस्ट्री',
           payments_title: 'पेमेंट और रसीद',
           support_title: 'हेल्प सेंटर व सपोर्ट',
-          account_title: 'अकाउंट और सेटिंग्स'
+          profile_title: 'प्रोफाइल'
         }
       };
 
@@ -2474,7 +2411,7 @@
 
       const state = {
         lang: 'en',
-        view: 'home',
+        view: 'book',
         selectedRide: 'bike',
         toastTimer: null
       };
@@ -2617,15 +2554,11 @@
         btn.addEventListener('click', openAuthModal);
       });
 
-      $('headerAccountBtn').addEventListener('click', () => navigate('account'));
       $('closeAuthModal').addEventListener('click', closeAuthModal);
       $('authModal').addEventListener('click', (e) => {
         if (e.target === $('authModal')) closeAuthModal();
       });
 
-      $('langToggle').addEventListener('click', () => {
-        applyLanguage(state.lang === 'en' ? 'hi' : 'en');
-      });
       $('accountLangBtn').addEventListener('click', () => {
         applyLanguage(state.lang === 'en' ? 'hi' : 'en');
       });
