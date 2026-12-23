@@ -414,6 +414,7 @@
     .badge-error { background: var(--error-bg); color: var(--error); }
     .badge-neutral { background: #EEF2F7; color: var(--text-sec); }
 
+    .parcel-step{display:none;animation:fadeIn .2s ease}.parcel-step.active{display:block}.parcel-step-actions{display:flex;gap:10px;margin-top:16px}.parcel-step-actions .btn{flex:1}.parcel-stepbar{display:flex;gap:6px;margin:8px 0 18px}.parcel-stepbar span{flex:1;height:5px;border-radius:9px;background:#DCE5F5}.parcel-stepbar span.active{background:var(--royal)}.parcel-qr-placeholder{border:2px dashed #8BB4FF;border-radius:16px;background:#F2F7FF;min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px;color:#1746A2}.parcel-price-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #E7EDF7;font-size:13px}.parcel-price-line.total{font-weight:800;color:var(--royal);font-size:16px;border:0}
     .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
@@ -1609,7 +1610,7 @@
       <div class="page-header">
         <div>
           <h1 class="page-title">Parcel Delivery</h1>
-          <p class="page-subtitle">Prepare a parcel request. Final fare and acceptance must be confirmed by the live service.</p>
+          <p class="page-subtitle">Book a parcel step by step. Shipping charge is calculated by parcel weight.</p>
         </div>
         <button class="btn btn-outline btn-sm" type="button" data-nav="book">Back to Ride</button>
       </div>
@@ -1618,89 +1619,59 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h2 class="section-title">Parcel Details</h2>
-            <span class="badge badge-blue">Fare to be confirmed</span>
+            <span class="badge badge-blue">₹100 / 0.5 KG</span>
           </div>
           <form id="parcelForm" novalidate>
-            <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Sender Information</h3>
-            <div class="grid-2" style="gap:10px;">
-              <div class="form-group">
-                <label class="form-label" for="pSenderName">Sender name *</label>
-                <input class="input" id="pSenderName" type="text" required placeholder="Full name" />
+            <div class="parcel-stepbar" aria-label="Parcel booking steps"><span class="active" id="parcelBar1"></span><span id="parcelBar2"></span><span id="parcelBar3"></span></div>
+            <section class="parcel-step active" data-parcel-step="1">
+              <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Step 1 · Sender & Pickup</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group"><label class="form-label" for="pSenderName">Sender name *</label><input class="input" id="pSenderName" type="text" required placeholder="Full name" /></div>
+                <div class="form-group"><label class="form-label" for="pSenderPhone">Sender contact *</label><input class="input" id="pSenderPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" /></div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="pSenderPhone">Sender contact *</label>
-                <input class="input" id="pSenderPhone" type="tel" required placeholder="10-digit mobile number" />
+              <div class="form-group"><label class="form-label" for="pPickupAddr">Pickup address *</label><input class="input" id="pPickupAddr" list="savedPickupAddresses" type="text" required placeholder="Choose saved address or enter new" /><datalist id="savedPickupAddresses"></datalist><div class="form-hint">Saved addresses from your Profile can be selected here.</div></div>
+              <button class="btn btn-outline btn-sm" type="button" id="savePickupAddressBtn">＋ Save this pickup address to Profile</button>
+              <div class="parcel-step-actions"><button class="btn btn-primary" type="button" data-parcel-next="2">Continue to Receiver →</button></div>
+            </section>
+            <section class="parcel-step" data-parcel-step="2">
+              <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Step 2 · Receiver & Delivery</h3>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group"><label class="form-label" for="pRecvName">Receiver name *</label><input class="input" id="pRecvName" type="text" required placeholder="Full name" /></div>
+                <div class="form-group"><label class="form-label" for="pRecvPhone">Receiver contact *</label><input class="input" id="pRecvPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" /></div>
               </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="pPickupAddr">Pickup address *</label>
-              <input class="input" id="pPickupAddr" type="text" required placeholder="Full pickup address &amp; landmark" />
-            </div>
-
-            <h3 style="font-size:14px;color:var(--royal);margin:14px 0 10px;">Receiver Information</h3>
-            <div class="grid-2" style="gap:10px;">
-              <div class="form-group">
-                <label class="form-label" for="pRecvName">Receiver name *</label>
-                <input class="input" id="pRecvName" type="text" required placeholder="Full name" />
+              <div class="form-group"><label class="form-label" for="pDropAddr">Delivery address *</label><input class="input" id="pDropAddr" type="text" required placeholder="Full delivery address & landmark" /></div>
+              <div class="parcel-step-actions"><button class="btn btn-outline" type="button" data-parcel-next="1">← Back</button><button class="btn btn-primary" type="button" data-parcel-next="3">Continue to Parcel →</button></div>
+            </section>
+            <section class="parcel-step" data-parcel-step="3">
+              <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Step 3 · Parcel & Shipping</h3>
+              <div class="form-group"><label class="form-label" for="pItemDesc">Item / parcel description *</label><input class="input" id="pItemDesc" type="text" required maxlength="120" placeholder="e.g. Books, clothes, documents" /></div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group"><label class="form-label" for="pItemPrice">Declared item value (₹) *</label><input class="input" id="pItemPrice" type="number" min="0" step="1" required placeholder="Item value" /><div class="form-hint">For declaration only; not collected by YOUR RIDE.</div></div>
+                <div class="form-group"><label class="form-label" for="pWeight">Weight (KG) *</label><input class="input" id="pWeight" type="number" step="0.01" min="0.01" required placeholder="e.g. 1.2" /></div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="pRecvPhone">Receiver contact *</label>
-                <input class="input" id="pRecvPhone" type="tel" required placeholder="10-digit mobile number" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="pDropAddr">Delivery address *</label>
-              <input class="input" id="pDropAddr" type="text" required placeholder="Full delivery address &amp; landmark" />
-            </div>
-
-            <div class="grid-3" style="gap:10px;">
-              <div class="form-group">
-                <label class="form-label" for="pWeight">Approx. weight (kg) *</label>
-                <input class="input" id="pWeight" type="number" step="0.1" min="0.1" required placeholder="e.g. 1.5" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="pDistance">Distance (km) *</label>
-                <input class="input" id="pDistance" type="number" step="0.5" min="0.5" required placeholder="e.g. 3" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="pCategory">Category</label>
-                <select class="select" id="pCategory">
-                  <option value="documents">Documents</option>
-                  <option value="clothes">Clothes / Textiles</option>
-                  <option value="groceries">Groceries / Dry goods</option>
-                  <option value="electronics">Small electronics</option>
-                  <option value="other">Other permitted item</option>
-                </select>
-              </div>
-            </div>
-            <div class="info-box info-blue" id="parcelFareBox" style="margin-bottom:14px;justify-content:space-between;align-items:center;">
-              <span>Parcel delivery fare</span>
-              <strong id="parcelFareEstimate" style="font-size:15px;color:var(--royal);">To be confirmed</strong>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="pNotes">Handling notes (optional)</label>
-              <textarea class="textarea" id="pNotes" style="min-height:68px;" placeholder="Fragile, call on arrival, etc."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="checkbox-row">
-                <input type="checkbox" id="pDeclare" required />
-                <span>I confirm this parcel does not contain any prohibited, illegal, hazardous, or unsafe items.</span>
-              </label>
-              <div class="form-error" id="pDeclareErr">Please confirm the restricted-item declaration.</div>
-            </div>
-
-            <div class="info-box info-blue" style="margin-bottom:14px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Final price and availability will be confirmed before your parcel request is accepted.</span>
-            </div>
-
-            <button class="btn btn-orange btn-block" type="submit">Complete Booking &amp; Generate Label</button>
-            <div id="parcelLabelReadyBox" class="info-box info-success" style="display:none;margin-top:12px;flex-direction:column;gap:8px;">
-              <div><strong>Parcel Booking Saved!</strong> Tracking ID: <strong id="parcelTrackingIdText">—</strong> &middot; Delivery Charge: <strong id="parcelPaidChargeText">—</strong></div>
-              <button class="btn btn-primary btn-sm" type="button" id="downloadParcelLabelBtn">Download Shipping Label (PDF / Print)</button>
-            </div>
+              <div class="form-group"><label class="form-label" for="pCategory">Category</label><select class="select" id="pCategory"><option value="documents">Documents</option><option value="clothes">Clothes / Textiles</option><option value="groceries">Groceries / Dry goods</option><option value="electronics">Small electronics</option><option value="other">Other permitted item</option></select></div>
+              <div class="form-group"><label class="form-label" for="pDistance">Approx. distance (km) *</label><input class="input" id="pDistance" type="number" step="0.1" min="0.1" required placeholder="e.g. 3" /></div>
+              <div class="form-group"><label class="form-label" for="pCoupon">Coupon code (optional)</label><input class="input" id="pCoupon" type="text" maxlength="24" placeholder="Enter admin coupon code" /><div class="form-hint">Only active Admin-issued 10% or 20% coupons can be applied.</div><button class="btn btn-outline btn-sm" type="button" id="applyParcelCouponBtn" style="margin-top:7px;">Apply Coupon</button><div class="form-hint" id="parcelCouponMessage" aria-live="polite"></div></div>
+              <div class="info-box info-blue" style="display:block;margin-bottom:12px;"><div class="parcel-price-line"><span>Shipping rate</span><strong>₹100 / 0.5 KG slab</strong></div><div class="parcel-price-line"><span>Declared item value</span><strong id="parcelDeclaredValue">₹0</strong></div><div class="parcel-price-line"><span>Shipping charge</span><strong id="parcelBaseFare">₹0</strong></div><div class="parcel-price-line"><span>Coupon discount</span><strong id="parcelDiscount">₹0</strong></div><div class="parcel-price-line total"><span>Amount to pay</span><strong id="parcelFareEstimate">₹0</strong></div><div class="form-hint">Weight is rounded up to the next 0.5 KG slab. Item value is not included in the payment.</div></div>
+              <div class="form-group"><label class="form-label" for="pNotes">Handling notes (optional)</label><textarea class="textarea" id="pNotes" style="min-height:68px;" placeholder="Fragile, call on arrival, etc."></textarea></div>
+              <div class="form-group"><label class="checkbox-row"><input type="checkbox" id="pDeclare" required /><span>I confirm this parcel does not contain any prohibited, illegal, hazardous, or unsafe items.</span></label><div class="form-error" id="pDeclareErr">Please confirm the restricted-item declaration.</div></div>
+              <div class="parcel-step-actions"><button class="btn btn-outline" type="button" data-parcel-next="2">← Back</button><button class="btn btn-primary" type="button" id="goParcelPaymentBtn">Continue to Payment →</button></div>
+            </section>
+            <section class="parcel-step" data-parcel-step="4">
+              <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Step 4 · QR Payment</h3>
+              <div class="parcel-price-line total"><span>Shipping amount</span><strong id="parcelPaymentAmount">₹0</strong></div>
+              <div class="parcel-qr-placeholder"><strong style="font-size:15px;">YOUR RIDE Payment QR</strong><div style="font-size:12px;margin:8px 0;">Your approved QR image will appear here once supplied.</div><div style="font-size:11px;color:#64748B;">QR image not configured yet</div></div>
+              <div class="info-box info-warning" style="margin-top:12px;">Payment window: <strong id="parcelPaymentTimer">05:00</strong>. This on-screen timer does not expire a static QR with the bank/provider.</div>
+              <div class="form-group" style="margin-top:12px;"><label class="form-label" for="pUtr">UTR / Transaction reference *</label><input class="input" id="pUtr" type="text" minlength="8" maxlength="40" required placeholder="Enter transaction reference after payment" /><div class="form-hint">Entering a UTR does not prove payment. Your request remains pending until an authorized payment verification is completed.</div></div>
+              <div class="parcel-step-actions"><button class="btn btn-outline" type="button" data-parcel-next="3">← Back</button><button class="btn btn-orange" type="button" id="reviewParcelBtn">Review Booking →</button></div>
+            </section>
+            <section class="parcel-step" data-parcel-step="5">
+              <h3 style="font-size:14px;color:var(--royal);margin:8px 0 10px;">Step 5 · Review & Submit</h3>
+              <div class="info-box info-blue" id="parcelReviewSummary" style="display:block;line-height:1.8;"></div>
+              <div class="info-box info-warning" style="margin-top:12px;">Your request will be saved as <strong>Payment pending verification</strong>. Do not treat it as paid or confirmed until provider/authorized verification succeeds.</div>
+              <div class="parcel-step-actions"><button class="btn btn-outline" type="button" data-parcel-next="4">← Back</button><button class="btn btn-orange" type="submit">Submit Parcel Request</button></div>
+            </section>
+            <div id="parcelLabelReadyBox" class="info-box info-success" style="display:none;margin-top:12px;flex-direction:column;gap:8px;"><div><strong>Parcel Request Saved</strong> · Tracking ID: <strong id="parcelTrackingIdText">—</strong> · Shipping: <strong id="parcelPaidChargeText">—</strong></div><div>Payment status: Pending verification</div><button class="btn btn-primary btn-sm" type="button" id="downloadParcelLabelBtn">Download Shipping Label (PDF / Print)</button></div>
           </form>
         </div>
 
@@ -1969,7 +1940,7 @@
             <span style="color:var(--text-sec);">&rsaquo;</span>
           </button>
 
-          <button class="menu-item" type="button" data-open-auth="true">
+          <button class="menu-item" type="button" id="profileSavedAddressesBtn">
             <div class="menu-item-left">
               <div class="menu-item-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
               <div>
@@ -2612,8 +2583,8 @@
       });
 
       /* ----------------------------------------------------------------------
-         PARCEL REQUEST PREVIEW & LOCAL TEST RECORDS
-         Parcel pricing is not finalized; do not calculate or advertise a rate.
+         PARCEL REQUESTS & CUSTOMER WORKFLOW
+         Shipping charge uses the currently requested ₹100 per 0.5 KG slab.
          ---------------------------------------------------------------------- */
       let latestParcelOrder = null;
       let cloudParcelOrders = [];
@@ -2630,9 +2601,39 @@
         renderBookingsList('');
       }
 
-      function updateParcelFare() {
-        const estEl = $('parcelFareEstimate');
-        if (estEl) estEl.textContent = 'To be confirmed';
+      let parcelCouponPercent = 0;
+      let parcelTimerInterval = null;
+      let parcelTimerEndsAt = 0;
+      function moneyINR(v){return '₹'+(Number(v)||0).toLocaleString('en-IN',{maximumFractionDigits:2});}
+      function parcelBaseAmount(){const kg=parseFloat($('pWeight')?.value)||0;return kg>0?Math.ceil(kg/0.5)*100:0;}
+      function parcelFinalAmount(){return Math.max(0,Math.round(parcelBaseAmount()*(1-parcelCouponPercent/100)*100)/100);}
+      function updateParcelFare(){
+        const base=parcelBaseAmount(), item=Number($('pItemPrice')?.value)||0, discount=Math.round(base*parcelCouponPercent)/100;
+        if($('parcelBaseFare'))$('parcelBaseFare').textContent=moneyINR(base);
+        if($('parcelDeclaredValue'))$('parcelDeclaredValue').textContent=moneyINR(item);
+        if($('parcelDiscount'))$('parcelDiscount').textContent=moneyINR(discount);
+        if($('parcelFareEstimate'))$('parcelFareEstimate').textContent=moneyINR(parcelFinalAmount());
+        if($('parcelPaymentAmount'))$('parcelPaymentAmount').textContent=moneyINR(parcelFinalAmount());
+      }
+      function showParcelStep(n){
+        document.querySelectorAll('[data-parcel-step]').forEach(el=>el.classList.toggle('active',Number(el.dataset.parcelStep)===n));
+        [1,2,3].forEach(i=>{const b=$('parcelBar'+i);if(b)b.classList.toggle('active',i<=Math.min(n,3));});
+        if(n===4){$('parcelPaymentAmount').textContent=moneyINR(parcelFinalAmount());startParcelTimer();}
+        if(n===5){$('parcelReviewSummary').innerHTML=`<strong>Sender:</strong> ${safeText($('pSenderName').value)}<br><strong>Pickup:</strong> ${safeText($('pPickupAddr').value)}<br><strong>Receiver:</strong> ${safeText($('pRecvName').value)}<br><strong>Delivery:</strong> ${safeText($('pDropAddr').value)}<br><strong>Item:</strong> ${safeText($('pItemDesc').value)}<br><strong>Weight:</strong> ${safeText($('pWeight').value)} KG<br><strong>Item value (declaration only):</strong> ${moneyINR($('pItemPrice').value)}<br><strong>Shipping payable:</strong> ${moneyINR(parcelFinalAmount())}<br><strong>UTR:</strong> ${safeText($('pUtr').value)}`;}
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      function safeText(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+      function startParcelTimer(){clearInterval(parcelTimerInterval);parcelTimerEndsAt=Date.now()+300000;const tick=()=>{const sec=Math.max(0,Math.ceil((parcelTimerEndsAt-Date.now())/1000));$('parcelPaymentTimer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');if(!sec)clearInterval(parcelTimerInterval);};tick();parcelTimerInterval=setInterval(tick,1000);}
+      async function loadSavedPickupAddresses(){
+        const list=$('savedPickupAddresses');if(!list)return;list.innerHTML='';
+        const user=window.yrAuth?.currentUser;if(!user||!window.yrDb)return;
+        try{const snap=await window.yrDb.collection('users').doc(user.uid).collection('savedAddresses').limit(30).get();snap.forEach(d=>{const a=d.data();const o=document.createElement('option');o.value=a.address||'';o.label=a.label||'Saved address';list.appendChild(o);});}catch(e){console.warn('Saved address load unavailable',e);}
+      }
+      async function savePickupAddress(){
+        const address=$('pPickupAddr').value.trim();if(!address){showToast('Enter a pickup address first.');return;}
+        const user=window.yrAuth?.currentUser;if(!user||!window.yrDb){showToast('Sign in to save an address.');openAuthModal();return;}
+        const label=window.prompt('Give this address a name (Home, Work, etc.):','Home');if(!label)return;
+        try{await window.yrDb.collection('users').doc(user.uid).collection('savedAddresses').add({label:label.trim().slice(0,30),address:address.slice(0,300),createdAt:firebase.firestore.FieldValue.serverTimestamp()});await loadSavedPickupAddresses();showToast('Address saved in Profile.');}catch(e){console.error(e);showToast('Could not save address. Check Firestore Rules.');}
       }
 
       function openPrintableLabel(order) {
@@ -2665,7 +2666,9 @@
               <div class="row"><span>Weight</span><strong>${esc(order.weight)} kg</strong></div>
               <div class="row"><span>Category</span><strong>${esc(order.category)}</strong></div>
               <div class="row"><span>Distance</span><strong>${esc(order.distance)} km</strong></div>
-              <div class="row"><span>Delivery Charge</span><strong>To be confirmed</strong></div>
+              <div class="row"><span>Item description</span><strong>${esc(order.itemDescription || '—')}</strong></div>
+              <div class="row"><span>Declared item value</span><strong>${moneyINR(order.itemDeclaredValue)}</strong></div>
+              <div class="row"><span>Shipping Charge</span><strong>${order.amount == null ? 'Pending' : moneyINR(order.amount)}</strong></div>
               <div class="row"><span>Booking Date</span><strong>${esc(order.createdAt)}</strong></div>
               ${order.notes ? `<div class="row"><span>Notes</span><strong>${esc(order.notes)}</strong></div>` : ''}
             </div>
@@ -2704,16 +2707,16 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
               <div>
                 <strong style="font-size:15px;color:var(--navy);">Parcel &middot; ${esc(o.id)}</strong>
-                <div style="font-size:12px;color:var(--text-sec);">${esc(o.createdAt)} &middot; ${esc(o.distance)} km &middot; <strong>Fare to be confirmed</strong></div>
+                <div style="font-size:12px;color:var(--text-sec);">${esc(o.createdAt)} &middot; ${esc(o.distance)} km &middot; <strong>${esc(o.amount == null ? 'Pending price' : moneyINR(o.amount))}</strong></div>
               </div>
-              <span class="badge badge-blue">Local test record — not submitted</span>
+              <span class="badge badge-warning">${esc(o.paymentStatus === 'pending_verification' ? 'Payment pending verification' : (o.status || 'Request received'))}</span>
             </div>
             <div style="font-size:13px;color:var(--text);margin-bottom:12px;">
               <strong>From:</strong> ${esc(o.senderName)} (${esc(o.pickupAddr)})<br />
               <strong>To:</strong> ${esc(o.recvName)} (${esc(o.dropAddr)})
             </div>
             <div class="timeline" style="margin-bottom:14px;">
-              <div class="timeline-item done"><span class="timeline-dot"></span><div class="timeline-title">Local Test Record</div><div class="timeline-sub">Not submitted to the YOUR RIDE operations system.</div></div>
+              <div class="timeline-item done"><span class="timeline-dot"></span><div class="timeline-title">Request Saved</div><div class="timeline-sub">Payment verification is pending; booking is not yet confirmed.</div></div>
               <div class="timeline-item active"><span class="timeline-dot"></span><div class="timeline-title">Pickup &amp; Handover Pending</div><div class="timeline-sub">Assigned courier agent name will appear here</div></div>
               <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">In Transit (Handover Verified)</div><div class="timeline-sub">Who handed over &amp; received the parcel will be recorded here</div></div>
               <div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-title">Out for Delivery &amp; Delivered</div><div class="timeline-sub">Completed after receiver verification</div></div>
@@ -2736,58 +2739,30 @@
         });
       }
 
-      // Parcel form
-      $('parcelForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const declared = $('pDeclare').checked;
-        $('pDeclareErr').classList.toggle('show', !declared);
-        if (!$('parcelForm').checkValidity() || !declared) {
-          showToast('Please complete all required parcel details.');
-          return;
-        }
-        const dist = parseFloat($('pDistance').value) || 0;
-        const amount = null;
-        const order = {
-          id: 'YR-P-' + Math.floor(100000 + Math.random() * 900000),
-          senderName: $('pSenderName').value.trim(),
-          senderPhone: $('pSenderPhone').value.trim(),
-          pickupAddr: $('pPickupAddr').value.trim(),
-          recvName: $('pRecvName').value.trim(),
-          recvPhone: $('pRecvPhone').value.trim(),
-          dropAddr: $('pDropAddr').value.trim(),
-          weight: $('pWeight').value.trim(),
-          distance: dist,
-          category: $('pCategory').value,
-          notes: $('pNotes').value.trim(),
-          amount,
-          recordType: 'local-test-only',
-          createdAt: new Date().toLocaleString('en-IN')
-        };
-        if (!window.yrAuth || !window.yrAuth.currentUser || !window.yrDb) {
-          openAuthModal();
-          showToast('Sign in first to save your parcel request securely.');
-          return;
-        }
-        try {
-          yrShowBusy('Saving...');
-          order.status = 'request_received';
-          order.createdAt = new Date().toLocaleString('en-IN');
-          order.createdAtMs = Date.now();
-          order.ownerUid = window.yrAuth.currentUser.uid;
-          await window.yrDb.collection('users').doc(window.yrAuth.currentUser.uid)
-            .collection('parcels').doc(order.id).set(order);
-          latestParcelOrder = order;
-          await refreshParcelOrders();
-          $('parcelTrackingIdText').textContent = order.id;
-          $('parcelPaidChargeText').textContent = 'Fare to be confirmed';
-          $('parcelLabelReadyBox').style.display = 'flex';
-          showToast('Parcel request saved to your account.');
-        } catch (cloudError) {
-          console.error('Parcel save failed:', cloudError);
-          showToast('Could not save right now. Check connection and Firestore Rules.');
-        } finally {
-          yrHideBusy();
-        }
+      // Parcel booking: guided steps, declared item value, slab-based shipping and pending payment verification.
+      document.querySelectorAll('[data-parcel-next]').forEach(btn=>btn.addEventListener('click',()=>{
+        const target=Number(btn.dataset.parcelNext), current=Number(btn.closest('[data-parcel-step]')?.dataset.parcelStep||1);
+        const requiredByStep={1:['pSenderName','pSenderPhone','pPickupAddr'],2:['pRecvName','pRecvPhone','pDropAddr'],3:['pItemDesc','pItemPrice','pWeight','pDistance']};
+        const ids=requiredByStep[current]||[];for(const id of ids){const el=$(id);if(!el.reportValidity())return;}
+        if(target===3)updateParcelFare();showParcelStep(target);
+      }));
+      ['pWeight','pItemPrice'].forEach(id=>$(id)?.addEventListener('input',updateParcelFare));
+      $('savePickupAddressBtn')?.addEventListener('click',savePickupAddress);
+      $('profileSavedAddressesBtn')?.addEventListener('click',async()=>{if(!window.yrAuth?.currentUser){openAuthModal();return;}await loadSavedPickupAddresses();const snap=await window.yrDb.collection('users').doc(window.yrAuth.currentUser.uid).collection('savedAddresses').limit(30).get();const rows=snap.docs.map(d=>`${d.data().label||'Saved'}: ${d.data().address||''}`).join('\n');window.alert(rows||'No saved addresses yet. Save a pickup address while booking a parcel.');});
+      $('applyParcelCouponBtn')?.addEventListener('click',async()=>{
+        const code=$('pCoupon').value.trim().toUpperCase();if(!code){parcelCouponPercent=0;$('parcelCouponMessage').textContent='Enter a coupon code.';updateParcelFare();return;}
+        if(!window.yrDb){$('parcelCouponMessage').textContent='Coupon validation is unavailable.';return;}
+        try{const snap=await window.yrDb.collection('coupons').doc(code).get();if(!snap.exists)throw new Error('invalid');const c=snap.data();const pct=Number(c.discountPercent);if(c.active!==true||![10,20].includes(pct))throw new Error('inactive');parcelCouponPercent=pct;$('parcelCouponMessage').textContent=`${pct}% discount applied.`;updateParcelFare();}catch(e){parcelCouponPercent=0;$('parcelCouponMessage').textContent='Coupon is invalid, inactive, or not available.';updateParcelFare();}
+      });
+      $('goParcelPaymentBtn')?.addEventListener('click',()=>{if(!$('pDeclare').checked){$('pDeclareErr').classList.add('show');showToast('Please confirm the restricted-item declaration.');return;}if(!parcelBaseAmount()){showToast('Enter a valid parcel weight.');return;}showParcelStep(4);});
+      $('reviewParcelBtn')?.addEventListener('click',()=>{if(!$('pUtr').reportValidity())return;showParcelStep(5);});
+      $('parcelForm').addEventListener('submit',async(e)=>{
+        e.preventDefault();if(!$('parcelForm').checkValidity()||!$('pDeclare').checked){showToast('Please complete all required parcel details.');return;}
+        const user=window.yrAuth?.currentUser;if(!user||!window.yrDb){openAuthModal();showToast('Sign in first to save your parcel request securely.');return;}
+        const base=parcelBaseAmount(), discount=base-parcelFinalAmount();
+        const order={id:'YR-P-'+Date.now().toString(36).toUpperCase(),senderName:$('pSenderName').value.trim(),senderPhone:$('pSenderPhone').value.trim(),pickupAddr:$('pPickupAddr').value.trim(),recvName:$('pRecvName').value.trim(),recvPhone:$('pRecvPhone').value.trim(),dropAddr:$('pDropAddr').value.trim(),itemDescription:$('pItemDesc').value.trim(),itemDeclaredValue:Number($('pItemPrice').value)||0,weight:Number($('pWeight').value),distance:Number($('pDistance').value),category:$('pCategory').value,notes:$('pNotes').value.trim(),shippingBaseAmount:base,couponCode:$('pCoupon').value.trim().toUpperCase()||null,couponDiscountPercent:parcelCouponPercent,couponDiscountAmount:discount,amount:parcelFinalAmount(),utrReference:$('pUtr').value.trim(),paymentStatus:'pending_verification',status:'payment_pending_verification',recordType:'parcel_request',createdAt:new Date().toLocaleString('en-IN'),createdAtMs:Date.now(),ownerUid:user.uid};
+        try{yrShowBusy('Saving parcel request...');await window.yrDb.collection('users').doc(user.uid).collection('parcels').doc(order.id).set(order);latestParcelOrder=order;await refreshParcelOrders();$('parcelTrackingIdText').textContent=order.id;$('parcelPaidChargeText').textContent=moneyINR(order.amount);$('parcelLabelReadyBox').style.display='flex';showToast('Request saved. Payment is pending verification.');clearInterval(parcelTimerInterval);}
+        catch(err){console.error('Parcel save failed:',err);showToast('Could not save request. Check connection and Firestore Rules.');}finally{yrHideBusy();}
       });
 
       // Bookings filter tabs
@@ -3028,7 +3003,7 @@
       if (window.yrAuth) {
         window.yrAuth.onAuthStateChanged(async (user) => {
           if (user) {
-            try { await refreshParcelOrders(); }
+            try { await refreshParcelOrders(); await loadSavedPickupAddresses(); }
             catch (e) { console.error('Could not load cloud parcel records:', e); }
           } else {
             cloudParcelOrders = [];
