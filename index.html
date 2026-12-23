@@ -2819,19 +2819,19 @@
           {
             id: 'poster-1',
             title: 'YOUR RIDE Poster 1',
-            url: '',
+            url: 'https://raw.githubusercontent.com/ludogamersuppor-crypto/Your-ride/main/file_00000000974c820ba0c060f8d8ec56fd.png',
             alt: 'YOUR RIDE Advertisement Poster 1'
           },
           {
             id: 'poster-2',
             title: 'YOUR RIDE Poster 2',
-            url: '',
+            url: 'https://raw.githubusercontent.com/ludogamersuppor-crypto/Your-ride/main/file_000000007ee8820babffb55385aae3da.png',
             alt: 'YOUR RIDE Advertisement Poster 2'
           },
           {
             id: 'poster-3',
             title: 'YOUR RIDE Poster 3',
-            url: '',
+            url: 'https://raw.githubusercontent.com/ludogamersuppor-crypto/Your-ride/main/file_00000000df14820bad85904c0de3c00b.png',
             alt: 'YOUR RIDE Advertisement Poster 3'
           }
         ]
@@ -2843,10 +2843,11 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.posters)) {
+              const validPosters = parsed.posters.filter((p) => p && typeof p.url === 'string' && p.url.trim());
               return {
                 enabled: parsed.enabled !== false,
                 intervalMs: Number(parsed.intervalMs) >= 2000 ? Number(parsed.intervalMs) : 4500,
-                posters: parsed.posters.filter((p) => p && typeof p.url === 'string' && p.url.trim())
+                posters: validPosters.length > 0 ? validPosters : DEFAULT_AD_CONFIG.posters
               };
             }
           }
