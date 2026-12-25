@@ -62,7 +62,15 @@ main{padding:0 20px}.view{display:none;animation:fadeIn .2s ease}.view.active{di
 .cartbtn{flex-direction:row;gap:6px}
 .bottomnav button{min-width:52px}
 @media(max-width:520px){.brandname{font-size:18px}.brandtag{font-size:8px}.login{min-width:82px;padding:9px 12px}.eta{font-size:26px}}
-\n</style>
+\n
+/* Gumani Hub refresh: warm yellow + white storefront */
+:root{--navy:#193b66;--navy2:#254f7f;--teal:#d99b00;--teal2:#fff5d6;--gold:#ffd34e;--cream:#fffdf6;--text:#243449;--muted:#7b8490;--line:#eee6cf;--shadow:0 10px 28px rgba(48,55,65,.08)}
+body{background:#fffdf6}.header{background:#ffd84d;color:#1d3555;box-shadow:0 7px 20px #b68c2020}.brandtag,.eta-label,.locline,.eta small{color:#53647b}.brandmark{background:#fff;color:#173b68}.login{background:#fff;color:#173b68}.hero{min-height:170px;background:#fff2b8;border:1px solid #f5dfa0}.hero:before{background:linear-gradient(90deg,#fff0b9 0%,#fff0b9f2 46%,#fff0b910 100%),url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&auto=format&fit=crop&q=85') center/cover}.hero h1{color:#18395f}.hero p{color:#5e6875}.hero-cta{background:#1769c2;color:#fff;padding:13px 22px;font-size:13px;border-radius:13px;box-shadow:0 5px 14px #1769c233}.sectionhead h2{color:#1b3555}.seeall{color:#1769c2}.searchbox{border-color:#f0dfae}.searchbox svg{color:#1769c2}.search-action{background:#1769c2;color:#fff;width:54px;height:54px;flex-basis:54px}.search-orbit{border-top-color:#fff;border-right-color:#fff}.cartbtn{background:#173f70;color:#fff}.cartcount,.navbadge{background:#ffd34e;color:#193b66}.category{border-color:#f0e7cf;background:#fff}.category.active{border-color:#e2a900;background:#fff7db}.category img{background:#fff8e4}.product{border-color:#eee6d5;cursor:pointer}.productphoto{background:#fff9e9}.discount{background:#1769c2}.addbtn{border-color:#1769c2;color:#1769c2;padding:8px 11px}.bottomnav button.active{color:#1769c2}.bottomnav{border-top-color:#eee4c9}.btnprimary{background:#1769c2}.btnnavy{background:#173b66}.quick-cat.active{background:#fff1bd;border-color:#e6b321;color:#173b66}
+.search-suggestions{position:relative;z-index:80;margin:0 20px 10px;background:#fff;border:1px solid #eee2c4;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.search-suggestions[hidden]{display:none}.suggestion{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;background:#fff;border:0;border-bottom:1px solid #f2eee3;text-align:left;color:var(--text)}.suggestion img{width:42px;height:42px;object-fit:cover;border-radius:9px;background:#fff6df}.suggestion span{display:flex;flex-direction:column;flex:1}.suggestion small{font-size:10px;color:var(--muted)}.suggestion strong{font-size:12px}.suggestion-empty{padding:13px;font-size:12px;color:var(--muted)}.suggestion-cats{padding:9px 12px;font-size:10px;color:var(--muted)}.suggestion-cats button{margin:4px;border:1px solid #f0d98c;background:#fff8df;border-radius:18px;padding:6px 9px;color:#173b66;font-size:10px}
+.detail-layout{display:grid;grid-template-columns:minmax(110px, .8fr) 1.2fr;gap:15px;align-items:start}.detail-image{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#fff7e3}.detail-brand{font-size:11px;color:#1769c2;font-weight:800}.detail-layout h3{margin:5px 0;font-size:19px}.detail-price{font-size:21px;font-weight:900;color:#18395f}.detail-price del{font-size:13px;color:#9aa1aa;font-weight:500}.detail-price span{font-size:10px;background:#e9f3ff;color:#1769c2;border-radius:7px;padding:4px 6px}.detail-meta{font-size:10px;color:var(--muted);margin-top:5px}.detail-layout p{font-size:12px;line-height:1.5;color:#5f6b78}.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detail-actions .btnprimary,.detail-actions .btnsecondary{margin:0}.review-section{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.review-section h3{margin:0 0 10px}.review-form{background:#fff9e9;padding:12px;border-radius:13px;margin-top:12px}.review{padding:10px 0;border-bottom:1px solid var(--line)}.review>div{display:flex;justify-content:space-between;font-size:12px}.review>div span{color:#d99b00}.review p,.empty-reviews{font-size:11px;color:#697584;margin:5px 0}.home-categories-section{margin-top:10px}
+@media(max-width:600px){.header{padding:14px 14px 16px}.searchrow{padding:12px 14px 6px}.search-suggestions{margin:0 14px 10px}.hero-content{padding:20px}.hero h1{font-size:25px}.detail-layout{grid-template-columns:1fr}.detail-image{max-height:220px}.detail-layout>div{min-width:0}.categorygrid{grid-template-columns:repeat(3,minmax(0,1fr))}.category{padding:9px 6px}.category b{font-size:10px}}
+
+</style>
 </head>
 <body>
 <div class="site">
@@ -83,7 +91,7 @@ main{padding:0 20px}.view{display:none;animation:fadeIn .2s ease}.view.active{di
       <div>
         <div class="eta-label">ESTIMATED DELIVERY</div>
         <div class="eta">25–30 <small>minutes (estimate)</small></div>
-        <div class="locline">15 local villages covered around Gumani &amp; Srikund</div>
+        <div class="locline" id="headerVillage" onclick="openVillagePicker()" style="cursor:pointer">⌖ Srikund · Gumani　⌄</div>
       </div>
     </div>
   </header>
@@ -96,7 +104,8 @@ main{padding:0 20px}.view{display:none;animation:fadeIn .2s ease}.view.active{di
     <button class="search-action" id="searchAction" type="button" onclick="runProductSearch()" aria-label="Search"><span class="search-orbit"></span><span class="search-icon">⌕</span></button>
     <button class="cartbtn" onclick="switchView('cart')" aria-label="Cart"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span><span class="cartcount" id="cartCount">0</span></button>
   </div>
-  <div class="quick-categories" id="quickCategories"></div>
+  <div class="search-suggestions" id="searchSuggestions" hidden></div>
+  <div class="quick-categories" id="quickCategories" hidden></div>
 
   <main>
     <!-- HOME VIEW (Category Grid removed as requested) -->
@@ -110,15 +119,10 @@ main{padding:0 20px}.view{display:none;animation:fadeIn .2s ease}.view.active{di
         </div>
       </div>
 
-      <div class="sample-note">
-        <span>ℹ️</span>
-        <span><b>Sample Catalog Notice:</b> Product prices &amp; MRP shown are indicative Indian market examples (not verified live prices). Confirm availability during the confirmation call.</span>
-      </div>
-
-      <div class="promo-strip">
-        <div class="promo dark"><small>HOME &amp; KITCHEN</small><h3>Surf Excel, Harpic, Vim &amp; more</h3><p>Trusted home care delivered fast.</p><span class="emoji">🧴</span></div>
-        <div class="promo gold"><small>CASH ON DELIVERY</small><h3>Pay when your order arrives</h3><p>Secure QR verification at doorstep.</p><span class="emoji">🚚</span></div>
-      </div>
+      <section class="section home-categories-section">
+        <div class="sectionhead"><div><h2>Shop by Category</h2><div class="subline">Choose a category to explore products</div></div><button class="seeall" onclick="switchView('categories')">See all ›</button></div>
+        <div class="categorygrid" id="homeCategoryGrid"></div>
+      </section>
 
       <section class="section">
         <div class="sectionhead">
@@ -371,12 +375,20 @@ function switchView(name){
   if(name==='profile') renderProfileView();
 }
 
-function googleLogin(){
-  if(!auth){toast('Google Sign-In unavailable. Check Firebase connection.');return}
+async function googleLogin(){
+  if(!auth){toast('Google sign-in is unavailable: Firebase did not initialize.');return}
   showLoader('Connecting Google account...');
-  const provider=new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt:'select_account'});
-  auth.signInWithRedirect(provider).catch(()=>{hideLoader();toast('Unable to sign in. Please try again.')});
+  const provider=new firebase.auth.GoogleAuthProvider(); provider.setCustomParameters({prompt:'select_account'});
+  try{await auth.signInWithPopup(provider);hideLoader();closeSheet();toast('Signed in successfully');}
+  catch(e){
+    console.error('Google sign-in:',e);hideLoader();
+    if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/popup-closed-by-user'].includes(e.code)){
+      try{showLoader('Opening secure Google sign-in...');await auth.signInWithRedirect(provider);}catch(err){hideLoader();toast('Google sign-in failed. Check Firebase Authorized Domains and OAuth setup.');}
+    }else{
+      const msg=e.code==='auth/unauthorized-domain'?'This website domain is not authorized in Firebase Authentication.':e.code==='auth/operation-not-allowed'?'Enable Google provider in Firebase Authentication.':'Google sign-in failed. Check internet and Firebase settings.';
+      toast(msg);
+    }
+  }
 }
 function signOutUser(){
   if(!auth)return;
@@ -392,7 +404,7 @@ function renderLogin(){
 
 function productCardHTML(p){
   const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
-  return `<article class="product">
+  return `<article class="product" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter')openProductDetail('${p.id}')">
     <div class="productphoto">
       ${disc>0?`<span class="discount">${disc}% OFF</span>`:''}
       <span class="stocktag ${p.stock==='Low Stock'?'low':''}">${p.stock||'In Stock'}</span>
@@ -403,23 +415,61 @@ function productCardHTML(p){
     <div class="productunit">${p.unit} · ${p.category}</div>
     <div class="productbottom">
       <div><div class="price">${money(p.price)}</div>${p.mrp>p.price?`<div class="mrp">${money(p.mrp)}</div>`:''}</div>
-      <button class="addbtn" onclick="addToCart('${p.id}')">ADD +</button>
+      <button class="addbtn" onclick="event.stopPropagation();addToCart('${p.id}')">ADD TO CART</button>
     </div>
   </article>`;
+}
+
+function productSearchText(p){
+  const aliases={'atta & flour':'atta aata आटा flour wheat','rice & dal':'chawal चावल dal दाल','oil & ghee':'tel तेल ghee घी','fresh fruits':'fruit fruits फल','fresh vegetables':'sabzi सब्जी vegetable vegetables','dairy':'milk दूध dahi दही paneer पनीर','spices & salt':'masala मसाला namak नमक','home care & cleaning':'cleaner detergent साबुन सफाई'};
+  return [p.name,p.brand,p.category,p.unit,aliases[String(p.category||'').toLowerCase()]||''].join(' ').toLowerCase();
+}
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function productDescription(p){return `${p.name} by ${p.brand||'Local selection'} in ${p.unit}. Listed under ${p.category}. Product availability and final price are confirmed by the seller when your order is processed.`;}
+async function openProductDetail(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
+  openSheet(p.name,`${p.brand||'Gumani Hub'} · ${p.unit}`,`<div class="detail-layout"><img class="detail-image" src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"><div><div class="detail-brand">${safeText(p.brand||'Gumani Hub')}</div><h3>${safeText(p.name)}</h3><div class="detail-price">${money(p.price)} ${p.mrp>p.price?`<del>${money(p.mrp)}</del>`:''} ${disc?`<span>${disc}% OFF</span>`:''}</div><div class="detail-meta">${safeText(p.unit)} · ${safeText(p.category)} · ${safeText(p.stock||'In Stock')}</div><p>${safeText(productDescription(p))}</p><div class="detail-actions"><button class="btnsecondary" onclick="addToCart('${p.id}');closeSheet()">Add to Cart</button><button class="btnprimary" onclick="buyNow('${p.id}')">Buy Now</button></div></div></div><div class="review-section"><h3>Customer Reviews</h3><div id="reviewsList">Loading reviews…</div><div class="review-form"><b>Write a review</b>${currentUser?`<label class="field"><span>Your rating</span><select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select></label><label class="field"><span>Your review</span><textarea id="reviewText" rows="3" placeholder="Share your experience"></textarea></label><button class="btnprimary" onclick="submitProductReview('${p.id}')">Submit Review</button>`:'<p>Sign in to write a review.</p><button class="btnsecondary" onclick="googleLogin()">Sign in with Google</button>'}</div></div>`);
+  loadProductReviews(id);
+}
+function buyNow(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCartCount();saveCartToFirestore();closeSheet();switchView('cart');toast('Product added. Review your cart to continue.');}
+async function loadProductReviews(id){
+  const box=document.getElementById('reviewsList');if(!box)return;
+  if(!db){box.textContent='Reviews are unavailable while the database is disconnected.';return;}
+  try{const snap=await db.collection('gumaniHubProductReviews').where('productId','==',id).limit(30).get();
+    if(!snap.size){box.innerHTML='<p class="empty-reviews">No customer reviews yet. Be the first to review this product.</p>';return;}
+    box.innerHTML=snap.docs.map(d=>{const r=d.data();return `<article class="review"><div><b>${safeText(r.customerName||'Customer')}</b><span>${'★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span></div><p>${safeText(r.text||'')}</p></article>`}).join('');
+  }catch(e){console.error(e);box.textContent='Could not load reviews. Please check Firestore rules.';}
+}
+async function submitProductReview(id){
+  if(!currentUser||!db){toast('Please sign in first.');return;}
+  const textValue=(document.getElementById('reviewText')?.value||'').trim(),rating=Number(document.getElementById('reviewRating')?.value||5);
+  if(textValue.length<3){toast('Please write a short review.');return;}
+  try{await db.collection('gumaniHubProductReviews').add({productId:id,customerUid:currentUser.uid,customerName:currentUser.displayName||'Customer',rating,text:textValue,createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast('Thank you for your review!');loadProductReviews(id);}
+  catch(e){console.error(e);toast('Review could not be saved. Check Firestore rules.');}
+}
+function renderSearchSuggestions(){
+  const box=document.getElementById('searchSuggestions'),input=document.getElementById('searchInput');if(!box||!input)return;
+  const q=input.value.trim().toLowerCase();if(!q){box.hidden=true;return;}
+  const matches=products.filter(p=>productSearchText(p).includes(q)).slice(0,6);
+  const cats=[...new Set(products.filter(p=>p.category.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)).map(p=>p.category))].slice(0,3);
+  box.innerHTML=(matches.length?matches.map(p=>`<button class="suggestion" onclick="document.getElementById('searchInput').value='${safeText(p.name).replace(/'/g,"\\'")}';runProductSearch()"><img src="${p.img||PLACEHOLDER_SVG}" alt=""><span><b>${safeText(p.name)}</b><small>${safeText(p.category)} · ${safeText(p.unit)}</small></span><strong>${money(p.price)}</strong></button>`).join(''):'<div class="suggestion-empty">No exact product found. Try another spelling.</div>')+(cats.length?`<div class="suggestion-cats">Categories: ${cats.map(c=>`<button onclick="selectHomeCategory('${safeText(c).replace(/'/g,"\\'")}')">${safeText(c)}</button>`).join('')}</div>`:'');
+  box.hidden=false;
 }
 
 function getFilteredProducts(){
   const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
   return products.filter(p=>{
     const matchCat=!selectedCategory||p.category===selectedCategory;
-    const matchQ=!q||[p.name,p.brand,p.category,p.unit].join(' ').toLowerCase().includes(q);
+    const matchQ=!q||productSearchText(p).includes(q);
     return matchCat&&matchQ;
   });
 }
 
 function renderHomeProducts(){
+  renderHomeCategories();
   const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
-  const list=products.filter(p=>!q||[p.name,p.brand,p.category,p.unit].join(' ').toLowerCase().includes(q));
+  const list=products.filter(p=>!q||productSearchText(p).includes(q));
   document.getElementById('homeProductHeading').textContent=q?`Search Results (${list.length})`:'Popular Grocery Picks';
   document.getElementById('homeProductSub').textContent=q?`Matching "${document.getElementById('searchInput').value}"`:`Showing ${Math.min(visibleLimit,list.length)} of ${list.length} sample products`;
   document.getElementById('homeProductGrid').innerHTML=list.slice(0,visibleLimit).map(productCardHTML).join('')||'<p style="grid-column:1/-1;color:#788">No matching products found.</p>';
@@ -430,6 +480,16 @@ function clearSearchFilter(){document.getElementById('searchInput').value='';sel
 function brandFilter(b){document.getElementById('searchInput').value=b;switchView('home');visibleLimit=40;renderHomeProducts()}
 function renderBrands(){document.getElementById('brandRow').innerHTML=brands.map(b=>`<button class="brandtile" onclick="brandFilter('${b.replace(/'/g,"\'")}')"><div class="brandlogo">${b}</div><small>View items</small></button>`).join('')}
 function renderFood(){document.getElementById('foodGrid').innerHTML=restaurants.map((r,i)=>`<article class="restaurant"><div class="foodphoto"><span class="foodbadge">LOCAL PARTNER</span><img loading="lazy" src="${r.img}" alt="${r.item}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"></div><div class="foodinfo"><div class="foodname">${r.item}</div><div class="fooddesc">${r.name}</div><div class="foodmeta"><b>${money(r.price)}</b><span class="rating">★ ${r.rating}</span></div><div class="foodmeta"><span>${r.time}</span><span>COD</span></div><button class="foodbuy" onclick="addFood(${i})">ADD TO CART</button></div></article>`).join('')}
+
+function renderHomeCategories(){
+  const box=document.getElementById('homeCategoryGrid'); if(!box)return;
+  const cats=[...new Set(products.map(p=>p.category))].slice(0,8);
+  box.innerHTML=cats.map(c=>{
+    const sample=products.find(p=>p.category===c),count=products.filter(p=>p.category===c).length;
+    return `<button class="category" onclick="selectHomeCategory('${c.replace(/'/g,"\\'")}')"><img loading="lazy" src="${sample?.img||PLACEHOLDER_SVG}" alt="${c}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"><b>${c}</b><small>${count} items</small></button>`;
+  }).join('');
+}
+function selectHomeCategory(category){selectedCategory=category;document.getElementById('searchInput').value='';activeHubGroup='All';switchView('categories');renderCategoriesView();}
 
 function renderCategoriesView(){
   const cats=[...new Set(products.map(p=>p.category))];
@@ -470,7 +530,7 @@ function selectHubGroup(label){
   const group=HUB_GROUPS.find(g=>g.label===label);
   const allowed=group?.keys||[];
   const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
-  const list=products.filter(p=>(!allowed.length||allowed.includes(p.category))&&(!q||[p.name,p.brand,p.category,p.unit].join(' ').toLowerCase().includes(q)));
+  const list=products.filter(p=>(!allowed.length||allowed.includes(p.category))&&(!q||productSearchText(p).includes(q)));
   switchView('home');
   document.getElementById('homeProductHeading').textContent=label==='All'?'All Products':label+' Products';
   document.getElementById('homeProductSub').textContent=list.length?`${list.length} products`:`No ${label.toLowerCase()} products added yet`;
@@ -479,6 +539,7 @@ function selectHubGroup(label){
   renderQuickCategories();
 }
 function runProductSearch(){
+  const suggestions=document.getElementById('searchSuggestions');if(suggestions)suggestions.hidden=true;
   const btn=document.getElementById('searchAction');
   btn.classList.add('searching');
   switchView('home');
@@ -493,9 +554,10 @@ function runProductSearch(){
 document.getElementById('searchInput').addEventListener('input',()=>{
   activeHubGroup='All';
   if(!document.getElementById('view-home').classList.contains('active')) switchView('home');
-  renderQuickCategories();
-  renderHomeProducts();
+  renderQuickCategories(); renderHomeProducts(); renderSearchSuggestions();
 });
+document.getElementById('searchInput').addEventListener('focus',renderSearchSuggestions);
+document.addEventListener('click',e=>{if(!e.target.closest('.searchrow')&&!e.target.closest('.search-suggestions')){const box=document.getElementById('searchSuggestions');if(box)box.hidden=true;}});
 document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')runProductSearch()});
 
 function openVillagePicker(){
@@ -561,10 +623,18 @@ function openCheckout(){
     <label class="field"><span>Customer Name *</span><input id="ckName" value="${currentUser.displayName||''}" placeholder="Your full name"></label>
     <label class="field"><span>Mobile Number *</span><input id="ckPhone" type="tel" value="${userProfile.phone||''}" placeholder="10-digit mobile number"></label>
     <label class="field"><span>Delivery Village *</span><select id="ckVillage">${VILLAGES.map(v=>`<option value="${v}" ${v===selectedVillage?'selected':''}>${v} (Est. 25–30 min)</option>`).join('')}</select></label>
+    ${Array.isArray(userProfile.addresses)&&userProfile.addresses.length?`<label class="field"><span>Choose a saved address</span><select id="ckSavedAddress" onchange="chooseSavedAddress()"><option value="">Use latest / enter new address</option>${userProfile.addresses.map((a,i)=>`<option value="${i}">${safeText(a)}</option>`).join('')}</select></label>`:''}
     <label class="field"><span>Full Address / Landmark *</span><textarea id="ckAddress" rows="2" placeholder="House no., road, near landmark">${userProfile.address||''}</textarea></label>
     <div style="font-size:11px;color:#788;margin:6px 0">Payment Method: <b>Cash on Delivery (COD)</b> — No online payment gateway.</div>
     <button class="btnprimary" onclick="placeOrderCOD()">Confirm COD Order (${money(subtotal)})</button>
   `);
+}
+
+function chooseSavedAddress(){
+  const select=document.getElementById('ckSavedAddress'),field=document.getElementById('ckAddress');
+  if(!select||!field)return;const idx=select.value;
+  if(idx!==''&&userProfile.addresses?.[Number(idx)])field.value=userProfile.addresses[Number(idx)];
+  else field.value=userProfile.address||'';
 }
 
 async function placeOrderCOD(){
@@ -595,11 +665,13 @@ async function placeOrderCOD(){
   try{
     if(!db) throw new Error('Firestore unavailable');
     await db.collection('gumaniHubOrders').add(order);
+    const savedAddresses=Array.isArray(userProfile.addresses)?[...userProfile.addresses]:[];if(address&&!savedAddresses.includes(address))savedAddresses.unshift(address);
     await db.collection('gumaniHubUsers').doc(currentUser.uid).set({
-      phone,address,village,cart:[],
+      phone,address,addresses:savedAddresses.slice(0,10),village,cart:[],
       name,email:currentUser.email||'',
       updatedAt:firebase.firestore.FieldValue.serverTimestamp()
     },{merge:true});
+    userProfile={...userProfile,phone,address,addresses:savedAddresses.slice(0,10),village};
     cart=[];updateCartCount();hideLoader();closeSheet();
     toast('Order placed! Status: Pending');
     switchView('orders');
