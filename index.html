@@ -98,6 +98,54 @@ body{background:#fffdf6}.header{background:#ffd84d;color:#1d3555;box-shadow:0 7p
 @keyframes celebrationFade{from{opacity:0}to{opacity:1}}@keyframes celebrationPop{0%{transform:translateY(25px) scale(.88);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}@keyframes successPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.celebration.show,.celebration-card,.celebration-icon,.confetti{animation:none}}
 
+
+/* Clean product policy and order tracking */
+.product-policy-mini{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 8px}
+.product-policy-mini span{font-size:9px;line-height:1.2;color:#526273;background:#f4f7f5;border:1px solid #e6ece8;border-radius:20px;padding:4px 6px;white-space:nowrap}
+.product-policy-card,.order-policy{display:grid;gap:8px;background:#fffaf0;border:1px solid #f1e4c5;border-radius:14px;padding:12px;margin:12px 0}
+.product-policy-card>div,.order-policy>div{display:grid;gap:3px}
+.product-policy-card b,.order-policy b{font-size:11px;color:#263b50}
+.product-policy-card small,.order-policy small{font-size:10px;line-height:1.45;color:#718091}
+.arriving-pill{font-style:normal!important;color:#087b42!important;background:#e6f7ed!important;border:1px solid #bce8ce;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:900}
+.order-hero-arriving{background:linear-gradient(135deg,#087b42,#18a65b)!important;box-shadow:0 10px 26px #087b4224}
+.order-hero-arriving h2{font-size:27px!important;letter-spacing:-.5px}
+.order-track-summary{display:flex;align-items:center;gap:8px;background:#eff9f2;border:1px solid #d6efdd;border-radius:12px;padding:11px 13px;color:#146b3b;font-size:11px}
+.order-track-summary span:last-child{margin-left:auto;color:#4e6c5a;font-weight:700}
+.track-live-dot{width:8px;height:8px;border-radius:50%;background:#13a45b;box-shadow:0 0 0 4px #13a45b20}
+.order-preview{border:1px solid #e5ece6}
+
+
+/* Product detail: immersive, clean marketplace layout */
+.overlay.product-detail-fullscreen{align-items:stretch;background:#fff;z-index:250}
+.overlay.product-detail-fullscreen .sheet{width:100%;max-width:none;height:100dvh;max-height:100dvh;border-radius:0;padding:0 0 calc(18px + env(safe-area-inset-bottom));overflow-y:auto;box-shadow:none}
+.overlay.product-detail-fullscreen .sheethead{position:sticky;top:0;z-index:5;background:#fff;padding:12px 16px;border-bottom:1px solid #edf0e9;margin:0}
+.overlay.product-detail-fullscreen .sheetdesc{display:none}
+.overlay.product-detail-fullscreen #sheetBody{padding-bottom:22px}
+.product-detail-page{background:#fff;min-height:100%}
+.detail-hero-image{height:min(46vh,390px);min-height:250px;background:#fffdf5;display:grid;place-items:center;position:relative;padding:18px}
+.detail-hero-image .detail-image{width:100%;height:100%;max-height:350px;object-fit:contain}
+.detail-bag-corner{position:absolute;right:18px;top:18px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#183c68;font-size:25px;box-shadow:0 5px 18px #1b2b3b22}
+.detail-bag-corner.bag-added{background:#e8f8ed;color:#168b53}
+.detail-content{padding:18px 18px 28px}
+.detail-content h3{font-family:Manrope;font-size:23px;line-height:1.2;margin:5px 0 9px}
+.detail-content h4{font-size:14px;margin:18px 0 6px}
+.detail-content>p{font-size:13px;line-height:1.6;color:#657386}
+.variant-row{margin:14px 0;display:grid;gap:8px;font-size:12px}.variant-row>div{display:flex;gap:8px;flex-wrap:wrap}
+.variant-chip{border:1px solid #dce3e8;background:#fff;border-radius:10px;padding:8px 13px;color:#35465a;font-weight:700}.variant-chip.selected{border-color:#1e5c9a;background:#edf5ff}
+.seller-panel{border:1px solid #e7e9e4;border-radius:13px;padding:13px;display:grid;gap:4px;margin:15px 0}.seller-panel span{font-size:9px;letter-spacing:1.3px;color:#8793a0;font-weight:900}.seller-panel b{font-size:13px}.seller-panel small{font-size:10px;color:#7c8795}
+.detail-sticky-actions{position:sticky;bottom:0;z-index:4;background:#fff;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 20px #17283b0d;display:grid;grid-template-columns:1fr;gap:10px}
+.detail-sticky-actions button{margin:0;min-height:48px}
+.buy-shine{background:linear-gradient(110deg,#f5c928,#ffe66a,#f3bd19)!important;color:#26364b!important;box-shadow:0 5px 18px #e7b51b55;position:relative;overflow:hidden}
+.buy-shine:after{content:"";position:absolute;top:-40%;left:-70%;width:45%;height:180%;background:#ffffff85;transform:rotate(25deg);animation:buyShine 2.7s infinite}
+@keyframes buyShine{0%{left:-70%}65%,100%{left:130%}}
+.suggested-products{margin:22px -18px 0;padding:18px;background:#fafbf8;border-top:1px solid #edf0e9}
+.suggested-products h3{font-family:Manrope;font-size:17px;margin:0 0 12px}
+.suggested-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.suggested-item{min-width:0;text-align:left;border:1px solid #e8ebe6;border-radius:13px;background:#fff;padding:9px;display:grid;gap:6px;color:var(--text)}
+.suggested-item img{width:100%;height:115px;object-fit:contain;background:#fafaf7;border-radius:9px}
+.suggested-item b{font-size:11px}.suggested-item span{font-size:12px;font-weight:900}
+@media(min-width:700px){.suggested-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.detail-content{max-width:900px;margin:auto}.detail-hero-image{height:430px}}
+
 </style>
 </head>
 <body>
@@ -252,11 +300,6 @@ body{background:#fffdf6}.header{background:#ffd84d;color:#1d3555;box-shadow:0 7p
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Categories</span>
   </button>
-  <button data-nav="cart" onclick="switchView('cart')">
-    <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    <span>Cart</span>
-    <span class="navbadge" id="navCartBadge">0</span>
-  </button>
   <button data-nav="orders" onclick="switchView('orders')">
     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
     <span>Orders</span>
@@ -302,7 +345,15 @@ body{background:#fffdf6}.header{background:#ffd84d;color:#1d3555;box-shadow:0 7p
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" onerror="window.firebaseSdkLoadError='Firebase Firestore SDK could not load'"></script>
 <script>
 // Gumani Hub Firebase configuration supplied by the owner
-const firebaseConfig={apiKey:'AIzaSyBRU5xLuNJCTUWehqmiWIZVbzPduXKsY9g',authDomain:'your-ride-d73e8.firebaseapp.com',projectId:'your-ride-d73e8',storageBucket:'your-ride-d73e8.firebasestorage.app',messagingSenderId:'777231031229',appId:'1:777231031229:web:acc7dcd276b933528d50d4',measurementId:'G-LJVSCD5S1T'};
+const firebaseConfig = {
+  apiKey: "AIzaSyDLHu0bo5AjP3unBvfsnWi5I91q5QvcVLA",
+  authDomain: "gumani-40e85.firebaseapp.com",
+  projectId: "gumani-40e85",
+  storageBucket: "gumani-40e85.firebasestorage.app",
+  messagingSenderId: "1076429019122",
+  appId: "1:1076429019122:web:77826cff8bc4ddd28c7d6b",
+  measurementId: "G-1FT7RWD58D"
+};
 let auth=null,db=null,currentUser=null,cart=[],selectedCategory='',visibleLimit=25,selectedVillage='Srikund, Gumani',userProfile={};
 let cartSaveQueue=Promise.resolve();
 
@@ -633,6 +684,14 @@ function renderLogin(){
   else{b.innerHTML='<span class="googlemark">G</span><span>Sign in</span>';b.onclick=openAuthOptions}
 }
 
+function uniqueCatalogProducts(list){
+  const seen=new Set();
+  return list.filter(p=>{
+    const key=[p.brand||'',p.name||'',p.category||''].join('|').toLowerCase().replace(/\\s+/g,' ').trim();
+    if(seen.has(key))return false;seen.add(key);return true;
+  });
+}
+
 function productCardHTML(p){
   const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
   return `<article class="product" role="button" tabindex="0" onclick="openProductDetail('${p.id}')" onkeydown="if(event.key==='Enter')openProductDetail('${p.id}')">
@@ -644,6 +703,7 @@ function productCardHTML(p){
     <div class="brandlabel">${p.brand}</div>
     <div class="productname">${p.name}</div>
     <div class="productunit">${p.unit} · ${p.category}</div>
+    <div class="product-policy-mini"><span>↩ No returns</span><span>💵 COD</span><span>⚡ 20–30 min*</span></div>
     <div class="productbottom">
       <div><div class="price">${money(p.price)}</div>${p.mrp>p.price?`<div class="mrp">${money(p.mrp)}</div>`:''}</div>
       <button class="addbtn" onclick="event.stopPropagation();addToCart('${p.id}')">ADD TO CART</button>
@@ -660,7 +720,35 @@ function productDescription(p){return p.description||`${p.name} by ${p.brand||'L
 async function openProductDetail(id){
   const p=products.find(x=>x.id===id);if(!p)return;
   const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
-  openSheet(p.name,`${p.brand||'Gumani Hub'} · ${p.unit}`,`<div class="detail-layout"><img class="detail-image" src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"><div><div class="detail-brand">${safeText(p.brand||'Gumani Hub')}</div><h3>${safeText(p.name)}</h3><div class="detail-price">${money(p.price)} ${p.mrp>p.price?`<del>${money(p.mrp)}</del>`:''} ${disc?`<span>${disc}% OFF</span>`:''}</div><div class="detail-meta">${safeText(p.unit)} · ${safeText(p.category)} · ${safeText(p.stock||'In Stock')}</div><div class="detail-meta">Seller: ${safeText(p.sellerName|| (p.brand==='Aashirvaad'?'Gumani Grocery Store':'Gumani Hub Local Store'))}</div><p>${safeText(productDescription(p))}</p><div class="detail-actions"><button class="btnsecondary" onclick="addToCart('${p.id}');closeSheet()">Add to Cart</button><button class="btnprimary" onclick="buyNow('${p.id}')">Buy Now</button></div></div></div><div class="review-section"><h3>Customer Reviews</h3><div id="reviewsList">Loading reviews…</div><div class="review-form"><b>Write a review</b>${currentUser?`<label class="field"><span>Your rating</span><select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select></label><label class="field"><span>Your review</span><textarea id="reviewText" rows="3" placeholder="Share your experience"></textarea></label><button class="btnprimary" onclick="submitProductReview('${p.id}')">Submit Review</button>`:'<p>Sign in to write a review.</p><button class="btnsecondary" onclick="openAuthOptions()">Sign in with Google</button>'}</div></div>`);
+  const variants=products.filter(x=>x.brand===p.brand&&x.name===p.name&&x.category===p.category);
+  const suggestions=uniqueCatalogProducts(products.filter(x=>x.id!==p.id&&x.category===p.category)).slice(0,8);
+  const seller=safeText(p.sellerName||(p.brand==='Aashirvaad'?'Gumani Grocery Store':'Gumani Hub Local Store'));
+  openSheet(p.name,`${p.brand||'Gumani Hub'} · ${p.unit}`,`
+  <div class="product-detail-page">
+    <div class="detail-hero-image"><img class="detail-image" src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
+      <button class="detail-bag-corner" aria-label="Add to bag" onclick="addToCart('${p.id}');this.classList.add('bag-added');this.innerHTML='✓'">♧</button>
+    </div>
+    <div class="detail-content">
+      <div class="detail-brand">${safeText(p.brand||'Gumani Hub')}</div><h3>${safeText(p.name)}</h3>
+      <div class="detail-price">${money(p.price)} ${p.mrp>p.price?`<del>${money(p.mrp)}</del>`:''} ${disc?`<span>${disc}% OFF</span>`:''}</div>
+      <div class="detail-meta">${safeText(p.category)} · ${safeText(p.stock||'In Stock')}</div>
+      ${variants.length>1?`<div class="variant-row"><b>Available pack sizes</b><div>${variants.map(v=>`<button class="variant-chip ${v.id===p.id?'selected':''}" onclick="openProductDetail('${v.id}')">${safeText(v.unit)}</button>`).join('')}</div></div>`:''}
+      <h4>Product Description</h4><p>${safeText(productDescription(p))}</p>
+      <div class="product-policy-card">
+        <div><b>↩ No Return Policy</b><small>No returns after delivery. Wrong, damaged or missing item? Contact support.</small></div>
+        <div><b>💵 Cash on Delivery</b><small>Pay in cash when your order arrives.</small></div>
+        <div><b>⚡ Delivery in 20–30 minutes*</b><small>Estimated delivery today. Time may vary by location and availability.</small></div>
+      </div>
+      <div class="seller-panel"><span>SELLER</span><b>${seller}</b><small>Local seller · COD available</small></div>
+      <div class="detail-actions detail-sticky-actions">
+        <button class="btnprimary buy-shine" onclick="buyNow('${p.id}')">Buy Now →</button>
+      </div>
+      <section class="suggested-products"><h3>Suggested Products</h3><div class="suggested-grid">${suggestions.map(x=>`<button class="suggested-item" onclick="openProductDetail('${x.id}')"><img src="${x.img||PLACEHOLDER_SVG}" alt="${safeText(x.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"><b>${safeText(x.name)}</b><span>${money(x.price)}</span></button>`).join('')||'<p>More products coming soon.</p>'}</div></section>
+      <div class="review-section"><h3>Customer Reviews</h3><div id="reviewsList">Loading reviews…</div><div class="review-form"><b>Write a review</b>${currentUser?`<label class="field"><span>Your rating</span><select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select></label><label class="field"><span>Your review</span><textarea id="reviewText" rows="3" placeholder="Share your experience"></textarea></label><button class="btnprimary" onclick="submitProductReview('${p.id}')">Submit Review</button>`:'<p>Sign in to write a review.</p><button class="btnsecondary" onclick="openAuthOptions()">Sign in</button>'}</div></div>
+    </div>
+  </div>`);
+  document.getElementById('overlay').classList.add('product-detail-fullscreen');
+  document.querySelector('.sheet')?.scrollTo(0,0);
   loadProductReviews(id);
 }
 function buyNow(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCartCount();saveCartToFirestore();closeSheet();switchView('cart');toast('Product added. Review your cart to continue.');}
@@ -682,7 +770,7 @@ async function submitProductReview(id){
 function renderSearchSuggestions(){
   const box=document.getElementById('searchSuggestions'),input=document.getElementById('searchInput');if(!box||!input)return;
   const q=input.value.trim().toLowerCase();if(!q){box.hidden=true;return;}
-  const matches=products.filter(p=>productSearchText(p).includes(q)).slice(0,6);
+  const matches=uniqueCatalogProducts(products.filter(p=>productSearchText(p).includes(q))).slice(0,6);
   const cats=[...new Set(products.filter(p=>p.category.toLowerCase().includes(q)||p.name.toLowerCase().includes(q)).map(p=>p.category))].slice(0,3);
   const foodMatches=restaurants.filter(r=>`${r.item} ${r.name}`.toLowerCase().includes(q)).slice(0,3);
   box.innerHTML=(matches.length?matches.map(p=>`<button class="suggestion" onclick="document.getElementById('searchInput').value='${safeText(p.name).replace(/'/g,"\\'")}';runProductSearch()"><img src="${p.img||PLACEHOLDER_SVG}" alt=""><span><b>${safeText(p.name)}</b><small>${safeText(p.category)} · ${safeText(p.unit)}</small></span><strong>${money(p.price)}</strong></button>`).join(''):'<div class="suggestion-empty">No exact product found. Try another spelling.</div>')+(foodMatches.length?`<div class="suggestion-cats">Restaurant dishes: ${foodMatches.map(r=>`<button onclick="document.getElementById('searchInput').value='${safeText(r.item)}';renderFood();runProductSearch()">${safeText(r.item)}</button>`).join('')}</div>`:'')+(cats.length?`<div class="suggestion-cats">Categories: ${cats.map(c=>`<button onclick="selectHomeCategory('${safeText(c).replace(/'/g,"\\'")}')">${safeText(c)}</button>`).join('')}</div>`:'');
@@ -701,7 +789,7 @@ function getFilteredProducts(){
 function renderHomeProducts(){
   renderHomeCategories();
   const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
-  const list=products.filter(p=>!q||productSearchText(p).includes(q));
+  const list=uniqueCatalogProducts(products.filter(p=>!q||productSearchText(p).includes(q)));
   document.getElementById('homeProductHeading').textContent=q?`Search Results (${list.length})`:'Popular Grocery Picks';
   document.getElementById('homeProductSub').textContent=q?`Matching "${document.getElementById('searchInput').value}"`:`Showing ${Math.min(visibleLimit,list.length)} of ${list.length} sample products`;
   document.getElementById('homeProductGrid').innerHTML=list.slice(0,visibleLimit).map(productCardHTML).join('')||'<p style="grid-column:1/-1;color:#788">No matching products found.</p>';
@@ -724,7 +812,8 @@ function renderHomeCategories(){
 function selectHomeCategory(category){selectedCategory=category;document.getElementById('searchInput').value='';activeHubGroup='All';switchView('categories');renderCategoriesView();}
 
 function renderCategoriesView(){
-  const cats=[...new Set(products.map(p=>p.category))];
+  const catalog=uniqueCatalogProducts(products);
+  const cats=[...new Set(catalog.map(p=>p.category))];
   document.getElementById('categoryGrid').innerHTML=cats.map(c=>{
     const sample=products.find(p=>p.category===c);
     const count=products.filter(p=>p.category===c).length;
@@ -733,7 +822,7 @@ function renderCategoriesView(){
       <b>${c}</b><small>${count} items</small>
     </div>`;
   }).join('');
-  const list=getFilteredProducts();
+  const list=uniqueCatalogProducts(getFilteredProducts());
   document.getElementById('catProductsHeading').textContent=selectedCategory||'All Grocery Products';
   document.getElementById('catProductsSub').textContent=`${list.length} sample products available`;
   document.getElementById('catProductGrid').innerHTML=list.map(productCardHTML).join('');
@@ -859,7 +948,7 @@ function openCheckout(){
     <label class="field"><span>Delivery Village *</span><select id="ckVillage">${VILLAGES.map(v=>`<option value="${v}" ${v===selectedVillage?'selected':''}>${v} (Est. 25–30 min)</option>`).join('')}</select></label>
     ${Array.isArray(userProfile.addresses)&&userProfile.addresses.length?`<label class="field"><span>Choose a saved address</span><select id="ckSavedAddress" onchange="chooseSavedAddress()"><option value="">Use latest / enter new address</option>${userProfile.addresses.map((a,i)=>`<option value="${i}">${safeText(a)}</option>`).join('')}</select></label>`:''}
     <label class="field"><span>Full Address / Landmark *</span><textarea id="ckAddress" rows="2" placeholder="House no., road, near landmark">${userProfile.address||''}</textarea></label>
-    <div style="font-size:11px;color:#788;margin:6px 0">Payment Method: <b>Cash on Delivery (COD)</b> — No online payment gateway.</div>
+    <div style="font-size:11px;color:#788;margin:6px 0">Payment Method: <b>Cash on Delivery (COD)</b> · Estimated delivery: <b>20–30 minutes*</b> · No returns after delivery (wrong/damaged/missing item? Contact support).</div>
     <button class="btnprimary" onclick="placeOrderCOD()">Confirm COD Order (${money(subtotal)})</button>
   `);
 }
@@ -891,6 +980,9 @@ async function placeOrderCOD(){
     items:cart.map(i=>({productId:i.id,name:i.name,brand:i.brand,unit:i.unit,price:i.price,qty:i.qty})),
     subtotal:total,
     status:'Pending',
+    deliveryLabel:'Arriving today',
+    deliveryEstimate:'20–30 minutes',
+    returnPolicy:'No returns after delivery; contact support for wrong, damaged or missing items.',
     qrToken:null,
     qrUsed:false,
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -931,14 +1023,14 @@ async function loadCustomerOrders(){
       box.innerHTML=`<div class="card" style="text-align:center;padding:28px"><h3>No orders yet</h3><p style="font-size:12px;color:#788">Place your first COD order from our grocery catalog.</p><button class="btnprimary" style="max-width:200px;margin:8px auto 0" onclick="switchView('categories')">Shop Now</button></div>`;
       return;
     }
-    box.innerHTML=rows.map(o=>`<button class="order-preview" onclick="openOrderDetails('${o.id}')"><span class="order-preview-top"><b>Order #${o.id.slice(0,8).toUpperCase()}</b><em>${o.status||'Pending'}</em></span><span>${(o.items||[]).slice(0,2).map(i=>`${safeText(i.name)} × ${i.qty}`).join(' · ')}${(o.items||[]).length>2?' + more':''}</span><strong>${money(o.subtotal||0)} · COD</strong><small>Tap to view full order details →</small></button>`).join('')+`<section class="suggested-orders"><h3>Order again / You may also like</h3><div class="suggested-row">${products.filter(p=>['Aashirvaad','Amul','India Gate'].includes(p.brand)).slice(0,5).map(p=>`<button onclick="openProductDetail('${p.id}')"><img src="${p.img}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b><small>${money(p.price)}</small></button>`).join('')}</div></section>`;
+    box.innerHTML=rows.map(o=>`<button class="order-preview" onclick="openOrderDetails('${o.id}')"><span class="order-preview-top"><b>Order #${o.id.slice(0,8).toUpperCase()}</b><em class="arriving-pill">${safeText(o.deliveryLabel||'Arriving today')}</em></span><span>${(o.items||[]).slice(0,2).map(i=>`${safeText(i.name)} × ${i.qty}`).join(' · ')}${(o.items||[]).length>2?' + more':''}</span><strong>${money(o.subtotal||0)} · COD</strong><small>${safeText(o.status||'Order placed')} · Track order →</small></button>`).join('')+`<section class="suggested-orders"><h3>Order again / You may also like</h3><div class="suggested-row">${products.filter(p=>['Aashirvaad','Amul','India Gate'].includes(p.brand)).slice(0,5).map(p=>`<button onclick="openProductDetail('${p.id}')"><img src="${p.img}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b><small>${money(p.price)}</small></button>`).join('')}</div></section>`;
   }catch(e){box.innerHTML='<div class="card">Unable to load orders right now. Please check connection.</div>'}
 }
 
 async function openOrderDetails(orderId){
  const box=document.getElementById('ordersContainer');
  try{const doc=await db.collection('gumaniHubOrders').doc(orderId).get();if(!doc.exists){toast('Order not found');return;}const o={id:doc.id,...doc.data()};
- openSheet('Order Details',`Order #${o.id.slice(0,8).toUpperCase()} · ${o.status||'Pending'}`,`<div class="order-full"><div class="order-hero"><span>ORDER STATUS</span><h2>${safeText(o.status||'Pending')}</h2><p>Thank you for shopping with Gumani Hub</p></div>${renderTimeline(o.status||'Pending')}<h3>Items ordered</h3>${(o.items||[]).map(i=>`<div class="order-line"><span>${safeText(i.name)} × ${i.qty}</span><b>${money((i.price||0)*(i.qty||1))}</b></div>`).join('')}<div class="order-line order-total"><b>Order Total · Cash on Delivery</b><b>${money(o.subtotal||0)}</b></div><h3>Seller &amp; delivery</h3><div class="order-info"><p><b>Seller:</b> ${safeText(o.sellerName||'Gumani Hub Local Store')}</p><p><b>Delivery address:</b> ${safeText(o.village||'')} · ${safeText(o.address||'')}</p><p><b>Customer:</b> ${safeText(o.customerName||currentUser?.displayName||'Customer')}</p><p><b>Phone:</b> ${safeText(o.customerPhone||'Not provided')}</p><p><b>Payment:</b> Cash on Delivery</p></div>${o.status==='Dispatched'&&o.qrToken&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${o.qrToken}')">Show delivery QR</button>`:''}<h3>Recommended for your next order</h3><div class="suggested-row">${products.filter(p=>p.category==='Atta & Flour'||p.category==='Rice & Dal').slice(0,4).map(p=>`<button onclick="closeSheet();openProductDetail('${p.id}')"><img src="${p.img}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b><small>${money(p.price)}</small></button>`).join('')}</div></div>`);
+ openSheet('Order Details',`Order #${o.id.slice(0,8).toUpperCase()} · ${o.status||'Pending'}`,`<div class="order-full"><div class="order-hero order-hero-arriving"><span>DELIVERY UPDATE</span><h2>Arriving today</h2><p>Estimated delivery in ${safeText(o.deliveryEstimate||'20–30 minutes')} · ${safeText(o.status||'Order placed')}</p></div><div class="order-track-summary"><span class="track-live-dot"></span><b>Order tracking</b><span>${safeText(o.status||'Pending')}</span></div>${renderTimeline(o.status||'Pending')}<h3>Items ordered</h3>${(o.items||[]).map(i=>`<div class="order-line"><span>${safeText(i.name)} × ${i.qty}</span><b>${money((i.price||0)*(i.qty||1))}</b></div>`).join('')}<div class="order-line order-total"><b>Order Total · Cash on Delivery</b><b>${money(o.subtotal||0)}</b></div><h3>Seller &amp; delivery</h3><div class="order-info"><p><b>Seller:</b> ${safeText(o.sellerName||'Gumani Hub Local Store')}</p><p><b>Delivery address:</b> ${safeText(o.village||'')} · ${safeText(o.address||'')}</p><p><b>Customer:</b> ${safeText(o.customerName||currentUser?.displayName||'Customer')}</p><p><b>Phone:</b> ${safeText(o.customerPhone||'Not provided')}</p><p><b>Payment:</b> Cash on Delivery</p></div><div class="order-policy"><div><b>↩ No Return Policy</b><small>No returns after delivery. If an item is wrong, damaged or missing, contact support.</small></div><div><b>💵 Cash on Delivery</b><small>Pay when the order arrives.</small></div><div><b>⚡ Delivery estimate: 20–30 minutes</b><small>Delivery time can vary by location, availability and traffic.</small></div></div>${o.status==='Dispatched'&&o.qrToken&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${o.qrToken}')">Show delivery QR</button>`:''}<h3>Recommended for your next order</h3><div class="suggested-row">${products.filter(p=>p.category==='Atta & Flour'||p.category==='Rice & Dal').slice(0,4).map(p=>`<button onclick="closeSheet();openProductDetail('${p.id}')"><img src="${p.img}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b><small>${money(p.price)}</small></button>`).join('')}</div></div>`);
  document.getElementById('overlay').classList.add('order-fullscreen');
  }catch(e){console.error(e);toast('Could not open order details');}
 }
