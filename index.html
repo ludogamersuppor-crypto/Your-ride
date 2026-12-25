@@ -328,9 +328,24 @@ body.fk-theme .product:hover .productphoto img{transform:scale(1.04)}
 .fk-time-ext{color:#854d0e;background:#fef9c3;border:1px solid #facc15;border-radius:6px;padding:2px 7px;font-weight:800;font-size:11px}
 .fk-hero-delayed{background:linear-gradient(135deg,#ca8a04,#eab308)!important;color:#fff!important}
 .fk-vstep-time{display:inline-block;font-size:10px;color:#1769c2;font-weight:700;margin-top:2px}
+
+.fk-detail-rating-pill{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:900;margin-bottom:8px}
+.fk-detail-price-big{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:6px 0 4px}
+.fk-detail-disc{font-size:18px;font-weight:900;color:#15803d}
+.fk-detail-mrp{font-size:18px;color:#64748b;text-decoration:line-through;font-weight:600}
+.fk-detail-price{font-family:Manrope,sans-serif;font-size:28px;font-weight:900;color:#0f172a}
+.fk-sample-review{padding:10px 0;border-bottom:1px solid var(--line)}
+.fk-sample-review-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.fk-sample-review-stars{color:#15803d;font-weight:900}
+.fk-sample-review p{font-size:12px;color:#334155;margin:4px 0 0}
+
+.footer{display:none}
+body.on-home .footer{display:block}
+.fk-cancel-btn{width:100%;padding:12px;border:1.5px solid #dc2626;border-radius:13px;background:#fef2f2;color:#dc2626;font-weight:900;font-size:13px;margin-top:10px}
+.fk-cancel-note{font-size:11px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;margin-top:10px;text-align:center}
 </style>
 </head>
-<body class="fk-theme">
+<body class="fk-theme on-home">
 <div class="site">
   <header class="header">
     <div class="headrow">
@@ -481,10 +496,6 @@ body.fk-theme .product:hover .productphoto img{transform:scale(1.04)}
   <button data-nav="categories" onclick="switchView('categories')">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     <span>Categories</span>
-  </button>
-  <button data-nav="orders" onclick="switchView('orders')">
-    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-    <span>Orders</span>
   </button>
   <button data-nav="helper" onclick="showHelperComingSoon()">
     <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3a3 3 0 0 0 3 3h1v-5H7v-1a5 5 0 0 1 10 0v1h-2v5h1a3 3 0 0 0 3-3v-3a7 7 0 0 0-7-7Z"/><path d="M9 20h6"/></svg>
@@ -781,6 +792,7 @@ function switchView(name){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const target=document.getElementById('view-'+name);
   if(target) target.classList.add('active');
+  document.body.classList.toggle('on-home', name==='home');
   document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===name||(name==='workers'&&b.dataset.nav==='helper')));
   window.scrollTo({top:0,behavior:'smooth'});
   if(name==='categories') renderCategoriesView();
@@ -948,7 +960,7 @@ function productCardHTML(p){
       <span class="stocktag ${p.stock==='Low Stock'?'low':''}">${p.stock||'In Stock'}</span>
       <img loading="lazy" src="${p.img}" alt="${p.brand} ${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
     </div>
-    <div class="brandlabel">${p.brand}</div>
+    ${(()=>{const rt=getProductRatingInfo(p);return `<div class="brandlabel">${p.brand} · <span style="color:#15803d">${rt.rating} ★ (${rt.count})</span></div>`;})()}
     <div class="productname">${p.name}</div>
     <div class="productunit">${p.unit} · ${p.category}</div>
     <div class="product-policy-mini"><span>↩ No returns</span><span>💵 COD</span><span>⚡ 20–30 min*</span></div>
@@ -965,6 +977,27 @@ function productSearchText(p){
 }
 function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function productDescription(p){return p.description||`${p.name} by ${p.brand||'Local selection'} in ${p.unit}. Listed under ${p.category}. Product availability and final price are confirmed by the seller when your order is processed.`;}
+
+function getProductRatingInfo(p){
+  const str=String(p.id||p.name||'gh');
+  let h=0;
+  for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))%100000;
+  const rating=(4.1+(h%9)*0.1).toFixed(1);
+  const count=120+(h%880);
+  const names=['Amit Verma','Priya Sharma','Rohan Das','Sneha Gupta','Vikram Mandal','Pooja Kumari','Sandeep Roy','Anjali Singh'];
+  const comments=[
+    'Fresh packing and genuine quality, delivered on time.',
+    'Good value for money in Gumani Hub, will order again.',
+    'Exact weight and neat packaging. Satisfied with COD.',
+    'Authentic product, works great for daily household use.'
+  ];
+  const r1=names[h%names.length];
+  const r2=names[(h+3)%names.length];
+  const c1=comments[h%comments.length];
+  const c2=comments[(h+1)%comments.length];
+  return {rating,count,reviews:[{name:r1,stars:5,text:c1},{name:r2,stars:4,text:c2}]};
+}
+
 async function openProductDetail(id){
   const p=products.find(x=>x.id===id);if(!p)return;
   const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
@@ -977,8 +1010,9 @@ async function openProductDetail(id){
       <button class="detail-bag-corner" aria-label="Add to bag" onclick="addToCart('${p.id}');this.classList.add('bag-added');this.innerHTML='✓'">♧</button>
     </div>
     <div class="detail-content">
+      ${(()=>{const rt=getProductRatingInfo(p);return `<div class="fk-detail-rating-pill">${rt.rating} ★ | ${rt.count} ratings</div>`;})()}
       <div class="detail-brand">${safeText(p.brand||'Gumani Hub')}</div><h3>${safeText(p.name)}</h3>
-      <div class="detail-price">${money(p.price)} ${p.mrp>p.price?`<del>${money(p.mrp)}</del>`:''} ${disc?`<span>${disc}% OFF</span>`:''}</div>
+      <div class="fk-detail-price-big">${disc?`<span class="fk-detail-disc">↓${disc}%</span>`:''}${p.mrp>p.price?`<span class="fk-detail-mrp">${money(p.mrp)}</span>`:''}<span class="fk-detail-price">${money(p.price)}</span></div>
       <div class="detail-meta">${safeText(p.category)} · ${safeText(p.stock||'In Stock')}</div>
       ${variants.length>1?`<div class="variant-row"><b>Available pack sizes</b><div>${variants.map(v=>`<button class="variant-chip ${v.id===p.id?'selected':''}" onclick="openProductDetail('${v.id}')">${safeText(v.unit)}</button>`).join('')}</div></div>`:''}
       <h4>Product Description</h4><p>${safeText(productDescription(p))}</p>
@@ -997,12 +1031,11 @@ async function openProductDetail(id){
         <button class="btnprimary buy-shine fk-buy-btn" onclick="buyNow('${p.id}')">Buy Now <small>${money(p.price)}</small></button>
       </div>
       <section class="suggested-products"><h3>Suggested Products</h3><div class="suggested-grid">${suggestions.map(x=>`<button class="suggested-item" onclick="openProductDetail('${x.id}')"><img src="${x.img||PLACEHOLDER_SVG}" alt="${safeText(x.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'"><b>${safeText(x.name)}</b><span>${money(x.price)}</span></button>`).join('')||'<p>More products coming soon.</p>'}</div></section>
-      <div class="review-section"><h3>Customer Reviews</h3><div id="reviewsList">Loading reviews…</div><div class="review-form"><b>Write a review</b>${currentUser?`<label class="field"><span>Your rating</span><select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Good</option><option value="3">★★★ - Average</option><option value="2">★★ - Poor</option><option value="1">★ - Very poor</option></select></label><label class="field"><span>Your review</span><textarea id="reviewText" rows="3" placeholder="Share your experience"></textarea></label><button class="btnprimary" onclick="submitProductReview('${p.id}')">Submit Review</button>`:'<p>Sign in to write a review.</p><button class="btnsecondary" onclick="openAuthOptions()">Sign in</button>'}</div></div>
+      <div class="review-section"><h3>Customer Ratings &amp; Reviews</h3>${(()=>{const rt=getProductRatingInfo(p);return rt.reviews.map(r=>`<div class="fk-sample-review"><div class="fk-sample-review-top"><b>${safeText(r.name)}</b><span class="fk-sample-review-stars">${'★'.repeat(r.stars)} ${r.stars}.0</span></div><p>${safeText(r.text)}</p></div>`).join('');})()}</div>
     </div>
   </div>`);
   document.getElementById('overlay').classList.add('product-detail-fullscreen');
   document.querySelector('.sheet')?.scrollTo(0,0);
-  loadProductReviews(id);
 }
 function buyNow(id){const p=products.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});updateCartCount();saveCartToFirestore();closeSheet();switchView('cart');toast('Product added. Review your cart to continue.');}
 async function loadProductReviews(id){
@@ -1547,10 +1580,65 @@ async function openOrderDetails(orderId){
        <h3>Delivery address</h3>
        <div class="order-info"><p><b>${safeText(o.customerName||'Customer')}</b> · ${safeText(o.customerPhone||'')}</p><p>${safeText(o.village||'')} · ${safeText(o.address||'')}</p></div>
        ${o.status==='Dispatched'&&o.qrToken&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${o.qrToken}')">Show delivery QR</button>`:''}
+       ${['Pending','Confirmation Call','Confirmed'].includes(o.status||'Pending')?`<button type="button" class="fk-cancel-btn" onclick="openCancelOrderSheet('${o.id}')">Cancel Order</button>`:(o.status==='Cancelled'?`<div class="fk-cancel-note"><b>Order Cancelled</b>${o.cancelReason?` · Reason: ${safeText(o.cancelReason)}`:''}${o.cancelDescription?`<div style="margin-top:3px">${safeText(o.cancelDescription)}</div>`:''}</div>`:`<div class="fk-cancel-note">Order cancellation is not available after packing has started.</div>`)}
      </div>`);
    document.getElementById('overlay').classList.add('order-fullscreen');
  }catch(e){console.error(e);toast('Could not open order details');}
 }
+
+function openCancelOrderSheet(orderId){
+  openSheet('Cancel Order','Please select a reason before confirming cancellation.',`
+    <label class="field"><span>Reason for cancellation *</span>
+      <select id="cancelReasonSelect">
+        <option value="Ordered by mistake">Ordered by mistake</option>
+        <option value="Want to change address or items">Want to change address or items</option>
+        <option value="Delivery is taking too long">Delivery is taking too long</option>
+        <option value="Found a better price elsewhere">Found a better price elsewhere</option>
+        <option value="Other reason">Other reason</option>
+      </select>
+    </label>
+    <label class="field"><span>Additional details / description (optional)</span>
+      <textarea id="cancelReasonDesc" rows="3" placeholder="Write any extra details here..."></textarea>
+    </label>
+    <button type="button" class="fk-cancel-btn" onclick="confirmCancelOrder('${orderId}')">Confirm Cancellation</button>
+    <button type="button" class="btnsecondary" onclick="openOrderDetails('${orderId}')">← Go Back</button>
+  `);
+}
+
+async function confirmCancelOrder(orderId){
+  const reason=(document.getElementById('cancelReasonSelect')?.value||'Ordered by mistake').trim();
+  const desc=(document.getElementById('cancelReasonDesc')?.value||'').trim();
+  if(!currentUser||!db){toast('Please sign in first.');return;}
+  showLoader('Cancelling order...');
+  try{
+    const docRef=db.collection('gumaniHubOrders').doc(orderId);
+    const snap=await docRef.get();
+    if(!snap.exists){hideLoader();toast('Order not found.');return;}
+    const data=snap.data()||{};
+    if(!['Pending','Confirmation Call','Confirmed'].includes(data.status||'Pending')){
+      hideLoader();
+      toast('Cannot cancel: order has already entered Packing or later stage.');
+      openOrderDetails(orderId);
+      return;
+    }
+    await docRef.update({
+      status:'Cancelled',
+      cancelReason:reason,
+      cancelDescription:desc,
+      cancelledAt:firebase.firestore.FieldValue.serverTimestamp(),
+      'statusHistory.Cancelled':new Date().toISOString()
+    });
+    hideLoader();
+    closeSheet();
+    toast('Order cancelled successfully.');
+    loadCustomerOrders();
+  }catch(e){
+    hideLoader();
+    console.error(e);
+    toast('Could not cancel order. Check Firestore rules.');
+  }
+}
+
 function showDeliveryQR(orderId,token){
   const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(token)}`;
   openSheet('Delivery Verification QR','Show this one-time QR code to the delivery rider only upon arrival.',`
@@ -1739,34 +1827,6 @@ function renderProfileView(){
     <div class="fk-recent-row">
       ${recentItems.map(p=>`<button type="button" class="fk-recent-card" onclick="openProductDetail('${p.id}')"><img src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b></button>`).join('')}
     </div>
-    <div class="card">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-        <img src="${currentUser.photoURL||PLACEHOLDER_SVG}" alt="Avatar" style="width:48px;height:48px;border-radius:50%;object-fit:cover">
-        <div><b style="font-size:14px">${safeText(currentUser.displayName||'Customer')}</b><div style="font-size:11px;color:#788">${safeText(currentUser.email||'')}</div></div>
-      </div>
-      <label class="field"><span>Date of Birth</span><input type="date" id="profDob" value="${safeText(userProfile.dob||'')}"></label>
-      <label class="field"><span>Saved Address</span><textarea id="profAddr" rows="2" placeholder="Village, road, landmark">${safeText(userProfile.address||'')}</textarea></label>
-      <button class="btnprimary" onclick="saveUserProfile()">Save Profile</button>
-      <div class="ref-card">
-        <div class="ref-head"><b>Refer &amp; Earn</b><span class="ref-pill">+5 / +1 GH Coins</span></div>
-        <div style="font-size:11px;color:#475569;line-height:1.45">Share your unique Referral ID on WhatsApp. Coins unlock after your friend places an order: friend gets <b>+5 GH Coins</b> and you get <b>+1 GH Coin</b>.</div>
-        <div class="ref-code-box">
-          <span class="ref-code-val" id="myRefCode">${safeText(userProfile.referralCode||'GENERATING...')}</span>
-          <button type="button" class="ref-copy-btn" style="padding:6px 12px;font-size:11px" onclick="copyReferralCode('${safeText(userProfile.referralCode||'')}')">Copy</button>
-        </div>
-        <div class="ref-actions">
-          <button type="button" class="ref-wa-btn" onclick="shareReferralWhatsApp('${safeText(userProfile.referralCode||'')}')">WhatsApp Share</button>
-          <button type="button" class="ref-copy-btn" onclick="copyReferralCode('${safeText(userProfile.referralCode||'')}')">Copy ID</button>
-        </div>
-        ${userProfile.referralApplied?`<div style="margin-top:10px;font-size:11px;font-weight:800;color:#15803d">✓ Referral Applied (${safeText(userProfile.referredByCode||'')})</div>`:`<div class="ref-apply-box">
-          <div style="font-size:11px;font-weight:800;color:#0f172a">Enter Friend's Referral ID</div>
-          <div class="ref-apply-row">
-            <input id="refInputCode" maxlength="10" placeholder="Enter ID">
-            <button type="button" onclick="applyReferralCode()">Match &amp; Claim</button>
-          </div>
-        </div>`}
-      </div>
-      <button class="btnnavy" onclick="signOutUser()">Logout</button>
     </div>`;
 }
 function openSavedAddressEditor(){
