@@ -296,6 +296,7 @@ body.fk-theme .product:hover .productphoto img{transform:scale(1.04)}
 .fk-order-body{flex:1;min-width:0}
 .fk-order-status{font-size:13px;font-weight:900;color:#0f172a}
 .fk-order-status.delivered{color:#15803d}
+.fk-order-status.out-for-delivery{color:#15803d;font-weight:900;letter-spacing:.35px;text-transform:uppercase}
 .fk-order-status.cancelled{color:#dc2626}
 .fk-order-sub{font-size:11px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -343,6 +344,7 @@ body.fk-theme .product:hover .productphoto img{transform:scale(1.04)}
 .fk-time-strike{text-decoration:line-through;color:#94a3b8;font-weight:600;margin-right:6px}
 .fk-time-ext{color:#854d0e;background:#fef9c3;border:1px solid #facc15;border-radius:6px;padding:2px 7px;font-weight:800;font-size:11px}
 .fk-hero-delayed{background:linear-gradient(135deg,#ca8a04,#eab308)!important;color:#fff!important}
+.fk-today-label{display:inline-block;color:#1769c2;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:2px 6px;font-size:9px;letter-spacing:.6px;font-weight:900}
 .fk-vstep-time{display:inline-block;font-size:10px;color:#1769c2;font-weight:700;margin-top:2px}
 
 .fk-detail-rating-pill{display:inline-flex;align-items:center;gap:6px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:900;margin-bottom:8px}
@@ -2357,7 +2359,7 @@ async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD
     address,
     paymentMethod:paymentMethod==='COINS'?'Mega Coin':'COD',
     sellerId:'gumani-grocery',
-    items:cart.map(i=>({productId:i.id,name:i.name,brand:i.brand,unit:i.unit,price:i.price,qty:i.qty})),
+    items:cart.map(i=>({productId:i.id,name:i.name,brand:i.brand,unit:i.unit,price:i.price,qty:i.qty,img:i.img||i.image||i.imageUrl||''})),
     deliveryFee:deliveryFee,
     itemsSubtotal:total,
     couponCode:appliedCoupon?appliedCoupon.code:'',
@@ -2427,16 +2429,27 @@ function formatDateTime(ts){
   return d.toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
 }
 function getOrderDelayInfo(o){
-  const createdMs=o.createdAt?.toDate?o.createdAt.toDate().getTime():(o.createdAt?.seconds?o.createdAt.seconds*1000:Date.now());
-  const elapsedMins=(Date.now()-createdMs)/60000;
-  const isFinal=(o.status==='Delivered'||o.status==='Cancelled');
+  const createdValue=o.createdAt||o.createdAtIso||o.statusHistory?.Pending;
+  const createdDate=gkTrackingDate(createdValue);
+  const createdMs=createdDate?createdDate.getTime():Date.now();
+  const now=Date.now();
+  const elapsedMins=(now-createdMs)/60000;
+  const normalizedStatus=canonicalOrderStatus(o.status||'Pending');
+  const isFinal=(normalizedStatus==='Delivered'||normalizedStatus==='Cancelled');
   const isAutoCancelDue=!isFinal && elapsedMins>=120;
-  const isDelayed=!isFinal && elapsedMins>30 && !isAutoCancelDue;
-  const minsLeft=Math.max(0,Math.ceil(120-elapsedMins));
-  const baseEta=new Date(createdMs+30*60*1000);
-  const extEta=new Date(createdMs+60*60*1000);
+  const explicitEta=gkTrackingDate(o.estimatedDeliveryAt||o.deliveryEta||o.etaAt);
+  const baseEta=explicitEta||new Date(createdMs+30*60*1000);
+  const delayMs=Math.max(0,now-baseEta.getTime());
+  const delayedByMinutes=Math.floor(delayMs/60000);
+  const isDelayed=!isFinal && delayMs>=60000 && !isAutoCancelDue;
+  const extEta=isDelayed?new Date(now+30*60*1000):baseEta;
+  const minsLeft=Math.max(0,Math.ceil((120*60000-(now-createdMs))/60000));
   const fmt=d=>d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
-  return {isDelayed,isAutoCancelDue,minsLeft,elapsedMins:Math.max(0,Math.floor(elapsedMins)),baseEtaText:fmt(baseEta),extEtaText:fmt(extEta),createdText:formatDateTime(o.createdAt)};
+  return {isDelayed,isAutoCancelDue,minsLeft,elapsedMins:Math.max(0,Math.floor(elapsedMins)),delayedByMinutes,baseEtaText:fmt(baseEta),extEtaText:fmt(extEta),createdText:createdDate?formatDateTime(createdValue):''};
+}
+function getOrderCatalogImage(item, product){
+  return (product&&(product.img||product.image||product.imageUrl||product.photo)) ||
+    item&&(item.img||item.image||item.imageUrl||item.photo||item.productImage) || PLACEHOLDER_SVG;
 }
 
 async function autoCancelOverdueOrders(rows){
@@ -2531,7 +2544,7 @@ function renderCustomerOrdersFromCache(){
   box.innerHTML=controls+rows.map(o=>{
     const firstItem=(o.items&&o.items[0])||{};
     const prod=products.find(p=>p.id===(firstItem.productId||firstItem.id));
-    const thumb=prod?.img||PLACEHOLDER_SVG;
+    const thumb=getOrderCatalogImage(firstItem,prod);
     const st=canonicalOrderStatus(o.status||'Pending');
     const stCls=st==='Delivered'?'delivered':st==='Cancelled'?'cancelled':'';
     const itemCount=(o.items||[]).reduce((a,b)=>a+Number(b.qty||1),0);
@@ -2539,11 +2552,12 @@ function renderCustomerOrdersFromCache(){
     return `<button type="button" class="fk-order-card" onclick="openOrderDetails('${o.id}')">
       <img class="fk-order-thumb" src="${thumb}" alt="${safeText(firstItem.name||'Order')}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
       <div class="fk-order-body">
-        ${(()=>{const d=getOrderDelayInfo(o);return `<div class="fk-order-status ${stCls}">${safeText(st)} · ${money(o.subtotal||0)} ${d.isDelayed?'<span class="fk-delay-badge">DELAYED</span>':''}</div>
-        <div class="fk-order-sub"><b>${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</b></div>
-        <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()} · ${safeText(o.village||'')}</div>
-        ${d.isDelayed?`<div class="fk-order-sub"><span class="fk-time-strike">Est. ${d.baseEtaText}</span><span class="fk-time-ext">New Est. ${d.extEtaText} (+30 min)</span></div>`:''}
-        <div class="fk-order-meta-foot"><span>${itemCount} item(s) · ${paymentLabel}</span><span>${d.createdText||'Track ›'}</span></div>`;})()}
+        ${st==='Out for delivery'
+          ? `<div class="fk-order-status out-for-delivery">OUT FOR DELIVERY</div>`
+          : (()=>{const d=getOrderDelayInfo(o);return `<div class="fk-order-status ${stCls}">${safeText(st)} · ${money(o.subtotal||0)}</div>
+             <div class="fk-order-sub"><b>${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</b></div>
+             <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()} · ${safeText(o.village||'')}</div>
+             <div class="fk-order-meta-foot"><span>${itemCount} item(s) · ${paymentLabel}</span><span>${d.createdText||'Track ›'}</span></div>`;})()}
       </div>
     </button>`;
   }).join('');
@@ -2684,8 +2698,8 @@ async function openOrderDetails(orderId){
        ${(()=>{const d=getOrderDelayInfo(o);return `
        ${o.status==='Cancelled'?`<div class="order-hero" style="background:linear-gradient(135deg,#991b1b,#dc2626)"><span>ORDER UPDATE</span><h2>Order Cancelled</h2><p>This order was not successful. Delivery tracking is closed.</p></div>`:`
        <div class="order-hero ${d.isDelayed?'fk-hero-delayed':'order-hero-arriving'}">
-         <span>${d.isDelayed?'DELAYED UPDATE':'DELIVERY UPDATE'}</span><h2>${o.status==='Delivered'?'Delivered':d.isDelayed?'Delayed':'Arriving today'}</h2>
-         <p>${d.isDelayed?`<span class="fk-time-strike" style="color:#fef9c3">Est. ${d.baseEtaText}</span> <b>New Est. ${d.extEtaText} (+30 min extended)</b>`:`Estimated by ${d.baseEtaText} (25–30 minutes) · ${safeText(canonicalOrderStatus(o.status||'Pending'))}`}</p>
+         <span>${d.isDelayed?'DELAYED UPDATE':'DELIVERY UPDATE'}</span><h2>${o.status==='Delivered'?'Delivered':canonicalOrderStatus(o.status)==='Out for delivery'?'Out for Delivery · Today':d.isDelayed?'Delayed':'Arriving today'}</h2>
+         <p>${d.isDelayed?`<span class="fk-time-strike" style="color:#fef9c3">Est. ${d.baseEtaText}</span> <b>Delayed by ${d.delayedByMinutes} min · New Est. ${d.extEtaText}</b>`:`${canonicalOrderStatus(o.status)==='Out for delivery'?'Today · ':''}Estimated by ${d.baseEtaText} · ${safeText(canonicalOrderStatus(o.status||'Pending'))}`}</p>
        </div>
        <div class="order-track-summary"><span class="track-live-dot"></span><b>Live Tracking</b><span>${d.createdText?`Ordered: ${d.createdText}`:safeText(canonicalOrderStatus(o.status||'Pending'))}</span></div>`}
        ${renderVerticalTimeline(o.status||'Pending', o)}`;})()}
