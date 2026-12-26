@@ -379,6 +379,154 @@ body.hide-top-chrome main {
 body.header-dismissed .header {
   display: none !important;
 }
+
+.track-live-dot{
+  animation: liveGlowPulse 1.5s ease-in-out infinite !important;
+}
+.fk-vstep.current .fk-vdot{
+  animation: liveStepGlow 1.6s ease-in-out infinite !important;
+}
+@keyframes liveGlowPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(19,164,91,.28),0 0 8px rgba(19,164,91,.65);transform:scale(1)}
+  50%{box-shadow:0 0 0 8px rgba(19,164,91,.08),0 0 18px rgba(34,197,94,.95);transform:scale(1.18)}
+}
+@keyframes liveStepGlow{
+  0%,100%{box-shadow:0 0 0 3px rgba(22,163,74,.24),0 0 8px rgba(22,163,74,.55)}
+  50%{box-shadow:0 0 0 8px rgba(22,163,74,.08),0 0 18px rgba(34,197,94,.92)}
+}
+
+
+.wish-btn{
+  position:absolute;right:7px;bottom:7px;z-index:3;
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid #e2e8f0;background:rgba(255,255,255,.95);
+  color:#475569;display:grid;place-items:center;
+  font-size:16px;line-height:1;box-shadow:0 4px 12px rgba(15,23,42,.12);
+  transition:transform .16s ease,color .16s ease,background .16s ease,border-color .16s ease;
+}
+.wish-btn:active{transform:scale(.88)}
+.wish-btn.active{
+  color:#dc2626;background:#fef2f2;border-color:#fca5a5;
+  box-shadow:0 4px 14px rgba(220,38,38,.24);
+}
+.detail-wish-btn{
+  position:absolute;left:18px;top:18px;width:48px;height:48px;
+  border:1px solid #e2e8f0;border-radius:50%;background:#fff;
+  color:#475569;font-size:24px;display:grid;place-items:center;
+  box-shadow:0 5px 18px rgba(27,43,59,.14);transition:.16s;
+}
+.detail-wish-btn.active{color:#dc2626;background:#fef2f2;border-color:#fca5a5}
+.saved-addr-mgr{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin-top:12px}
+.saved-addr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;background:#f8fafc}
+.saved-addr-row.default-addr{border-color:#1769c2;background:#eff6ff}
+
+
+/* Clean Support Chat System */
+.chat-wrap{display:flex;flex-direction:column;height:68vh;max-height:560px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:84%;padding:10px 13px;border-radius:15px;font-size:12.5px;line-height:1.45;word-wrap:break-word}
+.chat-msg.bot{align-self:flex-start;background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-bottom-left-radius:4px;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.chat-msg.user{align-self:flex-end;background:linear-gradient(135deg,#1769c2,#0ea5e9);color:#fff;border-bottom-right-radius:4px}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#fff;border-top:1px solid #e2e8f0}
+.chat-quick button{border:1px solid #cbd5e1;background:#f8fafc;color:#193b66;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:800}
+.chat-input-bar{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e2e8f0}
+.chat-input-bar input{flex:1;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:12.5px;outline:none}
+.chat-input-bar input:focus{border-color:#1769c2}
+.chat-input-bar button{border:0;border-radius:12px;background:#1769c2;color:#fff;padding:0 16px;font-weight:900;font-size:12px}
+.tkt-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:900}
+.tkt-pending{background:#fef3c7;color:#92400e}
+.tkt-active{background:#dbeafe;color:#1d4ed8}
+.tkt-working{background:#ede9fe;color:#6d28d9}
+.tkt-resolved{background:#dcfce7;color:#166534}
+
+
+.mega-coin-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#eab308 0%,#facc15 55%,#fef08a 100%);
+  color:#422006;border:1.5px solid #ca8a04;
+  border-radius:999px;padding:5px 12px;
+  font-family:Manrope,sans-serif;font-weight:900;font-size:12px;
+  box-shadow:0 4px 14px rgba(202,138,4,.28),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.mega-coin-bolt{
+  width:20px;height:20px;border-radius:50%;
+  background:#422006;color:#facc15;
+  display:grid;place-items:center;font-size:11px;font-weight:900;
+}
+.mega-soon-tag{
+  font-size:10px;font-weight:900;color:#854d0e;
+  background:#fef9c3;border:1px solid #facc15;
+  border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+
+
+.fk-logout-btn{
+  width:100%;margin-top:14px;padding:13px 16px;
+  border:1.5px solid #fecaca;background:#fef2f2;color:#dc2626;
+  border-radius:16px;font-family:Manrope,sans-serif;font-weight:900;font-size:13px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 12px rgba(220,38,38,.08);
+}
+.fk-logout-btn:active{transform:scale(.98)}
+
+
+/* Flipkart-style Large Orders & Wishlist Cards */
+.fk-big-section-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin:18px 0 10px;
+}
+.fk-big-section-head h3{
+  font-family:Manrope,sans-serif;font-size:18px;font-weight:900;color:#0f172a;margin:0;
+}
+.fk-big-section-count{
+  font-size:11px;font-weight:900;color:#1769c2;background:#eff6ff;
+  border:1px solid #bfdbfe;border-radius:999px;padding:4px 10px;
+}
+.fk-wish-list{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+.fk-wish-card{
+  width:100%;border:1.5px solid #e2e8f0;background:#fff;border-radius:18px;
+  padding:14px;display:flex;gap:14px;align-items:flex-start;text-align:left;
+  box-shadow:0 8px 22px rgba(15,23,42,.06);
+}
+.fk-wish-thumb{
+  width:108px;height:108px;flex:0 0 108px;border-radius:14px;
+  object-fit:cover;background:#f8fafc;border:1px solid #e2e8f0;
+}
+.fk-wish-body{flex:1;min-width:0}
+.fk-wish-title{font-size:15px;font-weight:900;color:#0f172a;line-height:1.3}
+.fk-wish-sub{font-size:12px;color:#64748b;margin-top:3px}
+.fk-wish-price-row{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}
+.fk-wish-price{font-family:Manrope,sans-serif;font-size:18px;font-weight:900;color:#0f172a}
+.fk-wish-mrp{font-size:12px;color:#94a3b8;text-decoration:line-through}
+.fk-wish-disc{font-size:12px;font-weight:900;color:#15803d}
+.fk-wish-actions{display:grid;grid-template-columns:1.3fr .8fr;gap:8px;margin-top:11px}
+.fk-wish-cart-btn{
+  border:0;border-radius:11px;background:#1769c2;color:#fff;
+  padding:10px 12px;font-size:12px;font-weight:900;
+}
+.fk-wish-rm-btn{
+  border:1.5px solid #fecaca;border-radius:11px;background:#fef2f2;color:#dc2626;
+  padding:10px 10px;font-size:12px;font-weight:800;
+}
+.fk-order-card{
+  padding:16px!important;border-radius:18px!important;gap:14px!important;
+  align-items:flex-start!important;box-shadow:0 8px 22px rgba(15,23,42,.06)!important;
+}
+.fk-order-thumb{
+  width:96px!important;height:96px!important;flex:0 0 96px!important;
+  border-radius:14px!important;
+}
+.fk-order-status{font-size:15px!important}
+.fk-order-sub{font-size:12.5px!important;margin-top:4px!important;white-space:normal!important}
+.fk-order-meta-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9;font-size:11.5px;color:#475569;font-weight:700;
+}
+@media(max-width:520px){
+  .fk-wish-thumb{width:92px;height:92px;flex:0 0 92px}
+  .fk-order-thumb{width:84px!important;height:84px!important;flex:0 0 84px!important}
+}
+
 </style>
 </head>
 <body class="fk-theme">
@@ -582,6 +730,42 @@ const firebaseConfig = {
 };
 let auth=null,db=null,currentUser=null,cart=[],selectedCategory='',visibleLimit=25,selectedVillage='Srikund, Gumani',userProfile={};
 let cartSaveQueue=Promise.resolve();
+
+let wishlistIds = [];
+function isWishlisted(id){ return wishlistIds.includes(String(id)); }
+async function loadUserWishlist(){
+  if(!currentUser||!db){ wishlistIds = []; return; }
+  try{
+    const snap = await db.collection('gumaniHubUsers').doc(currentUser.uid).get();
+    const data = snap.exists ? (snap.data()||{}) : {};
+    wishlistIds = Array.isArray(data.wishlist) ? data.wishlist.map(String) : [];
+  }catch(e){ console.warn('Wishlist load failed:', e); }
+}
+async function toggleWishlist(id){
+  id = String(id);
+  const exists = wishlistIds.includes(id);
+  if(exists) wishlistIds = wishlistIds.filter(x=>x!==id);
+  else wishlistIds.push(id);
+  document.querySelectorAll(`.wish-btn[data-wid="${id}"]`).forEach(btn=>{
+    btn.classList.toggle('active', !exists);
+    btn.innerHTML = !exists ? '♥' : '♡';
+  });
+  const dBtn = document.getElementById('detailWishBtn');
+  if(dBtn && dBtn.dataset.wid === id){
+    dBtn.classList.toggle('active', !exists);
+    dBtn.innerHTML = !exists ? '♥' : '♡';
+  }
+  if(currentUser && db){
+    try{
+      await db.collection('gumaniHubUsers').doc(currentUser.uid).set({
+        wishlist: wishlistIds,
+        wishlistUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, {merge:true});
+    }catch(e){ console.warn('Wishlist sync failed:', e); }
+  }
+  toast(!exists ? 'Saved to Wishlist ♥' : 'Removed from Wishlist');
+}
+
 let hasLeftHomeOnce=false;
 
 const VILLAGES=[
@@ -589,6 +773,13 @@ const VILLAGES=[
   'Kotalpukur','Barmasia','Dharampur','Kalyanpur','Mirzachowki',
   'Pakur Road','Bhagalpur Chowk','Naya Bazar','Pathna','Tinpahar'
 ];
+function getDeliveryFeeInfo(village){
+  const v = String(village||'').toLowerCase();
+  if(v.includes('gumani')) return { available:true, fee:50, label:'₹50' };
+  if(v.includes('barharwa')) return { available:true, fee:100, label:'₹100' };
+  if(v.includes('kotalpukur') || v.includes('kotalpokhar')) return { available:true, fee:100, label:'₹100' };
+  return { available:false, fee:0, label:'Coming Soon' };
+}
 
 const ORDER_STEPS=['Pending','Confirmation Call','Confirmed','Packing','Dispatched','Delivered'];
 const STEP_ICONS=['🕒','📞','✅','📦','🚚','🎉'];
@@ -742,11 +933,18 @@ async function initializeFirebaseAuth(){
       renderLogin();
       hideLoader();
       if(u){
-        try{await loadUserProfile();await loadUserCart();await loadSellerProducts();}
+        try{await loadUserProfile();await loadUserCart();await loadUserWishlist();await loadSellerProducts();}
         catch(stateError){console.error('Post-login loading:',stateError);toast('Signed in, but some account data could not load. Check Firestore rules.');}
       }else{
         cart=[];
         updateCartCount();
+
+setInterval(()=>{
+  if(currentUser && db && document.getElementById('view-orders')?.classList.contains('active')){
+    loadCustomerOrders();
+  }
+}, 60000);
+
       }
       renderProfileView();
       if(document.getElementById('view-orders').classList.contains('active')) loadCustomerOrders();
@@ -997,6 +1195,7 @@ function productCardHTML(p){
       ${disc>0?`<span class="discount">${disc}% OFF</span>`:''}
       <span class="stocktag ${p.stock==='Low Stock'?'low':''}">${p.stock||'In Stock'}</span>
       <img loading="lazy" src="${p.img}" alt="${p.brand} ${p.name}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
+      <button type="button" class="wish-btn ${isWishlisted(p.id)?'active':''}" data-wid="${p.id}" aria-label="Wishlist" onclick="event.stopPropagation();toggleWishlist('${p.id}')">${isWishlisted(p.id)?'♥':'♡'}</button>
     </div>
     ${(()=>{const rt=getProductRatingInfo(p);return `<div class="brandlabel">${p.brand} · <span style="color:#15803d">${rt.rating} ★ (${rt.count})</span></div>`;})()}
     <div class="productname">${p.name}</div>
@@ -1045,6 +1244,7 @@ async function openProductDetail(id){
   openSheet(p.name,`${p.brand||'Gumani kart'} · ${p.unit}`,`
   <div class="product-detail-page">
     <div class="detail-hero-image"><img class="detail-image" src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
+      <button type="button" id="detailWishBtn" data-wid="${p.id}" class="detail-wish-btn ${isWishlisted(p.id)?'active':''}" aria-label="Wishlist" onclick="toggleWishlist('${p.id}')">${isWishlisted(p.id)?'♥':'♡'}</button>
       <button class="detail-bag-corner" aria-label="Add to bag" onclick="addToCart('${p.id}');this.classList.add('bag-added');this.innerHTML='✓'">♧</button>
     </div>
     <div class="detail-content">
@@ -1176,7 +1376,192 @@ function selectHubGroup(label){
  }
  if(label==='Fruits'){selectedCategory='Fresh Fruits';renderCategoriesView();document.getElementById('catProductsHeading').textContent='Fresh Fruits';document.getElementById('catProductsHeading').scrollIntoView({behavior:'smooth'});}
  else if(label==='Grocery'){selectedCategory='';renderCategoriesView();document.getElementById('catProductsHeading').textContent='Grocery Products';}
- else {renderHomeProducts();}
+ else {
+function makeTicketId(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = 'TKT-GK-';
+  for(let i=0;i<6;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+function tktPillClass(st){
+  const s = String(st||'Pending').toLowerCase();
+  if(s==='resolved') return 'tkt-resolved';
+  if(s==='working') return 'tkt-working';
+  if(s==='active') return 'tkt-active';
+  return 'tkt-pending';
+}
+let supportChatMsgs = [];
+function openSupportChat(){
+  if(!supportChatMsgs.length){
+    supportChatMsgs = [
+      { who:'bot', html:'Namaste! <b>Gumani kart Support</b> mein swagat hai.<br>Apna <b>Order ID / Tracking ID</b> (<code>TRK-GK-...</code>) bhejein ya <b>Ticket ID</b> (<code>TKT-GK-...</code>) daal kar status track karein.<br><small style="color:#64748b">Rule: 2 ghante mein deliver na hone par ticket raise kar sakte hain. 1 ghanta hone par ticket auto-raise ho jata hai.</small>' }
+    ];
+  }
+  openSheet('Help & Support Chat','Order Track · Ticket Track · Raise Request',`
+    <div class="chat-wrap">
+      <div class="chat-msgs" id="chatMsgsBox">
+        ${supportChatMsgs.map(m=>`<div class="chat-msg ${m.who}">${m.html}</div>`).join('')}
+      </div>
+      <div class="chat-quick">
+        <button type="button" onclick="quickRaiseTicketForm()">+ Raise Ticket</button>
+        <button type="button" onclick="chatSendText('Track Order')">Track Order</button>
+        <button type="button" onclick="chatSendText('Track Ticket')">Track Ticket</button>
+        <button type="button" onclick="showMyTicketsInChat()">My Tickets</button>
+      </div>
+      <form class="chat-input-bar" onsubmit="event.preventDefault();handleChatSubmit()">
+        <input id="chatInputBox" placeholder="Order ID, Tracking ID, Ticket ID..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  `);
+  scrollChatBottom();
+}
+function scrollChatBottom(){
+  setTimeout(()=>{ const b=document.getElementById('chatMsgsBox'); if(b) b.scrollTop=b.scrollHeight; }, 30);
+}
+function pushChatMsg(who, html){
+  supportChatMsgs.push({ who, html });
+  const b = document.getElementById('chatMsgsBox');
+  if(b){
+    b.insertAdjacentHTML('beforeend', `<div class="chat-msg ${who}">${html}</div>`);
+    scrollChatBottom();
+  }
+}
+function chatSendText(txt){
+  const inp = document.getElementById('chatInputBox');
+  if(inp){ inp.value = txt; handleChatSubmit(); }
+}
+async function handleChatSubmit(){
+  const inp = document.getElementById('chatInputBox');
+  if(!inp) return;
+  const raw = inp.value.trim();
+  if(!raw) return;
+  inp.value = '';
+  pushChatMsg('user', safeText(raw));
+  const up = raw.toUpperCase();
+
+  // Quick hints
+  if(up==='TRACK ORDER'){
+    pushChatMsg('bot', 'Apna <b>Order ID</b> (e.g. <code>#AB12CD34</code>) ya <b>Tracking ID</b> (<code>TRK-GK-...</code>) likh kar send karein.');
+    return;
+  }
+  if(up==='TRACK TICKET'){
+    pushChatMsg('bot', 'Apna <b>Ticket Tracking ID</b> (<code>TKT-GK-XXXXXX</code>) likh kar send karein.');
+    return;
+  }
+
+  // 1. Ticket ID Lookup (TKT-GK-...)
+  if(up.startsWith('TKT-')){
+    if(!db){ pushChatMsg('bot','Database connected nahi hai.'); return; }
+    try{
+      const doc = await db.collection('gumaniHubExecutiveTickets').doc(up).get();
+      if(!doc.exists){
+        pushChatMsg('bot', `Ticket <b>${safeText(up)}</b> nahi mila. Kripya sahi Ticket ID check karein.`);
+        return;
+      }
+      const t = doc.data()||{};
+      const st = t.status || 'Pending';
+      pushChatMsg('bot',
+        `<b>🎫 Ticket: ${safeText(up)}</b><br>`+
+        `Status: <span class="tkt-pill ${tktPillClass(st)}">${safeText(st.toUpperCase())}</span><br>`+
+        `Ref: ${safeText(t.ref||'-')}<br>`+
+        `Issue: ${safeText(t.note||t.type||'-')}`+
+        (t.solution ? `<br><div style="margin-top:6px;padding:7px;background:#f0fdf4;border-radius:8px;color:#166534"><b>Admin Solution:</b> ${safeText(t.solution)}</div>` : '<br><small style="color:#64748b">Admin team jald solution update karegi.</small>')
+      );
+    }catch(e){ pushChatMsg('bot', 'Ticket check karne mein error aaya.'); }
+    return;
+  }
+
+  // 2. Order ID / Tracking ID Lookup
+  if(!currentUser || !db){
+    pushChatMsg('bot', 'Order track karne ke liye pehle <b>Sign in</b> karein.');
+    return;
+  }
+  try{
+    const clean = up.replace(/^#/, '');
+    const snap = await db.collection('gumaniHubOrders').where('customerUid','==',currentUser.uid).get();
+    const list = snap.docs.map(d=>({id:d.id,...d.data()}));
+    const found = list.find(o =>
+      o.id.toUpperCase() === clean ||
+      o.id.slice(0,8).toUpperCase() === clean ||
+      (o.trackingId && o.trackingId.toUpperCase() === up)
+    );
+    if(found){
+      const d = getOrderDelayInfo(found);
+      const tktNote = found.supportTicketId ? `<br>🎫 Ticket ID: <b>${safeText(found.supportTicketId)}</b>` : '';
+      pushChatMsg('bot',
+        `<b>📦 Order #${found.id.slice(0,8).toUpperCase()}</b><br>`+
+        `Status: <b>${safeText(found.status||'Pending')}</b><br>`+
+        (found.trackingId ? `Tracking ID: <code>${safeText(found.trackingId)}</code><br>` : '')+
+        (found.assignedRiderName ? `Rider: <b>${safeText(found.assignedRiderName)}</b><br>` : '')+
+        `Time elapsed: <b>${d.elapsedMins} min</b>`+
+        tktNote+
+        `<br><button type="button" style="margin-top:6px;border:0;background:#1769c2;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:800" onclick="quickRaiseTicketForm('${safeText(found.trackingId||found.id.slice(0,8).toUpperCase())}')">Raise Ticket for this Order</button>`
+      );
+      return;
+    }
+    pushChatMsg('bot', `Mujhe <b>${safeText(raw)}</b> se koi order/ticket nahi mila. Sahi <b>Order ID</b>, <b>TRK-GK-...</b> ya <b>TKT-GK-...</b> bhejein, ya niche <b>+ Raise Ticket</b> dabayein.`);
+  }catch(e){ pushChatMsg('bot', 'Order lookup mein error aaya.'); }
+}
+
+function quickRaiseTicketForm(prefillRef=''){
+  pushChatMsg('bot', `
+    <b>📝 Naya Support Ticket Raise Karein</b>
+    <div style="margin-top:6px;display:grid;gap:6px">
+      <input id="chatTktRef" value="${safeText(prefillRef)}" placeholder="Order ID / Tracking ID" style="padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px">
+      <select id="chatTktType" style="padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px">
+        <option>Delivery Delay (> 1-2 Hrs)</option>
+        <option>Wrong / Missing Item</option>
+        <option>Address / Phone Change</option>
+        <option>Other Help Request</option>
+      </select>
+      <textarea id="chatTktNote" rows="2" placeholder="Apni problem likhein..." style="padding:8px;border:1px solid #cbd5e1;border-radius:9px;font-size:12px"></textarea>
+      <button type="button" onclick="submitSupportTicketFromChat()" style="border:0;background:#16a34a;color:#fff;padding:9px;border-radius:9px;font-weight:900;font-size:12px">Submit Ticket</button>
+    </div>
+  `);
+}
+
+async function submitSupportTicketFromChat(){
+  if(!currentUser || !db){ toast('Please sign in first.'); return; }
+  const ref = (document.getElementById('chatTktRef')?.value||'').trim();
+  const type = document.getElementById('chatTktType')?.value || 'General Help';
+  const note = (document.getElementById('chatTktNote')?.value||'').trim();
+  if(!ref || !note){ toast('Order ID aur problem note bharein.'); return; }
+  const tktId = makeTicketId();
+  try{
+    await db.collection('gumaniHubExecutiveTickets').doc(tktId).set({
+      ticketId: tktId,
+      customerUid: currentUser.uid,
+      customerName: currentUser.displayName || 'Customer',
+      customerPhone: userProfile.phone || '',
+      ref, type, note,
+      solution: '',
+      status: 'Pending',
+      autoRaised: false,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    pushChatMsg('bot', `✅ <b>Ticket Raised!</b><br>Ticket Tracking ID: <b style="color:#1769c2">${tktId}</b><br>Status: <span class="tkt-pill tkt-pending">PENDING</span><br><small>Is ID ko kabhi bhi yahan bhej kar status track kar sakte hain.</small>`);
+    toast('Ticket created: ' + tktId);
+  }catch(e){
+    console.error(e);
+    pushChatMsg('bot', 'Ticket submit nahi ho paya. Check internet/rules.');
+  }
+}
+
+async function showMyTicketsInChat(){
+  if(!currentUser || !db){ pushChatMsg('bot','Please sign in first.'); return; }
+  try{
+    const snap = await db.collection('gumaniHubExecutiveTickets').where('customerUid','==',currentUser.uid).get();
+    const rows = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    if(!rows.length){ pushChatMsg('bot','Aapka koi ticket abhi nahi hai.'); return; }
+    pushChatMsg('bot', '<b>My Tickets:</b><br>' + rows.slice(0,6).map(t=>
+      `<div style="margin-top:6px;padding:7px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px"><b>${safeText(t.ticketId||t.id)}</b> <span class="tkt-pill ${tktPillClass(t.status)}">${safeText((t.status||'Pending').toUpperCase())}</span><br><small>${safeText(t.ref||'')} · ${safeText(t.note||'')}</small>${t.solution?`<div style="color:#166534;font-size:11px;margin-top:3px"><b>Solution:</b> ${safeText(t.solution)}</div>`:''}</div>`
+    ).join(''));
+  }catch(e){ pushChatMsg('bot','Tickets load nahi hue.'); }
+}
+
+renderHomeProducts();}
 }
 function renderWorkers(){
  const f=document.getElementById('workerFilters'),g=document.getElementById('workerGrid'),strip=document.getElementById('helperPhotoStrip');if(!f||!g)return;
@@ -1218,11 +1603,22 @@ document.addEventListener('click',e=>{if(!e.target.closest('.searchrow')&&!e.tar
 document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')runProductSearch()});
 
 function openVillagePicker(){
-  openSheet('Select Delivery Village','Estimated delivery time: 25–30 minutes (estimate, not guaranteed).',
-    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${VILLAGES.map(v=>`<button class="${v===selectedVillage?'btnprimary':'btnsecondary'}" style="margin:0;padding:10px;font-size:11px" onclick="setVillage('${v}')">${v}</button>`).join('')}</div>`
+  openSheet('Select Delivery Village','Gumani: ₹50 · Barharwa: ₹100 · Kotalpokhar: ₹100 · Others: Coming Soon',
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${VILLAGES.map(v=>{
+      const info=getDeliveryFeeInfo(v);
+      return `<button class="${v===selectedVillage?'btnprimary':'btnsecondary'}" style="margin:0;padding:10px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px" onclick="setVillage('${v}')"><span>${v}</span><small style="opacity:.85">${info.label}</small></button>`;
+    }).join('')}</div>`
   );
 }
-function setVillage(v){selectedVillage=v;document.getElementById('headerVillage').textContent=v+' ⌄';closeSheet();if(currentUser&&db)db.collection('gumaniHubUsers').doc(currentUser.uid).set({village:v},{merge:true}).catch(e=>{console.error(e);toast('Village could not be saved')});toast('Delivery village set to '+v)}
+function setVillage(v){
+  const info=getDeliveryFeeInfo(v);
+  if(!info.available){toast(v+' — Delivery Coming Soon');return;}
+  selectedVillage=v;
+  document.getElementById('headerVillage').textContent=v+' ⌄';
+  closeSheet();
+  if(currentUser&&db)db.collection('gumaniHubUsers').doc(currentUser.uid).set({village:v},{merge:true}).catch(e=>{console.error(e);toast('Village could not be saved')});
+  toast('Delivery village set to '+v+' ('+info.label+')');
+}
 
 function addToCart(id){
   const p=products.find(x=>x.id===id);if(!p)return;
@@ -1289,7 +1685,7 @@ function renderCartView(){
               ${disc>0?`<span class="fk-cart-disc">↓${disc}%</span><span class="fk-cart-mrp">${money(mrp*x.qty)}</span>`:''}
               <span class="fk-cart-price">${money(x.price*x.qty)}</span>
             </div>
-            <div class="fk-cart-coin-line">Earn <b>+${coinsEarn} GK Coins</b> on this item</div>
+            <div class="fk-cart-coin-line">Earn <b>+${coinsEarn} Mega Coin</b> on this item</div>
           </div>
         </div>
         <div class="fk-cart-delivery">🚚 Delivery in 25–30 minutes (estimate)</div>
@@ -1304,7 +1700,7 @@ function renderCartView(){
       <div>
         ${totalSaved>0?`<div class="mrp-tot">${money(totalMrp)}</div>`:''}
         <div class="net-tot">${money(subtotal)}</div>
-        <div class="save-note">Earn +${totalCoins} GK Coins${totalSaved>0?` · Save ${money(totalSaved)}`:''}</div>
+        <div class="save-note">Earn +${totalCoins} Mega Coin${totalSaved>0?` · Save ${money(totalSaved)}`:''}</div>
       </div>
       <button type="button" class="fk-proceed-btn" onclick="openCheckout(2)">Proceed to buy</button>
     </div>`;
@@ -1339,7 +1735,7 @@ function renderCkStepper(step){
 function openCheckout(startStep=2){
   if(!currentUser){
     openSheet('Login Required','Please sign in to continue to checkout.',
-      `<div style="text-align:center;padding:14px"><p style="font-size:12px;color:#667">Sign in is required to save your delivery address, earn GK Coins, and place Cash on Delivery orders.</p><button class="btnprimary" onclick="openAuthOptions()">Sign in / Continue with Google</button></div>`);
+      `<div style="text-align:center;padding:14px"><p style="font-size:12px;color:#667">Sign in is required to save your delivery address, earn Mega Coin, and place Cash on Delivery orders.</p><button class="btnprimary" onclick="openAuthOptions()">Sign in / Continue with Google</button></div>`);
     return;
   }
   if(!cart.length){toast('Your cart is empty');return;}
@@ -1352,35 +1748,77 @@ function openCheckout(startStep=2){
   else renderAddressStep();
 }
 
+function normalizeSavedAddresses(){
+  const raw = Array.isArray(userProfile.addresses) ? userProfile.addresses : [];
+  const list = raw.map(a => (typeof a === 'string')
+    ? { name: userProfile.name || currentUser?.displayName || '', phone: userProfile.phone || '', village: userProfile.village || selectedVillage, address: a }
+    : { name: a?.name || userProfile.name || '', phone: a?.phone || userProfile.phone || '', village: a?.village || selectedVillage, address: a?.address || '' }
+  ).filter(x => x.address && getDeliveryFeeInfo(x.village).available);
+  if(!list.length && userProfile.address && getDeliveryFeeInfo(userProfile.village||selectedVillage).available){
+    list.push({ name: userProfile.name || '', phone: userProfile.phone || '', village: userProfile.village || selectedVillage, address: userProfile.address });
+  }
+  return list;
+}
+
 function renderAddressStep(){
   ckState.step=2;
-  const savedList=Array.isArray(userProfile.addresses)?userProfile.addresses:[];
-  const hasSaved=savedList.length>0;
-  openSheet('Checkout · Step 2 of 3','Select a saved delivery address or add a new one.',`
+  const savedList = normalizeSavedAddresses();
+  const hasSaved = savedList.length > 0;
+  if(hasSaved && !ckState.address){
+    ckState.address = savedList[0].address;
+    ckState.village = savedList[0].village;
+    ckState.name = savedList[0].name || ckState.name;
+    ckState.phone = savedList[0].phone || ckState.phone;
+  }
+  openSheet('Checkout · Step 2 of 3','Tick a saved address to skip re-typing, or save a new one.',`
     ${renderCkStepper(2)}
-    ${hasSaved?`<div style="margin-bottom:10px">
-      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:7px">Saved Addresses</div>
-      ${savedList.map((a,i)=>`<label class="ck-addr-card ${ckState.address===a?'selected':''}" onclick="selectSavedAddrOption(${i})">
-        <input type="radio" name="savedAddr" ${ckState.address===a?'checked':''} style="margin-top:3px">
-        <div style="font-size:12px;line-height:1.4"><b>${safeText(selectedVillage)}</b><div style="color:#475569">${safeText(a)}</div></div>
-      </label>`).join('')}
-    </div>`:`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;font-size:11px;color:#1e40af;margin-bottom:10px">No saved address found. Please add a new delivery address below.</div>`}
-    <div style="font-size:12px;font-weight:800;color:#0f172a;margin:8px 0 4px">${hasSaved?'Or Add / Edit Address':'New Delivery Address'}</div>
+    ${hasSaved?`<div style="margin-bottom:12px">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:7px">Saved Addresses (Tick to Select)</div>
+      ${savedList.map((a,i)=>{
+        const active = ckState.address === a.address && ckState.village === a.village;
+        return `<label class="ck-addr-card ${active?'selected':''}" onclick="selectSavedAddrOption(${i})">
+          <input type="radio" name="savedAddr" ${active?'checked':''} style="margin-top:3px;accent-color:#1769c2">
+          <div style="font-size:12px;line-height:1.45;flex:1">
+            <b>${safeText(a.name||'Customer')}</b> · <span>${safeText(a.phone||'')}</span><br>
+            <span style="color:#1769c2;font-weight:800">${safeText(a.village)} (${getDeliveryFeeInfo(a.village).label})</span>
+            <div style="color:#475569">${safeText(a.address)}</div>
+          </div>
+        </label>`;
+      }).join('')}
+      <button type="button" class="btnprimary" style="margin-top:4px" onclick="useSelectedSavedAddress()">Use Ticked Address &amp; Continue →</button>
+    </div>`:`<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;font-size:11px;color:#1e40af;margin-bottom:10px">No saved address found. Add your address below — next time it will stay saved.</div>`}
+    <div style="font-size:12px;font-weight:800;color:#0f172a;margin:12px 0 4px">${hasSaved?'Or Add / Save New Address':'New Delivery Address'}</div>
     <label class="field"><span>Full Name *</span><input id="ckName" value="${safeText(ckState.name)}" placeholder="Enter full name"></label>
     <label class="field"><span>Mobile Number *</span><input id="ckPhone" type="tel" value="${safeText(ckState.phone)}" placeholder="10-digit mobile number"></label>
-    <label class="field"><span>Delivery Village *</span><select id="ckVillage">${VILLAGES.map(v=>`<option value="${v}" ${v===ckState.village?'selected':''}>${v} (Est. 25–30 min)</option>`).join('')}</select></label>
+    <label class="field"><span>Delivery Village *</span><select id="ckVillage">${VILLAGES.map(v=>{
+      const info=getDeliveryFeeInfo(v);
+      return `<option value="${v}" ${v===ckState.village?'selected':''}>${v} (${info.label})</option>`;
+    }).join('')}</select></label>
     <label class="field"><span>Full Address / Landmark *</span><textarea id="ckAddress" rows="2" placeholder="House no., road, near landmark">${safeText(ckState.address)}</textarea></label>
     <button class="btnprimary" onclick="goToPaymentStep()">Save Address &amp; Continue to Payment →</button>
   `);
 }
 
 function selectSavedAddrOption(idx){
-  const a=userProfile.addresses?.[idx];
-  if(!a)return;
-  ckState.address=a;
-  const field=document.getElementById('ckAddress');
-  if(field)field.value=a;
+  const list = normalizeSavedAddresses();
+  const a = list[idx];
+  if(!a) return;
+  ckState = { ...ckState, name:a.name||ckState.name, phone:a.phone||ckState.phone, village:a.village, address:a.address };
+  const nEl=document.getElementById('ckName'); if(nEl) nEl.value=ckState.name;
+  const pEl=document.getElementById('ckPhone'); if(pEl) pEl.value=ckState.phone;
+  const vEl=document.getElementById('ckVillage'); if(vEl) vEl.value=ckState.village;
+  const aEl=document.getElementById('ckAddress'); if(aEl) aEl.value=ckState.address;
   document.querySelectorAll('.ck-addr-card').forEach((el,i)=>el.classList.toggle('selected',i===idx));
+}
+
+function useSelectedSavedAddress(){
+  const list = normalizeSavedAddresses();
+  const picked = list.find(a=>a.address===ckState.address && a.village===ckState.village) || list[0];
+  if(!picked){ toast('Please tick a saved address.'); return; }
+  ckState = { ...ckState, name:picked.name||currentUser?.displayName||'', phone:picked.phone||userProfile.phone||'', village:picked.village, address:picked.address };
+  selectedVillage = picked.village;
+  const hEl=document.getElementById('headerVillage'); if(hEl) hEl.textContent=picked.village+' ⌄';
+  renderPaymentStep();
 }
 
 function goToPaymentStep(){
@@ -1403,11 +1841,18 @@ function toggleCheckoutCoins(checked){
 }
 function renderPaymentStep(){
   ckState.step=3;
+  const feeInfo=getDeliveryFeeInfo(ckState.village||selectedVillage);
+  if(!feeInfo.available){
+    toast('Delivery is Coming Soon for '+ckState.village+'. Please select Gumani, Barharwa or Kotalpokhar.');
+    renderAddressStep();
+    return;
+  }
+  const deliveryFee=feeInfo.fee;
   const subtotal=cart.reduce((a,b)=>a+Number(b.price)*b.qty,0);
   const earnCoins=cart.reduce((a,b)=>a+b.qty*2,0);
   const currentCoins=Number(userProfile.ghCoins||0);
   const redeemableCoins=useCoinsAtCheckout?Math.min(currentCoins,Math.max(0,subtotal-1)):0;
-  const payable=Math.max(0,subtotal-redeemableCoins);
+  const payable=Math.max(0,subtotal+deliveryFee-redeemableCoins);
   openSheet('Checkout · Step 3 of 3','Choose your payment method to confirm your order.',`
     ${renderCkStepper(3)}
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:11px;display:flex;justify-content:space-between;align-items:center;gap:8px">
@@ -1416,14 +1861,14 @@ function renderPaymentStep(){
     </div>
     <label class="ck-coin-redeem">
       <div>
-        <b style="font-size:13px;color:#0f172a">Use GK Coins (${currentCoins} available)</b>
-        <div style="font-size:11px;color:#1d4ed8;font-weight:700">${useCoinsAtCheckout?`Applied: -₹${redeemableCoins} discount`:'Tick to deduct ₹1 per GK Coin from total'}</div>
+        <b style="font-size:13px;color:#0f172a">Use Mega Coin (${currentCoins} available)</b>
+        <div style="font-size:11px;color:#1d4ed8;font-weight:700">${useCoinsAtCheckout?`Applied: -₹${redeemableCoins} discount`:'Tick to deduct ₹1 per Mega Coin from total'}</div>
       </div>
       <input type="checkbox" ${useCoinsAtCheckout?'checked':''} onchange="toggleCheckoutCoins(this.checked)">
     </label>
     <div class="ck-coin-box">
-      <div><b>Pending Order Rewards: +${earnCoins} GK Coins</b><small>Credited 30 min after delivery (2 coins/item)</small></div>
-      <span style="font-size:22px">🪙</span>
+      <div><b>Pending Order Rewards: +${earnCoins} Mega Coin</b><small>Credited 30 min after delivery (2 coins/item)</small></div>
+      <span style="font-size:22px"><span class="mega-coin-bolt" style="display:inline-grid;width:18px;height:18px;font-size:10px;vertical-align:middle">⚡</span></span>
     </div>
     <div style="font-size:12px;font-weight:800;color:#0f172a;margin:10px 0 6px">Payment Options</div>
     <div class="ck-pay-opt active">
@@ -1434,17 +1879,25 @@ function renderPaymentStep(){
       <div><b style="font-size:13px;color:#475569">Online Payment (UPI / Card)</b><div style="font-size:10px;color:#64748b">This option will be available very soon.</div></div>
       <span class="ck-soon-badge">Coming Soon</span>
     </div>
-    <div style="display:flex;justify-content:space-between;padding:10px 2px;font-size:15px;font-weight:900;color:#0f172a;border-top:1px solid #e2e8f0;margin-top:8px">
-      <span>Total Payable</span><span>${money(payable)}</span>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Items Subtotal</span><span>${money(subtotal)}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Delivery Charge (${safeText(ckState.village)})</span><b>${money(deliveryFee)}</b></div>
+      ${redeemableCoins>0?`<div style="display:flex;justify-content:space-between;padding:3px 0;color:#15803d"><span>Mega Coin Discount</span><b>-${money(redeemableCoins)}</b></div>`:''}
+      <div style="display:flex;justify-content:space-between;padding:8px 0 2px;font-size:15px;font-weight:900;color:#0f172a;border-top:1px solid #e2e8f0;margin-top:4px">
+        <span>Total Payable</span><span>${money(payable)}</span>
+      </div>
     </div>
-    <button class="btnprimary buy-shine" style="min-height:48px;font-size:13px" onclick="placeOrderCOD(${redeemableCoins})">Confirm COD Order · ${money(payable)}</button>
+    <button class="btnprimary buy-shine" style="min-height:48px;font-size:13px" onclick="placeOrderCOD(${redeemableCoins},${deliveryFee})">Confirm COD Order · ${money(payable)}</button>
     <button class="btnsecondary" onclick="renderAddressStep()">← Back to Address</button>
   `);
 }
 
-async function placeOrderCOD(coinsUsed=0){
+async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null){
   const {name,phone,village,address}=ckState;
   if(!name||phone.length<10||!village||!address){toast('Please complete your delivery address');renderAddressStep();return}
+  const feeInfo=getDeliveryFeeInfo(village);
+  if(!feeInfo.available){toast('Delivery Coming Soon for '+village);renderAddressStep();return;}
+  const deliveryFee = deliveryFeeArg !== null ? Number(deliveryFeeArg) : feeInfo.fee;
   selectedVillage=village;
   const headerEl=document.getElementById('headerVillage');
   if(headerEl)headerEl.textContent=village+' ⌄';
@@ -1461,8 +1914,10 @@ async function placeOrderCOD(coinsUsed=0){
     paymentMethod:'COD',
     sellerId:'gumani-grocery',
     items:cart.map(i=>({productId:i.id,name:i.name,brand:i.brand,unit:i.unit,price:i.price,qty:i.qty})),
-    subtotal:Math.max(0,total-Number(coinsUsed||0)),
-    originalSubtotal:total,
+    deliveryFee:deliveryFee,
+    itemsSubtotal:total,
+    subtotal:Math.max(0,total+deliveryFee-Number(coinsUsed||0)),
+    originalSubtotal:total+deliveryFee,
     ghCoinsRedeemed:Number(coinsUsed||0),
     ghCoinsPending:pendingOrderCoins,
     ghCoinsCredited:false,
@@ -1482,8 +1937,11 @@ async function placeOrderCOD(coinsUsed=0){
   try{
     if(!db) throw new Error('Firestore unavailable');
     const orderRef=await db.collection('gumaniHubOrders').add(order);
-    const savedAddresses=Array.isArray(userProfile.addresses)?[...userProfile.addresses]:[];
-    if(address&&!savedAddresses.includes(address))savedAddresses.unshift(address);
+    const savedAddresses = normalizeSavedAddresses();
+    const newAddrObj = { name, phone, village, address };
+    const existsIdx = savedAddresses.findIndex(x=>x.address===address && x.village===village);
+    if(existsIdx>=0) savedAddresses.splice(existsIdx,1);
+    savedAddresses.unshift(newAddrObj);
     const userUpdate={
       phone,address,addresses:savedAddresses.slice(0,10),village,cart:[],
       name,email:currentUser.email||'',
@@ -1552,6 +2010,34 @@ async function autoCancelOverdueOrders(rows){
       }catch(err){
         console.warn('Auto-cancel failed for order',o.id,err);
       }
+    }
+  }
+  for(const o of rows){
+    const d=getOrderDelayInfo(o);
+    const isFinal=(o.status==='Delivered'||o.status==='Cancelled');
+    if(!isFinal && d.elapsedMins>=60 && !o.autoTicketRaised){
+      try{
+        const tktId = makeTicketId();
+        await db.collection('gumaniHubExecutiveTickets').doc(tktId).set({
+          ticketId: tktId,
+          orderId: o.id,
+          trackingId: o.trackingId || '',
+          customerUid: currentUser.uid,
+          customerName: o.customerName || currentUser.displayName || 'Customer',
+          customerPhone: o.customerPhone || '',
+          ref: o.trackingId || ('#'+o.id.slice(0,8).toUpperCase()),
+          type: 'D — Delay (Auto Ticket > 1 Hr)',
+          note: 'Auto-raised: Order not delivered within 1 hour.',
+          solution: '',
+          status: 'Pending',
+          autoRaised: true,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await db.collection('gumaniHubOrders').doc(o.id).update({ autoTicketRaised: true, supportTicketId: tktId });
+        o.autoTicketRaised = true;
+        o.supportTicketId = tktId;
+      }catch(err){ console.warn('Auto-ticket failed:', err); }
     }
   }
   if(updated) toast('Some overdue orders (>2 hrs) were auto-cancelled.');
@@ -1623,15 +2109,16 @@ async function loadCustomerOrders(){
       const thumb=prod?.img||PLACEHOLDER_SVG;
       const st=o.status||'Pending';
       const stCls=st==='Delivered'?'delivered':st==='Cancelled'?'cancelled':'';
+      const itemCount=(o.items||[]).reduce((a,b)=>a+Number(b.qty||1),0);
       return `<button type="button" class="fk-order-card" onclick="openOrderDetails('${o.id}')">
         <img class="fk-order-thumb" src="${thumb}" alt="${safeText(firstItem.name||'Order')}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
         <div class="fk-order-body">
           ${(()=>{const d=getOrderDelayInfo(o);return `<div class="fk-order-status ${stCls}">${safeText(st)} · ${money(o.subtotal||0)} ${d.isDelayed?'<span class="fk-delay-badge">DELAYED</span>':''}</div>
-          <div class="fk-order-sub">${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</div>
-          <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()}${d.createdText?` · ${d.createdText}`:''}</div>
-          ${d.isDelayed?`<div class="fk-order-sub"><span class="fk-time-strike">Est. ${d.baseEtaText}</span><span class="fk-time-ext">New Est. ${d.extEtaText} (+30 min)</span></div>`:''}`;})()}
+          <div class="fk-order-sub"><b>${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</b></div>
+          <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()} · ${safeText(o.village||'')}</div>
+          ${d.isDelayed?`<div class="fk-order-sub"><span class="fk-time-strike">Est. ${d.baseEtaText}</span><span class="fk-time-ext">New Est. ${d.extEtaText} (+30 min)</span></div>`:''}
+          <div class="fk-order-meta-foot"><span>${itemCount} item(s) · COD</span><span>${d.createdText||'Track ›'}</span></div>`;})()}
         </div>
-        <span>›</span>
       </button>`;
     }).join('');
   }catch(e){box.innerHTML='<div class="card">Unable to load orders right now. Please check connection.</div>'}
@@ -1653,12 +2140,10 @@ async function openOrderDetails(orderId){
        </div>
        <div class="order-track-summary"><span class="track-live-dot" style="${d.isDelayed?'background:#eab308;box-shadow:0 0 0 4px rgba(234,179,8,.28)':''}"></span><b>Live Tracking ${d.isDelayed?'<span class="fk-delay-badge">DELAYED</span>':''}</b><span>${d.createdText?`Ordered: ${d.createdText}`:safeText(o.status||'Pending')}</span></div>
        ${renderVerticalTimeline(o.status||'Pending', o)}`;})()}
-       <div class="order-policy">
-         <div><b>Order Summary &amp; Rewards</b><small>Payment: Cash on Delivery · Pending Coins: +${Number(o.ghCoinsPending||0)} GK Coins (credited 30 min after delivery) · Auto-Cancel: ${o.status==='Delivered'?'Completed':o.status==='Cancelled'?'Cancelled':'If not delivered within 2 hours, order auto-cancels ('+getOrderDelayInfo(o).minsLeft+' min left)'} · ${safeText(o.returnPolicy||'No returns after delivery; contact support for wrong, damaged or missing items.')}</small></div>
-       </div>
        <h3>Items ordered</h3>
        ${(o.items||[]).map(i=>`<div class="order-line"><span>${safeText(i.name)} × ${i.qty}</span><b>${money((i.price||0)*(i.qty||1))}</b></div>`).join('')}
-       ${o.ghCoinsRedeemed?`<div class="order-line"><span>GK Coins Redeemed</span><b>-₹${Number(o.ghCoinsRedeemed)}</b></div>`:''}
+       ${o.ghCoinsRedeemed?`<div class="order-line"><span>Mega Coin Redeemed</span><b>-₹${Number(o.ghCoinsRedeemed)}</b></div>`:''}
+       <div class="order-line"><span>Delivery Charge (${safeText(o.village||'')})</span><b>${money(o.deliveryFee ?? getDeliveryFeeInfo(o.village).fee)}</b></div>
        <div class="order-line order-total"><b>Order Total · COD</b><b>${money(o.subtotal||0)}</b></div>
        <h3>Delivery address</h3>
        <div class="order-info"><p><b>${safeText(o.customerName||'Customer')}</b> · ${safeText(o.customerPhone||'')}</p><p>${safeText(o.village||'')} · ${safeText(o.address||'')}</p></div>
@@ -1785,7 +2270,7 @@ function copyReferralCode(code){
 
 function shareReferralWhatsApp(code){
   if(!code)return;
-  const text=`Join Gumani kart & Your Ride using my Referral ID: ${code}\nOpen: ${REF_SHARE_URL}?ref=${encodeURIComponent(code)}\nEnter ${code} & place an order to unlock +1 GK Coin for you & +5 GK Coins for me!`;
+  const text=`Join Gumani kart & Your Ride using my Referral ID: ${code}\nOpen: ${REF_SHARE_URL}?ref=${encodeURIComponent(code)}\nEnter ${code} & place an order to unlock +1 Mega Coin for you & +5 Mega Coin for me!`;
   const waUrl=`https://wa.me/?text=${encodeURIComponent(text)}`;
   window.open(waUrl,'_blank','noopener,noreferrer');
 }
@@ -1834,7 +2319,7 @@ async function applyReferralCode(rawCode){
     const titleEl=document.getElementById('celebrationTitle');
     const msgEl=document.getElementById('celebrationMessage');
     if(titleEl)titleEl.textContent='Congratulations!';
-    if(msgEl)msgEl.textContent=`Referral ID ${code} matched! Place your first order to unlock +1 GK Coin for you and +5 GK Coins for your friend.`;
+    if(msgEl)msgEl.textContent=`Referral ID ${code} matched! Place your first order to unlock +1 Mega Coin for you and +5 Mega Coin for your friend.`;
   }catch(e){
     hideLoader();
     const m=String(e&&e.message||'');
@@ -1867,7 +2352,7 @@ function renderProfileView(){
     box.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px">
       <div style="width:54px;height:54px;border-radius:50%;background:#f2f5f7;display:grid;place-items:center;margin:0 auto 12px;font-size:26px">👤</div>
       <h3>Welcome to Gumani kart</h3>
-      <p style="font-size:12px;color:#788;margin-bottom:14px">Sign in to view your GK Coins, saved addresses, orders, and Refer &amp; Earn.</p>
+      <p style="font-size:12px;color:#788;margin-bottom:14px">Sign in to view your Mega Coin, saved addresses, orders, and Refer &amp; Earn.</p>
       <button class="login" style="margin:0 auto;border:1px solid #dfe4e7" onclick="openAuthOptions()"><span class="googlemark">G</span> Continue with Google</button>
     </div>`;
     return;
@@ -1878,44 +2363,162 @@ function renderProfileView(){
   box.innerHTML=`
     <div class="fk-acc-top">
       <div class="fk-acc-hello">Hey, ${safeText(firstName)}</div>
-      <button type="button" class="fk-help-btn" onclick="toast('Support Desk: 25–30 min local delivery & COD help')">🎧 Help</button>
+      <button type="button" class="fk-help-btn" onclick="openSupportChat()">🎧 Help</button>
     </div>
-    <div class="fk-coin-banner">
+    <div class="fk-coin-banner" onclick="openProfileSection('coins')" style="cursor:pointer">
       <div class="fk-coin-banner-top">
-        <b>Your GK Coin balance</b>
-        <span class="fk-coin-chip">🪙 ${coins}</span>
+        <b>Mega Coin</b>
+        <span class="mega-coin-badge"><span class="mega-coin-bolt">⚡</span> ${coins}</span>
       </div>
-      <div style="font-size:11px;color:#78350f;margin-top:6px">Use GK Coins at checkout (1 Coin = ₹1 off). Order coins unlock 30 min after delivery.</div>
     </div>
     <div class="fk-quick-2col">
       <button type="button" class="fk-quick-tile" onclick="switchView('orders')">📦 My Orders</button>
       <button type="button" class="fk-quick-tile" onclick="switchView('categories')">🤍 Wishlist</button>
     </div>
-    <div class="fk-section-title">Account &amp; Rewards</div>
     <div class="fk-option-list">
+      <button type="button" class="fk-option-row" onclick="openProfileSection('profile')">
+        <div class="fk-option-left"><span class="fk-option-ico">👤</span><div><b>Profile</b></div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="switchView('orders')">
+        <div class="fk-option-left"><span class="fk-option-ico">📦</span><div><b>Orders</b></div></div>
+        <span>›</span>
+      </button>
       <button type="button" class="fk-option-row" onclick="openSavedAddressEditor()">
-        <div class="fk-option-left"><span class="fk-option-ico">📍</span><div><b>Saved Addresses</b><small>${safeText(userProfile.address||selectedVillage)}</small></div></div>
+        <div class="fk-option-left"><span class="fk-option-ico">📍</span><div><b>Address</b></div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="openProfileSection('coins')">
+        <div class="fk-option-left"><span class="fk-option-ico" style="background:#fef9c3;color:#854d0e">⚡</span><div><b>Mega Coin</b></div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="openSupportChat()">
+        <div class="fk-option-left"><span class="fk-option-ico">🎧</span><div><b>Help</b></div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="openProfileSection('payments')">
+        <div class="fk-option-left"><span class="fk-option-ico">💳</span><div><b>Payments</b></div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="openProfileSection('security')">
+        <div class="fk-option-left"><span class="fk-option-ico">🔒</span><div><b>Privacy</b></div></div>
+        <span>›</span>
+      </button>
+    </div></div>
+        <span>›</span>
+      </button>
+      <button type="button" class="fk-option-row" onclick="openSavedAddressEditor()">
+        <div class="fk-option-left"><span class="fk-option-ico">📍</span><div><b>Address</b></div></div>
         <span>›</span>
       </button>
       <button type="button" class="fk-option-row" onclick="switchView('cart')">
-        <div class="fk-option-left"><span class="fk-option-ico">🪙</span><div><b>Redeem GK Coins at Checkout</b><small>${coins} coins available (₹${coins} max discount)</small></div></div>
+        <div class="fk-option-left"><span class="fk-option-ico"><span class="mega-coin-bolt" style="display:inline-grid;width:18px;height:18px;font-size:10px;vertical-align:middle">⚡</span></span><div><b>Mega Coin (${coins})</b></div></div>
         <span>›</span>
       </button>
-      <button type="button" class="fk-option-row" onclick="toast('Cash on Delivery active · Online Payment Coming Soon')">
-        <div class="fk-option-left"><span class="fk-option-ico">💳</span><div><b>Payment Modes</b><small>COD Active · UPI/Card Coming Soon</small></div></div>
+      <button type="button" class="fk-option-row" onclick="openSupportChat()">
+        <div class="fk-option-left"><span class="fk-option-ico">🎧</span><div><b>Help</b></div></div>
         <span>›</span>
       </button>
+    </div>
+    <div class="fk-big-section-head"><h3>Wishlist</h3><span class="fk-big-section-count">${wishlistIds.length} items</span></div>
+    <div class="fk-wish-list">
+      ${(wishlistIds.map(id=>products.find(p=>p.id===id)).filter(Boolean).length
+        ? wishlistIds.map(id=>products.find(p=>p.id===id)).filter(Boolean).map(p=>{
+            const disc=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
+            return `<article class="fk-wish-card" onclick="openProductDetail('${p.id}')">
+              <img class="fk-wish-thumb" src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
+              <div class="fk-wish-body">
+                <div class="fk-wish-title">${safeText(p.name)}</div>
+                <div class="fk-wish-sub">${safeText(p.brand||'Local')} · ${safeText(p.unit||'')} · ${safeText(p.stock||'In Stock')}</div>
+                <div class="fk-wish-price-row">
+                  ${disc>0?`<span class="fk-wish-disc">↓${disc}%</span><span class="fk-wish-mrp">${money(p.mrp)}</span>`:''}
+                  <span class="fk-wish-price">${money(p.price)}</span>
+                </div>
+                <div class="fk-wish-actions" onclick="event.stopPropagation()">
+                  <button type="button" class="fk-wish-cart-btn" onclick="addToCart('${p.id}')">Add to Cart</button>
+                  <button type="button" class="fk-wish-rm-btn" onclick="toggleWishlist('${p.id}');renderProfileView()">Remove</button>
+                </div>
+              </div>
+            </article>`;
+          }).join('')
+        : '<div class="card" style="text-align:center;padding:22px;color:#64748b;font-size:13px">Tap ♥ on any product to save it in your Wishlist.</div>')}
+    </div>
+    <div class="fk-section-title">Saved Addresses</div>
+    <div class="saved-addr-mgr" id="savedAddrMgr">
+      ${(normalizeSavedAddresses().map((a,i)=>`<div class="saved-addr-row ${i===0?'default-addr':''}">
+        <div style="font-size:12px"><b>${safeText(a.name||'Customer')}</b> · ${safeText(a.phone||'')}<br><span style="color:#1769c2;font-weight:800">${safeText(a.village)} (${getDeliveryFeeInfo(a.village).label})</span><div style="color:#475569">${safeText(a.address)}</div></div>
+        <button type="button" class="fk-help-btn" onclick="deleteSavedAddress(${i})">Delete</button>
+      </div>`).join('') || '<div style="font-size:12px;color:#64748b;margin-bottom:8px">No saved address yet.</div>')}
+      <label class="field"><span>Phone</span><input id="profPhone" value="${safeText(userProfile.phone||'')}" placeholder="10-digit mobile"></label>
+      <label class="field"><span>Address</span><textarea id="profAddr" rows="2" placeholder="House no., road, landmark">${safeText(userProfile.address||'')}</textarea></label>
+      <input type="hidden" id="profDob" value="${safeText(userProfile.dob||'')}">
+      <button type="button" class="btnprimary" onclick="saveProfileAddressDirect()">Save Address</button>
+      <button type="button" class="btnsecondary" onclick="signOutUser()">Sign Out</button>
     </div>
     <div class="fk-section-title">Recently Viewed</div>
     <div class="fk-recent-row">
       ${recentItems.map(p=>`<button type="button" class="fk-recent-card" onclick="openProductDetail('${p.id}')"><img src="${p.img||PLACEHOLDER_SVG}" alt="${safeText(p.name)}"><b>${safeText(p.name)}</b></button>`).join('')}
     </div>
+    <button type="button" class="fk-logout-btn" onclick="signOutUser()">⎋ Logout</button>
     </div>`;
 }
+
+function openProfileSection(sec){
+  const coins = Number(userProfile.ghCoins||0);
+  if(sec === 'coins'){
+    openSheet('Mega Coin', 'Coming Soon', `
+      <div style="text-align:center;padding:18px 8px">
+        <div class="mega-coin-badge" style="font-size:18px;padding:10px 18px;margin-bottom:12px"><span class="mega-coin-bolt" style="width:28px;height:28px;font-size:15px">⚡</span> ${coins}</div>
+        <div class="mega-soon-tag" style="display:inline-block;margin-bottom:10px">Coming Soon</div>
+        <p style="font-size:12px;color:#64748b">Mega Coin rewards &amp; redemption features are coming soon.</p>
+      </div>
+    `);
+    return;
+  }
+  const titles = { profile:'Profile', payments:'Payments', security:'Privacy' };
+  openSheet(titles[sec] || 'Profile', 'Coming Soon', `
+    <div style="text-align:center;padding:24px 10px">
+      <div class="mega-soon-tag" style="display:inline-block;margin-bottom:10px">Coming Soon</div>
+      <p style="font-size:12px;color:#64748b">${safeText(titles[sec]||'Section')} controls will be available soon.</p>
+    </div>
+  `);
+}
+
 function openSavedAddressEditor(){
   document.getElementById('profAddr')?.scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('profAddr')?.focus();
 }
+
+async function saveProfileAddressDirect(){
+  if(!currentUser||!db){ toast('Please sign in first.'); return; }
+  const phone = (document.getElementById('profPhone')?.value||'').trim();
+  const address = (document.getElementById('profAddr')?.value||'').trim();
+  if(!address){ toast('Please enter an address.'); return; }
+  const feeInfo = getDeliveryFeeInfo(selectedVillage);
+  if(!feeInfo.available){ toast('Please select Gumani, Barharwa or Kotalpukur first.'); return; }
+  const list = normalizeSavedAddresses();
+  const item = { name: currentUser.displayName||'Customer', phone, village: selectedVillage, address };
+  const idx = list.findIndex(x=>x.address===address && x.village===selectedVillage);
+  if(idx>=0) list.splice(idx,1);
+  list.unshift(item);
+  await db.collection('gumaniHubUsers').doc(currentUser.uid).set({
+    phone, address, addresses: list.slice(0,10), village: selectedVillage
+  }, {merge:true});
+  userProfile = { ...userProfile, phone, address, addresses: list.slice(0,10), village: selectedVillage };
+  toast('Address saved!');
+  renderProfileView();
+}
+async function deleteSavedAddress(idx){
+  if(!currentUser||!db) return;
+  const list = normalizeSavedAddresses();
+  list.splice(idx,1);
+  const nextAddr = list[0]?.address || '';
+  await db.collection('gumaniHubUsers').doc(currentUser.uid).set({ addresses: list, address: nextAddr }, {merge:true});
+  userProfile = { ...userProfile, addresses: list, address: nextAddr };
+  toast('Address deleted');
+  renderProfileView();
+}
+
 async function saveUserProfile(){
   if(!currentUser||!db)return;
   const dob=document.getElementById('profDob').value;
