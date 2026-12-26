@@ -2710,7 +2710,7 @@ async function openOrderDetails(orderId){
        <div class="order-line order-total"><b>Order Total · COD</b><b>${money(o.subtotal||0)}</b></div>
        <h3>Delivery address</h3>
        <div class="order-info"><p><b>${safeText(o.customerName||'Customer')}</b> · ${safeText(o.customerPhone||'')}</p><p>${safeText(o.village||'')} · ${safeText(o.address||'')}</p></div>
-       ${['Out for delivery','Dispatched'].includes(o.status)&&o.qrToken&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${o.qrToken}')">Show delivery QR</button>`:''}
+       ${['Out for delivery','Dispatched'].includes(o.status)&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${safeText(getCustomerDeliveryQrToken(o))}')">Show delivery QR</button>`:''}
        ${['Pending','Confirmation Call','Confirmed'].includes(o.status||'Pending')?`<button type="button" class="fk-cancel-btn" onclick="openCancelOrderSheet('${o.id}')">Cancel Order</button>`:(o.status==='Cancelled'?`<div class="fk-cancel-note"><b>Order Cancelled</b>${o.cancelReason?` · Reason: ${safeText(o.cancelReason)}`:''}${o.cancelDescription?`<div style="margin-top:3px">${safeText(o.cancelDescription)}</div>`:''}</div>`:`<div class="fk-cancel-note">Order cancellation is not available after packing has started.</div>`)}
      </div>`);
    document.getElementById('overlay').classList.add('order-fullscreen');
@@ -2802,14 +2802,25 @@ async function confirmCancelOrder(orderId){
   }
 }
 
+
+function getCustomerDeliveryQrToken(order){
+  const o = order || {};
+  const explicit = String(o.deliveryQrToken || '').trim().toUpperCase();
+  if(explicit) return explicit;
+  const legacy = String(o.qrToken || '').trim().toUpperCase();
+  if(legacy) return legacy;
+  return 'DL-' + String(o.id || '').slice(0, 8).toUpperCase();
+}
+
 function showDeliveryQR(orderId,token){
-  const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(token)}`;
-  openSheet('Delivery Verification QR','Show this one-time QR code to your delivery partner when your parcel arrives.',`
+  const normToken = String(token || ('DL-' + String(orderId||'').slice(0,8))).trim().toUpperCase();
+  const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(normToken)}`;
+  openSheet('Delivery Verification QR','Show this one-time Delivery QR code (DL-...) to your delivery partner when your parcel arrives.',`
     <div style="text-align:center;padding:12px">
       <img src="${qrUrl}" alt="Delivery QR" style="width:210px;height:210px;border-radius:14px;border:1px solid #e4e8e6;padding:8px;background:#fff">
-      <div style="font-size:11px;color:#667;margin-top:10px">Order: <b>#${orderId.slice(0,8).toUpperCase()}</b></div>
-      <div style="font-family:monospace;font-size:12px;background:#f4f7f6;padding:8px 12px;border-radius:10px;margin:8px auto;display:inline-block;letter-spacing:.6px">${token}</div>
-      <p style="font-size:10px;color:#889">This QR contains only a random verification token (no personal data) and is valid for single use.</p>
+      <div style="font-size:11px;color:#667;margin-top:10px">Order: <b>#${safeText(String(orderId||'').slice(0,8).toUpperCase())}</b></div>
+      <div style="font-family:monospace;font-size:12px;background:#f4f7f6;padding:8px 12px;border-radius:10px;margin:8px auto;display:inline-block;letter-spacing:.6px">${safeText(normToken)}</div>
+      <p style="font-size:10px;color:#889">This QR is the separate Delivery Verification token (not the Packing/Pickup QR) and is valid for single use.</p>
     </div>`);
 }
 
@@ -3292,8 +3303,9 @@ async function verifyAndDeliver(orderId){
     const snap=await docRef.get();
     if(!snap.exists){res.style.color='#c93b3b';res.textContent='Invalid order.';return}
     const data=snap.data();
-    if(data.qrUsed){res.style.color='#c93b3b';res.textContent='Invalid / Already Used QR Token!';return}
-    if(!data.qrToken||data.qrToken!==input){res.style.color='#c93b3b';res.textContent='Invalid QR Token — mismatch!';return}
+    const expectedDeliveryQr = String(data.deliveryQrToken || data.qrToken || '').trim().toUpperCase();
+    if(data.deliveryQrUsed || data.qrUsed){res.style.color='#c93b3b';res.textContent='Invalid / Already Used QR Token!';return}
+    if(!expectedDeliveryQr||expectedDeliveryQr!==input){res.style.color='#c93b3b';res.textContent='Invalid QR Token — mismatch!';return}
     await docRef.update({qrUsed:true,status:'Delivered',deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),coinEligibleAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+30*60*1000)),deliveredBy:currentUser.uid,'statusHistory.Delivered':new Date().toISOString()});
     res.style.color='#168b83';res.textContent='✓ Verified & Delivered Successfully!';
     toast('Order Delivered!');
