@@ -301,15 +301,16 @@ body.fk-theme .product:hover .productphoto img{transform:scale(1.04)}
 
 .fk-vtimeline{position:relative;padding:6px 0 6px 26px;margin:10px 0 16px}
 .fk-vtimeline:before{content:"";position:absolute;left:9px;top:16px;bottom:16px;width:3px;background:#cbd5e1;border-radius:3px}
-.fk-vtimeline-fill{position:absolute;left:9px;top:16px;width:3px;background:#1769c2;border-radius:3px;transition:height .4s ease}
+.fk-vtimeline-fill{position:absolute;left:9px;top:16px;width:3px;background:#1769c2;border-radius:3px;transition:height 1s linear}
 .fk-vstep{position:relative;padding:0 0 16px 14px}
 .fk-vstep:last-child{padding-bottom:0}
 .fk-vdot{position:absolute;left:-23px;top:2px;width:15px;height:15px;border-radius:50%;background:#cbd5e1;border:3px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1}
-.fk-vstep.done .fk-vdot{background:#1769c2;box-shadow:0 0 0 1.5px #1769c2}
+.fk-vstep.done .fk-vdot{background:#16a34a;box-shadow:0 0 0 1.5px #16a34a}
 .fk-vstep.current .fk-vdot{background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.22)}
 .fk-vstep b{display:block;font-size:13px;color:#0f172a}
 
 .fk-vstep small{display:block;font-size:11px;color:#64748b;margin-top:2px}
+.fk-vstep-time{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;color:#1769c2;background:#eff6ff;border-radius:7px;padding:3px 7px}.fk-vstep.done .fk-vstep-time{color:#15803d;background:#ecfdf3}
 /* Illustrated parcel journey */
 .gk-track-scene{position:relative;overflow:hidden;border-radius:20px;padding:15px 15px 13px;margin:12px 0 17px;background:linear-gradient(135deg,#fff7d6 0%,#fff 52%,#eaf3ff 100%);border:1px solid #f0dfaa;box-shadow:0 12px 26px rgba(35,55,85,.09)}
 .gk-track-scene:after{content:"";position:absolute;right:-34px;top:-48px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffd95c55,transparent 68%);pointer-events:none}
@@ -2568,6 +2569,34 @@ async function loadCustomerOrders(){
   }catch(e){console.error('Customer orders load failed:',e);box.innerHTML='<div class="card">Unable to load orders right now. Please check connection and try again.</div>';}
 }
 
+function gkTrackingDate(value){
+  if(!value) return null;
+  if(value.toDate && typeof value.toDate==='function') return value.toDate();
+  if(value.seconds) return new Date(value.seconds*1000);
+  const d=new Date(value);
+  return Number.isNaN(d.getTime())?null:d;
+}
+function gkTrackingClock(date){
+  return date?date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'';
+}
+function gkUpdateVerticalTimeline(){
+  const track=document.querySelector('.fk-vtimeline');
+  if(!track) return;
+  const fill=track.querySelector('.fk-vtimeline-fill');
+  const steps=[...track.querySelectorAll('.fk-vstep')];
+  if(!fill||!steps.length) return;
+  const idx=Number(track.dataset.stageIndex||0);
+  const start=Number(track.dataset.stageStart||0);
+  const duration=Math.max(1,Number(track.dataset.stageDuration||1));
+  let fraction=idx>=5?1:(start>0?Math.max(0,Math.min(.96,(Date.now()-start)/duration)):0);
+  const current=steps[Math.min(idx,steps.length-1)];
+  const next=steps[Math.min(idx+1,steps.length-1)];
+  const lineTop=16;
+  const currentCenter=current.offsetTop+9;
+  const nextCenter=next.offsetTop+9;
+  const target=idx>=5?currentCenter:currentCenter+(nextCenter-currentCenter)*fraction;
+  fill.style.height=Math.max(0,target-lineTop)+'px';
+}
 function renderVerticalTimeline(status, orderObj={}){
   status=canonicalOrderStatus(status);
   if(status==='Cancelled'){
@@ -2583,8 +2612,14 @@ function renderVerticalTimeline(status, orderObj={}){
       ${orderObj.cancelReason?`<p>Reason: ${safeText(orderObj.cancelReason)}</p>`:''}</div>`;
   }
   const idx=Math.max(0,ORDER_STEPS.indexOf(status));
-  const pct=Math.round((idx/(ORDER_STEPS.length-1))*100);
   const hist=orderObj.statusHistory||{};
+  const durations=[2,4,5,8,8]; // estimated minutes for each active stage; total 27 minutes
+  const created=gkTrackingDate(orderObj.createdAt)||gkTrackingDate(orderObj.createdAtIso)||gkTrackingDate(hist.Pending);
+  let currentStart=gkTrackingDate(hist[ORDER_STEPS[idx]]) || (idx===0?created:null);
+  if(!currentStart && idx>0){
+    for(let j=idx-1;j>=0&&!currentStart;j--) currentStart=gkTrackingDate(hist[ORDER_STEPS[j]]);
+  }
+  const stageDuration=durations[Math.min(idx,4)]*60*1000;
   const scene=status==='Delivered'
     ? `<div class="gk-track-scene"><div class="gk-scene-top"><div><div class="gk-scene-kicker">DELIVERY COMPLETE</div><div class="gk-scene-title">Parcel handed over safely</div></div><span style="font-size:27px">✨</span></div><div class="gk-scene-art"><span class="gk-scene-emoji person">🧑🏻‍💼</span><span style="font-size:31px">📦</span><span class="gk-scene-emoji person">🧑🏽‍💼</span></div></div>`
     : status==='Out for delivery'
@@ -2601,20 +2636,35 @@ function renderVerticalTimeline(status, orderObj={}){
     'Your delivery rider is on the way',
     'Parcel handed over to the customer'
   ];
-  const progressTrack=`<div class="gk-mini-track"><span style="font-size:10px;font-weight:800;color:#64748b">START</span><div class="gk-mini-track-line"><i style="--progress:${pct}%"></i></div><span class="gk-mini-track-box">📦</span><span style="font-size:10px;font-weight:800;color:#64748b">YOU</span></div>`;
   const partner=(status==='Out for delivery'||status==='Delivered')&&(orderObj.deliveryPartnerName||orderObj.deliveryPartnerPhone)?`<div class="gk-partner-card"><div class="gk-partner-avatar">🧑🏻‍✈️</div><div class="gk-partner-info"><b>${safeText(orderObj.deliveryPartnerName||'Delivery Partner')}</b><small>Delivery Partner</small>${orderObj.deliveryPartnerPhone?`<a href="tel:${safeText(orderObj.deliveryPartnerPhone)}">${safeText(orderObj.deliveryPartnerPhone)}</a>`:''}</div><span>🛵</span></div>`:'';
-  return `${scene}${progressTrack}${partner}<div class="fk-vtimeline">
-    <div class="fk-vtimeline-fill" style="height:${pct}%"></div>
-    ${ORDER_STEPS.map((s,i)=>{
-      const cls=i<idx?'done':i===idx?'current':'';
-      let tsVal=hist[s];
-      if(!tsVal && s==='Out for delivery') tsVal=hist.Dispatched;
-      if(!tsVal && s==='Pending') tsVal=orderObj.createdAt;
-      if(!tsVal && s==='Delivered') tsVal=orderObj.deliveredAt;
-      const tStr=tsVal?formatDateTime(tsVal):'';
-      return `<div class="fk-vstep ${cls}"><span class="fk-vdot"></span><b>${s}</b><small>${details[i]||''}</small>${tStr?`<span class="fk-vstep-time">${tStr}</span>`:''}</div>`;
-    }).join('')}
-  </div>`;
+  const baseTime=created||currentStart;
+  const timelineSteps=ORDER_STEPS.map((step,i)=>{
+    let tsVal=hist[step];
+    if(!tsVal && step==='Out for delivery') tsVal=hist.Dispatched;
+    if(!tsVal && step==='Pending') tsVal=orderObj.createdAt||orderObj.createdAtIso;
+    if(!tsVal && step==='Delivered') tsVal=orderObj.deliveredAt;
+    const actual=gkTrackingDate(tsVal);
+    let elapsedMinutes=0;
+    if(i>=idx){ for(let j=idx;j<i;j++) elapsedMinutes+=(durations[j]||0); elapsedMinutes+=(durations[i]||0); }
+    else { for(let j=0;j<i;j++) elapsedMinutes+=(durations[j]||0); }
+    const anchor=i>=idx?(currentStart||baseTime):baseTime;
+    const estimated=actual || (anchor?new Date(anchor.getTime()+elapsedMinutes*60000):null);
+    const cls=i<idx?'done':i===idx?'current':'';
+    const label=actual
+      ? `Completed · ${gkTrackingClock(actual)}`
+      : (i===idx
+          ? `In progress · Est. completion ${gkTrackingClock(estimated)}`
+          : `Estimated · ${gkTrackingClock(estimated)}`);
+    return `<div class="fk-vstep ${cls}"><span class="fk-vdot"></span><b>${step}</b><small>${details[i]||''}</small><span class="fk-vstep-time">${label||'Time estimate unavailable'}</span></div>`;
+  }).join('');
+  const timeline=`<div class="fk-vtimeline" data-stage-index="${idx}" data-stage-start="${currentStart?currentStart.getTime():0}" data-stage-duration="${stageDuration}"><div class="fk-vtimeline-fill"></div>${timelineSteps}</div>`;
+  setTimeout(gkUpdateVerticalTimeline,0);
+  if(window.gkTimelineRefresh) clearInterval(window.gkTimelineRefresh);
+  window.gkTimelineRefresh=setInterval(()=>{
+    if(!document.querySelector('.fk-vtimeline')){clearInterval(window.gkTimelineRefresh);window.gkTimelineRefresh=null;return;}
+    gkUpdateVerticalTimeline();
+  },1000);
+  return `${scene}${partner}${timeline}`;
 }
 
 async function openOrderDetails(orderId){
