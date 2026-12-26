@@ -793,6 +793,18 @@ body.header-dismissed .header {
 .celebration-card p{font-size:15px!important;line-height:1.65!important}
 .celebration-actions button{min-height:49px!important;font-size:14px!important;border-radius:15px!important}
 @media(max-width:600px){.sheet{padding:23px 18px calc(26px + env(safe-area-inset-bottom))!important}.sheet h2{font-size:23px!important}.celebration-card{padding:34px 21px 26px!important}}
+
+/* Search mode: keep only matching product results visible */
+#view-home.search-mode > .hero,
+#view-home.search-mode > .home-categories-section,
+#view-home.search-mode > .section:not(.search-results-section) {
+  display: none !important;
+}
+#view-home.search-mode > .search-results-section {
+  display: block !important;
+  padding-top: 14px;
+}
+#view-home.search-mode .productgrid { scroll-margin-top: 110px; }
 </style>
 </head>
 <body class="fk-theme">
@@ -1588,8 +1600,14 @@ function getFilteredProducts(){
 }
 
 function renderHomeProducts(){
-  renderHomeCategories();
-  const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();
+  const input=document.getElementById('searchInput');
+  const q=(input?.value||'').trim().toLowerCase();
+  const homeView=document.getElementById('view-home');
+  const grid=document.getElementById('homeProductGrid');
+  const resultsSection=grid?.closest('.section');
+  if(resultsSection) resultsSection.classList.add('search-results-section');
+  if(homeView) homeView.classList.toggle('search-mode',!!q);
+  if(!q) renderHomeCategories();
   const list=uniqueCatalogProducts(products.filter(p=>!q||productSearchText(p).includes(q)));
   document.getElementById('homeProductHeading').textContent=q?`Search Results (${list.length})`:'Popular Grocery Picks';
   document.getElementById('homeProductSub').textContent=q?`Matching "${document.getElementById('searchInput').value}"`:`Showing ${Math.min(visibleLimit,list.length)} of ${list.length} sample products`;
@@ -1860,20 +1878,25 @@ function requestWorker(id){const w=localWorkers.find(x=>x.id===id);if(!w)return;
 function runProductSearch(){
   const suggestions=document.getElementById('searchSuggestions');if(suggestions)suggestions.hidden=true;
   const btn=document.getElementById('searchAction');
-  btn.classList.add('searching');
+  if(btn) btn.classList.add('searching');
   switchView('home');
   activeHubGroup='All';
   selectedCategory='';
   visibleLimit=40;
   renderQuickCategories();
   renderHomeProducts();
-  setTimeout(()=>btn.classList.remove('searching'),700);
+  const q=(document.getElementById('searchInput')?.value||'').trim();
+  if(q) setTimeout(()=>document.getElementById('homeProductHeading')?.scrollIntoView({behavior:'smooth',block:'start'}),30);
+  setTimeout(()=>btn?.classList.remove('searching'),700);
 }
 
 document.getElementById('searchInput').addEventListener('input',()=>{
   activeHubGroup='All';
   if(!document.getElementById('view-home').classList.contains('active')) switchView('home');
-  renderQuickCategories(); renderHomeProducts(); renderFood(); renderSearchSuggestions();
+  visibleLimit=40;
+  renderQuickCategories();
+  renderHomeProducts();
+  renderSearchSuggestions();
 });
 document.getElementById('searchInput').addEventListener('focus',renderSearchSuggestions);
 document.addEventListener('click',e=>{if(!e.target.closest('.searchrow')&&!e.target.closest('.search-suggestions')){const box=document.getElementById('searchSuggestions');if(box)box.hidden=true;}});
@@ -2336,7 +2359,9 @@ function renderPaymentStep(){
   `);
 }
 
+let orderSubmissionInProgress=false;
 async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD'){
+  if(orderSubmissionInProgress){toast('Your order is already being submitted. Please wait.');return;}
   const {name,phone,village,address}=ckState;
   if(paymentMethod==='PHONEPE'){toast('PhonePe online payment is not active yet. Please choose Cash on Delivery.');return;}
   if(!cart.length){toast('Your cart is empty');closeSheet();switchView('cart');return;}
@@ -2381,38 +2406,59 @@ async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD
     statusHistory:{Pending:new Date().toISOString()},
     createdAt:firebase.firestore.FieldValue.serverTimestamp()
   };
+  orderSubmissionInProgress=true;
   showLoader(paymentMethod==='COINS'?'Confirming coin payment...':'Placing your order...');
   try{
-    if(!db) throw new Error('Firestore unavailable');
+    if(!db) throw new Error('firestore-unavailable');
+    if(!currentUser || !currentUser.uid) throw new Error('auth-required');
     const orderRef=db.collection('gumaniHubOrders').doc();
-    const savedAddresses = normalizeSavedAddresses();
-    const newAddrObj = { name, phone, village, address };
-    const existsIdx = savedAddresses.findIndex(x=>x.address===address && x.village===village);
-    if(existsIdx>=0) savedAddresses.splice(existsIdx,1);
+    const savedAddresses=normalizeSavedAddresses();
+    const newAddrObj={name,phone,village,address};
+    const existsIdx=savedAddresses.findIndex(x=>x.address===address&&x.village===village);
+    if(existsIdx>=0)savedAddresses.splice(existsIdx,1);
     savedAddresses.unshift(newAddrObj);
     const userUpdate={
       phone,address,addresses:savedAddresses.slice(0,10),village,cart:[],
       name,email:currentUser.email||'',
       updatedAt:firebase.firestore.FieldValue.serverTimestamp()
     };
-    if(hasPendingRef){
-      userUpdate.referralOrderPlaced=true;
-      userUpdate.referralOrderId=orderRef.id;
+    if(hasPendingRef){userUpdate.referralOrderPlaced=true;userUpdate.referralOrderId=orderRef.id;}
+    if(Number(coinsUsed||0)>0){userUpdate.ghCoins=Math.max(0,Number(userProfile.ghCoins||0)-Number(coinsUsed||0));}
+
+    // Save the order first. A separate profile-write failure must not cancel a valid order.
+    await orderRef.set(order);
+
+    let profileSaved=true;
+    try{
+      await db.collection('gumaniHubUsers').doc(currentUser.uid).set(userUpdate,{merge:true});
+    }catch(profileError){
+      profileSaved=false;
+      console.warn('Order saved, but customer profile update failed:',profileError);
     }
-    if(Number(coinsUsed||0)>0){
-      userUpdate.ghCoins=Math.max(0,Number(userProfile.ghCoins||0)-Number(coinsUsed||0));
-    }
-    const batch=db.batch();
-    batch.set(orderRef,order);
-    batch.set(db.collection('gumaniHubUsers').doc(currentUser.uid),userUpdate,{merge:true});
-    await batch.commit();
-    userProfile={...userProfile,...userUpdate,cart:[]};
+
+    userProfile={...userProfile,...(profileSaved?userUpdate:{cart:[]}),cart:[]};
     useCoinsAtCheckout=false;
     appliedCoupon=null;couponErrorMsg='';couponBoomJustApplied=false;
     cart=[];updateCartCount();hideLoader();closeSheet();
     showCelebration('order',{orderId:orderRef.id,total});
+    if(!profileSaved) toast('Order placed successfully. Address/profile sync will retry next time.');
     switchView('orders');
-  }catch(e){hideLoader();toast('Could not place order. Please check your connection and try again.')}
+  }catch(e){
+    hideLoader();
+    console.error('Gumani Kart order placement failed:',e);
+    const code=String(e&&e.code||'').toLowerCase();
+    let message='Order could not be saved. Please try again.';
+    if(code.includes('permission-denied')) message='Order save blocked by Firestore permissions. (permission-denied)';
+    else if(code.includes('unavailable')||code.includes('deadline-exceeded')||code.includes('network')) message='Order service is temporarily unreachable. Check connection and retry. ('+(code||'network-error')+')';
+    else if(code.includes('unauthenticated')||code==='auth-required') message='Your sign-in session expired. Please sign in again. (unauthenticated)';
+    else if(code.includes('failed-precondition')) message='Order service needs a database configuration check. (failed-precondition)';
+    else if(code.includes('resource-exhausted')) message='Order service limit reached. Please try again later. (resource-exhausted)';
+    else if(code) message='Order failed. Firebase error: '+code;
+    else if(!navigator.onLine) message='Your device appears offline. Reconnect and retry.';
+    toast(message);
+  }finally{
+    orderSubmissionInProgress=false;
+  }
 }
 
 function renderTimeline(status){
@@ -2710,7 +2756,7 @@ async function openOrderDetails(orderId){
        <div class="order-line order-total"><b>Order Total · COD</b><b>${money(o.subtotal||0)}</b></div>
        <h3>Delivery address</h3>
        <div class="order-info"><p><b>${safeText(o.customerName||'Customer')}</b> · ${safeText(o.customerPhone||'')}</p><p>${safeText(o.village||'')} · ${safeText(o.address||'')}</p></div>
-       ${['Out for delivery','Dispatched'].includes(o.status)&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${safeText(getCustomerDeliveryQrToken(o))}')">Show delivery QR</button>`:''}
+       ${['Out for delivery','Dispatched'].includes(o.status)&&o.qrToken&&!o.qrUsed?`<button class="btnprimary" onclick="showDeliveryQR('${o.id}','${o.qrToken}')">Show delivery QR</button>`:''}
        ${['Pending','Confirmation Call','Confirmed'].includes(o.status||'Pending')?`<button type="button" class="fk-cancel-btn" onclick="openCancelOrderSheet('${o.id}')">Cancel Order</button>`:(o.status==='Cancelled'?`<div class="fk-cancel-note"><b>Order Cancelled</b>${o.cancelReason?` · Reason: ${safeText(o.cancelReason)}`:''}${o.cancelDescription?`<div style="margin-top:3px">${safeText(o.cancelDescription)}</div>`:''}</div>`:`<div class="fk-cancel-note">Order cancellation is not available after packing has started.</div>`)}
      </div>`);
    document.getElementById('overlay').classList.add('order-fullscreen');
@@ -2802,25 +2848,14 @@ async function confirmCancelOrder(orderId){
   }
 }
 
-
-function getCustomerDeliveryQrToken(order){
-  const o = order || {};
-  const explicit = String(o.deliveryQrToken || '').trim().toUpperCase();
-  if(explicit) return explicit;
-  const legacy = String(o.qrToken || '').trim().toUpperCase();
-  if(legacy) return legacy;
-  return 'DL-' + String(o.id || '').slice(0, 8).toUpperCase();
-}
-
 function showDeliveryQR(orderId,token){
-  const normToken = String(token || ('DL-' + String(orderId||'').slice(0,8))).trim().toUpperCase();
-  const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(normToken)}`;
-  openSheet('Delivery Verification QR','Show this one-time Delivery QR code (DL-...) to your delivery partner when your parcel arrives.',`
+  const qrUrl=`https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(token)}`;
+  openSheet('Delivery Verification QR','Show this one-time QR code to your delivery partner when your parcel arrives.',`
     <div style="text-align:center;padding:12px">
       <img src="${qrUrl}" alt="Delivery QR" style="width:210px;height:210px;border-radius:14px;border:1px solid #e4e8e6;padding:8px;background:#fff">
-      <div style="font-size:11px;color:#667;margin-top:10px">Order: <b>#${safeText(String(orderId||'').slice(0,8).toUpperCase())}</b></div>
-      <div style="font-family:monospace;font-size:12px;background:#f4f7f6;padding:8px 12px;border-radius:10px;margin:8px auto;display:inline-block;letter-spacing:.6px">${safeText(normToken)}</div>
-      <p style="font-size:10px;color:#889">This QR is the separate Delivery Verification token (not the Packing/Pickup QR) and is valid for single use.</p>
+      <div style="font-size:11px;color:#667;margin-top:10px">Order: <b>#${orderId.slice(0,8).toUpperCase()}</b></div>
+      <div style="font-family:monospace;font-size:12px;background:#f4f7f6;padding:8px 12px;border-radius:10px;margin:8px auto;display:inline-block;letter-spacing:.6px">${token}</div>
+      <p style="font-size:10px;color:#889">This QR contains only a random verification token (no personal data) and is valid for single use.</p>
     </div>`);
 }
 
@@ -3253,7 +3288,7 @@ async function openSellerDashboard(){
 function generateSecureToken(){
   const arr=new Uint8Array(12);
   crypto.getRandomValues(arr);
-  return 'GK-'+Array.from(arr,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  return 'DL-'+Array.from(arr,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
 }
 
 async function advanceOrderStatus(orderId,nextStatus,riderName='',riderPhone=''){
@@ -3303,9 +3338,8 @@ async function verifyAndDeliver(orderId){
     const snap=await docRef.get();
     if(!snap.exists){res.style.color='#c93b3b';res.textContent='Invalid order.';return}
     const data=snap.data();
-    const expectedDeliveryQr = String(data.deliveryQrToken || data.qrToken || '').trim().toUpperCase();
-    if(data.deliveryQrUsed || data.qrUsed){res.style.color='#c93b3b';res.textContent='Invalid / Already Used QR Token!';return}
-    if(!expectedDeliveryQr||expectedDeliveryQr!==input){res.style.color='#c93b3b';res.textContent='Invalid QR Token — mismatch!';return}
+    if(data.qrUsed){res.style.color='#c93b3b';res.textContent='Invalid / Already Used QR Token!';return}
+    if(!data.qrToken||data.qrToken!==input){res.style.color='#c93b3b';res.textContent='Invalid QR Token — mismatch!';return}
     await docRef.update({qrUsed:true,status:'Delivered',deliveredAt:firebase.firestore.FieldValue.serverTimestamp(),coinEligibleAt:firebase.firestore.Timestamp.fromDate(new Date(Date.now()+30*60*1000)),deliveredBy:currentUser.uid,'statusHistory.Delivered':new Date().toISOString()});
     res.style.color='#168b83';res.textContent='✓ Verified & Delivered Successfully!';
     toast('Order Delivered!');
