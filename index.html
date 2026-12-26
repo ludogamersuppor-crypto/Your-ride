@@ -2081,8 +2081,8 @@ function renderCartView(){
       </article>`;
     }).join('')}
     ${(()=>{
-      const couponDisc = appliedCoupon ? computeCouponDiscount(appliedCoupon, subtotal) : 0;
-      const finalBill = Math.max(0, subtotal - couponDisc);
+      // `subtotal` already includes the single coupon deduction calculated above.
+      const finalBill = subtotal;
       const boomLabel = appliedCoupon
         ? (appliedCoupon.discountType === 'percent'
             ? `${appliedCoupon.discountValue}% OFF (${money(couponDisc)} saved)`
@@ -2249,8 +2249,8 @@ function goToPaymentStep(){
   const phone=(document.getElementById('ckPhone')?.value||'').trim();
   const village=document.getElementById('ckVillage')?.value||selectedVillage;
   const address=(document.getElementById('ckAddress')?.value||'').trim();
-  if(!name||phone.length<10||!village||!address){
-    toast('Please fill Name, 10-digit Mobile, Village & Address');
+  if(!name||!/^\d{10}$/.test(phone)||!village||!address){
+    toast('Please fill Name, valid 10-digit Mobile, Village & Address');
     return;
   }
   ckState={...ckState,name,phone,village,address};
@@ -2265,6 +2265,8 @@ function toggleCheckoutCoins(checked){
   renderPaymentStep();
 }
 function renderPaymentStep(){
+  if(!cart.length){toast('Your cart is empty');closeSheet();switchView('cart');return;}
+  if(!ckState.name||!/^\d{10}$/.test(String(ckState.phone||''))||!ckState.address){toast('Please complete your delivery address');renderAddressStep();return;}
   ckState.step=3;
   const feeInfo=getDeliveryFeeInfo(ckState.village||selectedVillage);
   if(!feeInfo.available){
@@ -2273,12 +2275,13 @@ function renderPaymentStep(){
     return;
   }
   const deliveryFee=feeInfo.fee;
-  const subtotal=cart.reduce((a,b)=>a+Number(b.price)*b.qty,0);
+  const rawSubtotal=cart.reduce((a,b)=>a+Number(b.price)*b.qty,0);
+  const subtotal=rawSubtotal;
   const earnCoins=cart.reduce((a,b)=>a+b.qty*2,0);
   const currentCoins=Math.max(0,Number(userProfile.ghCoins||0));
   if(currentCoins===0)useCoinsAtCheckout=false;
-  const couponValue=appliedCoupon?computeCouponDiscount(appliedCoupon,subtotal):0;
-  const amountBeforeCoins=Math.max(0,subtotal+deliveryFee-couponValue);
+  const couponDisc=appliedCoupon?computeCouponDiscount(appliedCoupon,rawSubtotal):0;
+  const amountBeforeCoins=Math.max(0,rawSubtotal+deliveryFee-couponDisc);
   const redeemableCoins=(currentCoins>0 && useCoinsAtCheckout)?Math.min(currentCoins,amountBeforeCoins):0;
   const payable=Math.max(0,amountBeforeCoins-redeemableCoins);
   if(payable===0)checkoutPaymentMethod='COINS';else if(checkoutPaymentMethod==='COINS')checkoutPaymentMethod='COD';
@@ -2312,10 +2315,9 @@ function renderPaymentStep(){
         <input type="radio" name="checkoutPay" ${checkoutPaymentMethod==='COD'?'checked':''}>
         <span class="ck-pay-logo cod">💵</span><span style="flex:1"><b>Cash on Delivery</b><small>Pay ${money(payable)} in cash when your order arrives.</small></span>${checkoutPaymentMethod==='COD'?'<span class="pay-check">✓</span>':''}
       </label>
-      <label class="ck-pay-choice ${checkoutPaymentMethod==='PHONEPE'?'selected':''}" onclick="selectCheckoutPayment('PHONEPE')">
-        <input type="radio" name="checkoutPay" ${checkoutPaymentMethod==='PHONEPE'?'checked':''}>
-        <span class="ck-pay-logo phonepe">पे</span><span style="flex:1"><b>PhonePe · UPI</b><small>Online payment option. Secure payment gateway activation is required.</small></span>${checkoutPaymentMethod==='PHONEPE'?'<span class="pay-check">✓</span>':''}
-      </label>
+      <div class="ck-pay-choice disabled" aria-disabled="true" style="opacity:.62;background:#f8fafc;cursor:not-allowed">
+        <span class="ck-pay-logo phonepe">पे</span><span style="flex:1"><b>PhonePe · UPI</b><small>Coming soon — online payment is not active yet.</small></span><span class="ck-soon-badge">Coming soon</span>
+      </div>
     `}
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12px">
       <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Items Subtotal</span><span>${money(rawSubtotal)}</span></div>
@@ -2334,7 +2336,8 @@ function renderPaymentStep(){
 async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD'){
   const {name,phone,village,address}=ckState;
   if(paymentMethod==='PHONEPE'){toast('PhonePe online payment is not active yet. Please choose Cash on Delivery.');return;}
-  if(!name||phone.length<10||!village||!address){toast('Please complete your delivery address');renderAddressStep();return}
+  if(!cart.length){toast('Your cart is empty');closeSheet();switchView('cart');return;}
+  if(!name||!/^\d{10}$/.test(phone)||!village||!address){toast('Please enter your name, a valid 10-digit mobile number, village and full address');renderAddressStep();return}
   const feeInfo=getDeliveryFeeInfo(village);
   if(!feeInfo.available){toast('Delivery Coming Soon for '+village);renderAddressStep();return;}
   const deliveryFee = deliveryFeeArg !== null ? Number(deliveryFeeArg) : feeInfo.fee;
@@ -2378,7 +2381,7 @@ async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD
   showLoader(paymentMethod==='COINS'?'Confirming coin payment...':'Placing your order...');
   try{
     if(!db) throw new Error('Firestore unavailable');
-    const orderRef=await db.collection('gumaniHubOrders').add(order);
+    const orderRef=db.collection('gumaniHubOrders').doc();
     const savedAddresses = normalizeSavedAddresses();
     const newAddrObj = { name, phone, village, address };
     const existsIdx = savedAddresses.findIndex(x=>x.address===address && x.village===village);
@@ -2396,9 +2399,13 @@ async function placeOrderCOD(coinsUsed=0, deliveryFeeArg=null,paymentMethod='COD
     if(Number(coinsUsed||0)>0){
       userUpdate.ghCoins=Math.max(0,Number(userProfile.ghCoins||0)-Number(coinsUsed||0));
     }
-    await db.collection('gumaniHubUsers').doc(currentUser.uid).set(userUpdate,{merge:true});
+    const batch=db.batch();
+    batch.set(orderRef,order);
+    batch.set(db.collection('gumaniHubUsers').doc(currentUser.uid),userUpdate,{merge:true});
+    await batch.commit();
     userProfile={...userProfile,...userUpdate,cart:[]};
     useCoinsAtCheckout=false;
+    appliedCoupon=null;couponErrorMsg='';couponBoomJustApplied=false;
     cart=[];updateCartCount();hideLoader();closeSheet();
     showCelebration('order',{orderId:orderRef.id,total});
     switchView('orders');
@@ -2488,9 +2495,78 @@ async function autoCancelOverdueOrders(rows){
   return updated;
 }
 
-let orderFilterState='All', orderSearchQuery='';
-function setOrderFilter(f){orderFilterState=f;loadCustomerOrders();}
-function setOrderSearch(q){orderSearchQuery=String(q||'').trim().toLowerCase();loadCustomerOrders();}
+let orderFilterState='All', orderSearchQuery='', customerOrdersCache=[];
+function setOrderFilter(f){orderFilterState=f;renderCustomerOrdersFromCache();}
+function setOrderSearch(q){
+  const oldInput=document.querySelector('.fk-order-search');
+  const cursor=oldInput&&Number.isInteger(oldInput.selectionStart)?oldInput.selectionStart:String(q||'').length;
+  orderSearchQuery=String(q||'').toLowerCase();
+  renderCustomerOrdersFromCache();
+  const nextInput=document.querySelector('.fk-order-search');
+  if(nextInput){nextInput.focus();try{nextInput.setSelectionRange(cursor,cursor);}catch(_){}}
+}
+function renderCustomerOrdersFromCache(){
+  const box=document.getElementById('ordersContainer');
+  if(!box)return;
+  let rows=[...customerOrdersCache];
+  const chips=['All','Active','Delivered','Cancelled'];
+  const controls=`
+    <div class="fk-order-search-wrap">
+      <input class="fk-order-search" value="${safeText(orderSearchQuery)}" oninput="setOrderSearch(this.value)" placeholder="Search your orders...">
+      <button type="button" class="fk-order-filter-btn" onclick="setOrderSearch('');setOrderFilter('All')">Reset</button>
+    </div>
+    <div class="fk-order-chips">
+      ${chips.map(c=>`<button type="button" class="fk-order-chip ${orderFilterState===c?'active':''}" onclick="setOrderFilter('${c}')">${c}</button>`).join('')}
+    </div>`;
+  if(orderFilterState==='Delivered') rows=rows.filter(o=>canonicalOrderStatus(o.status)==='Delivered');
+  else if(orderFilterState==='Cancelled') rows=rows.filter(o=>o.status==='Cancelled');
+  else if(orderFilterState==='Active') rows=rows.filter(o=>!['Delivered','Cancelled'].includes(canonicalOrderStatus(o.status)));
+  const q=orderSearchQuery.trim();
+  if(q) rows=rows.filter(o=>`${o.id} ${o.status||''} ${(o.items||[]).map(i=>i.name).join(' ')}`.toLowerCase().includes(q));
+  if(!rows.length){
+    box.innerHTML=controls+`<div class="card" style="text-align:center;padding:28px"><h3>No matching orders</h3><p style="font-size:12px;color:#788">Place your first COD order from our catalog.</p><button class="btnprimary" style="max-width:200px;margin:8px auto 0" onclick="switchView('categories')">Shop Now</button></div>`;
+    return;
+  }
+  box.innerHTML=controls+rows.map(o=>{
+    const firstItem=(o.items&&o.items[0])||{};
+    const prod=products.find(p=>p.id===(firstItem.productId||firstItem.id));
+    const thumb=prod?.img||PLACEHOLDER_SVG;
+    const st=canonicalOrderStatus(o.status||'Pending');
+    const stCls=st==='Delivered'?'delivered':st==='Cancelled'?'cancelled':'';
+    const itemCount=(o.items||[]).reduce((a,b)=>a+Number(b.qty||1),0);
+    const paymentLabel=o.paymentMethod==='Mega Coin'?'Mega Coin':'COD';
+    return `<button type="button" class="fk-order-card" onclick="openOrderDetails('${o.id}')">
+      <img class="fk-order-thumb" src="${thumb}" alt="${safeText(firstItem.name||'Order')}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
+      <div class="fk-order-body">
+        ${(()=>{const d=getOrderDelayInfo(o);return `<div class="fk-order-status ${stCls}">${safeText(st)} · ${money(o.subtotal||0)} ${d.isDelayed?'<span class="fk-delay-badge">DELAYED</span>':''}</div>
+        <div class="fk-order-sub"><b>${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</b></div>
+        <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()} · ${safeText(o.village||'')}</div>
+        ${d.isDelayed?`<div class="fk-order-sub"><span class="fk-time-strike">Est. ${d.baseEtaText}</span><span class="fk-time-ext">New Est. ${d.extEtaText} (+30 min)</span></div>`:''}
+        <div class="fk-order-meta-foot"><span>${itemCount} item(s) · ${paymentLabel}</span><span>${d.createdText||'Track ›'}</span></div>`;})()}
+      </div>
+    </button>`;
+  }).join('');
+}
+async function loadCustomerOrders(){
+  const box=document.getElementById('ordersContainer');
+  if(!box)return;
+  if(!currentUser){
+    customerOrdersCache=[];
+    box.innerHTML=`<div class="card" style="text-align:center;padding:28px"><h3>Sign in to view your orders</h3><p style="font-size:12px;color:#788">Track order status and access your Delivery Verification QR code.</p><button class="btnprimary" style="max-width:220px;margin:10px auto 0" onclick="openAuthOptions()">Continue with Google</button></div>`;
+    return;
+  }
+  if(!db){box.innerHTML='<div class="card">Orders are temporarily unavailable. Please try again.</div>';return;}
+  box.innerHTML='<div class="card">Loading your orders...</div>';
+  try{
+    const snap=await db.collection('gumaniHubOrders').where('customerUid','==',currentUser.uid).get();
+    let liveRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    await autoCancelOverdueOrders(liveRows);
+    const localCancelled=getLocalCancelledOrders();
+    const liveIds=new Set(liveRows.filter(x=>!x.localOnly).map(x=>x.id));
+    customerOrdersCache=[...liveRows.filter(x=>!x.localOnly),...localCancelled.filter(x=>!liveIds.has(x.id))];
+    renderCustomerOrdersFromCache();
+  }catch(e){console.error('Customer orders load failed:',e);box.innerHTML='<div class="card">Unable to load orders right now. Please check connection and try again.</div>';}
+}
 
 function renderVerticalTimeline(status, orderObj={}){
   status=canonicalOrderStatus(status);
@@ -2539,63 +2615,6 @@ function renderVerticalTimeline(status, orderObj={}){
       return `<div class="fk-vstep ${cls}"><span class="fk-vdot"></span><b>${s}</b><small>${details[i]||''}</small>${tStr?`<span class="fk-vstep-time">${tStr}</span>`:''}</div>`;
     }).join('')}
   </div>`;
-}
-
-async function loadCustomerOrders(){
-  const box=document.getElementById('ordersContainer');
-  if(!currentUser){
-    box.innerHTML=`<div class="card" style="text-align:center;padding:28px"><h3>Sign in to view your orders</h3><p style="font-size:12px;color:#788">Track order status and access your Delivery Verification QR code.</p><button class="btnprimary" style="max-width:220px;margin:10px auto 0" onclick="openAuthOptions()">Continue with Google</button></div>`;
-    return;
-  }
-  box.innerHTML='<div class="card">Loading your orders...</div>';
-  try{
-    const snap=await db.collection('gumaniHubOrders').where('customerUid','==',currentUser.uid).get();
-    let liveRows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-    await autoCancelOverdueOrders(liveRows);
-    const localCancelled=getLocalCancelledOrders();
-    const liveIds=new Set(liveRows.filter(x=>!x.localOnly).map(x=>x.id));
-    let rows=[
-      ...liveRows.filter(x=>!x.localOnly),
-      ...localCancelled.filter(x=>!liveIds.has(x.id))
-    ];
-    const chips=['All','Active','Delivered','Cancelled'];
-    const controls=`
-      <div class="fk-order-search-wrap">
-        <input class="fk-order-search" value="${safeText(orderSearchQuery)}" oninput="setOrderSearch(this.value)" placeholder="Search your orders...">
-        <button type="button" class="fk-order-filter-btn" onclick="setOrderFilter('All')">Reset</button>
-      </div>
-      <div class="fk-order-chips">
-        ${chips.map(c=>`<button type="button" class="fk-order-chip ${orderFilterState===c?'active':''}" onclick="setOrderFilter('${c}')">${c}</button>`).join('')}
-      </div>`;
-    if(orderFilterState==='Delivered') rows=rows.filter(o=>o.status==='Delivered');
-    else if(orderFilterState==='Cancelled') rows=rows.filter(o=>o.status==='Cancelled');
-    else if(orderFilterState==='Active') rows=rows.filter(o=>o.status!=='Delivered'&&o.status!=='Cancelled');
-    if(orderSearchQuery){
-      rows=rows.filter(o=>`${o.id} ${o.status||''} ${(o.items||[]).map(i=>i.name).join(' ')}`.toLowerCase().includes(orderSearchQuery));
-    }
-    if(!rows.length){
-      box.innerHTML=controls+`<div class="card" style="text-align:center;padding:28px"><h3>No matching orders</h3><p style="font-size:12px;color:#788">Place your first COD order from our catalog.</p><button class="btnprimary" style="max-width:200px;margin:8px auto 0" onclick="switchView('categories')">Shop Now</button></div>`;
-      return;
-    }
-    box.innerHTML=controls+rows.map(o=>{
-      const firstItem=(o.items&&o.items[0])||{};
-      const prod=products.find(p=>p.id===firstItem.productId);
-      const thumb=prod?.img||PLACEHOLDER_SVG;
-      const st=canonicalOrderStatus(o.status||'Pending');
-      const stCls=st==='Delivered'?'delivered':st==='Cancelled'?'cancelled':'';
-      const itemCount=(o.items||[]).reduce((a,b)=>a+Number(b.qty||1),0);
-      return `<button type="button" class="fk-order-card" onclick="openOrderDetails('${o.id}')">
-        <img class="fk-order-thumb" src="${thumb}" alt="${safeText(firstItem.name||'Order')}" onerror="this.onerror=null;this.src='${PLACEHOLDER_SVG}'">
-        <div class="fk-order-body">
-          ${(()=>{const d=getOrderDelayInfo(o);return `<div class="fk-order-status ${stCls}">${safeText(st)} · ${money(o.subtotal||0)} ${d.isDelayed?'<span class="fk-delay-badge">DELAYED</span>':''}</div>
-          <div class="fk-order-sub"><b>${(o.items||[]).map(i=>`${safeText(i.name)} × ${i.qty}`).join(', ')}</b></div>
-          <div class="fk-order-sub">Order #${o.id.slice(0,8).toUpperCase()} · ${safeText(o.village||'')}</div>
-          ${d.isDelayed?`<div class="fk-order-sub"><span class="fk-time-strike">Est. ${d.baseEtaText}</span><span class="fk-time-ext">New Est. ${d.extEtaText} (+30 min)</span></div>`:''}
-          <div class="fk-order-meta-foot"><span>${itemCount} item(s) · COD</span><span>${d.createdText||'Track ›'}</span></div>`;})()}
-        </div>
-      </button>`;
-    }).join('');
-  }catch(e){box.innerHTML='<div class="card">Unable to load orders right now. Please check connection.</div>'}
 }
 
 async function openOrderDetails(orderId){
